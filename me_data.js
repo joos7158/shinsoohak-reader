@@ -2953,19 +2953,25 @@ window.ME_DATA = {
   "자유답변": []
  },
  "H-U7NmlUs5ml7lFC0Dtvgw": {
-  "진도": "확률",
+  "진도": "경우의 수",
   "상태": "few",
   "오답": [
    {
-    "유형": "대표를 뽑는 경우의 수",
+    "유형": "여러 평행선 사이의 선분비",
     "문제": {
-     "stem": "$6$명의 후보 $\\mathrm{A},\\mathrm{B},\\mathrm{C},\\mathrm{D},\\mathrm{E},\\mathrm{F}$ 중에서 대표 $3$명을 뽑을 때, $\\mathrm{B}$는 뽑히고 $\\mathrm{D}$는 뽑히지 않는 경우의 수를 구하시오.",
-     "choices": [],
-     "answer": "$6$",
-     "id": "mfull_8d15998ffff296",
+     "stem": "오른쪽 그림과 같은 사다리꼴\n$\\mathrm{ABCD}$ 에서 ${\\overline{\\mathrm{AD} }} \\parallel {\\overline{\\mathrm{EF} }} \\parallel {\\overline{\\mathrm{BC} }}$이다.\n두 대각선 ${\\mathrm{AC} }, {\\mathrm{BD} }$의 교점을 $\\mathrm{O}$ 라\n하고, ${\\overline{\\mathrm{EF} }}$와 ${\\overline{\\mathrm{BD} }}, {\\overline{\\mathrm{AC} }}$의 교점을 각\n각 ${P }, {Q }$라 하자. ${\\overline{\\mathrm{AE} }}: {\\overline{\\mathrm{EB} }}=5: 2$\n이고 ${\\overline{\\mathrm{AD} }}=7 {cm }, {\\overline{\\mathrm{BC} }}=21 {cm }$일 때, 다음 중 옳은 것은? [$6$점]\n⟦FIG:fullsrc_50e4f907c92a6cb6ada6.png⟧",
+     "choices": [
+      "① ${\\overline{\\mathrm{EP} }}=1 {cm }$",
+      "② ${\\overline{\\mathrm{EQ} }}=14 {cm }$",
+      "③ ${\\overline{\\mathrm{PQ} }}=13 {cm }$",
+      "④ ${\\overline{\\mathrm{AO} }}: {\\overline{\\mathrm{OC} }}=2: 5$",
+      "⑤ ${\\overline{\\mathrm{DF} }}: {\\overline{\\mathrm{DC} }}=4: 7$"
+     ],
+     "answer": "③",
+     "id": "mfull_34da010f5a4d4e",
      "해설종이": true
     },
-    "내답": "?",
+    "내답": "④",
     "유사": null,
     "강의": null,
     "답변": []
@@ -2995,10 +3001,10 @@ window.ME_DATA = {
     "답변": []
    },
    {
-    "유형": "삼각형의 닮음조건",
+    "유형": "닮음의 뜻과 대응관계",
     "단계": 1,
-    "다음": "2026-11-25",
-    "마지막오답": "2026-11-04",
+    "다음": "2026-11-27",
+    "마지막오답": "2026-11-06",
     "강의": null,
     "답변": []
    }
