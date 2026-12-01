@@ -145,19 +145,6 @@ window.SCHOOL_FEED = {
     }
    ]
   },
-  "Bt0Gethtb19ScZineAI9AQ": {
-   "s": "한수중학교",
-   "exams": [
-    {
-     "d": "2026-09-17",
-     "label": "2학기 중간고사"
-    },
-    {
-     "d": "2026-11-25",
-     "label": "2학기 기말고사"
-    }
-   ]
-  },
   "UQ43f7baq7LRh0t_2B4m7Q": {
    "s": "오마중학교",
    "exams": [
