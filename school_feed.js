@@ -234,15 +234,6 @@ window.SCHOOL_FEED = {
     }
    ]
   },
-  "ntn2FOM1mnEsfIw-T-0Z5Q": {
-   "s": "대화중",
-   "exams": [
-    {
-     "d": "2026-11-20",
-     "label": "2학기 기말고사"
-    }
-   ]
-  },
   "rgWEUQtcI-YzuOb7yGfXBw": {
    "s": "홈스쿨링",
    "exams": []
