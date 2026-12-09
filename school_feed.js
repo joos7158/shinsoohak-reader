@@ -106,19 +106,6 @@ window.SCHOOL_FEED = {
     }
    ]
   },
-  "FiX91SBiihqTfUL-dwMElg": {
-   "s": "사우고",
-   "exams": [
-    {
-     "d": "2026-09-28",
-     "label": "2학기 중간고사"
-    },
-    {
-     "d": "2026-12-02",
-     "label": "2학기 기말고사"
-    }
-   ]
-  },
   "BrCadZk4dgNpTxQg8u8qcQ": {
    "s": "사우고",
    "exams": [
