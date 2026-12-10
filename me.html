@@ -842,7 +842,7 @@ function replyBody(t){
 //   · 저장은 이 기기 localStorage — **정본 아님**. 기기를 바꾸면 한 번 더 NEW 로 보일 뿐.
 //   · 원장 화면(TEACHER)에는 안 뜬다 — 아이 것을 원장이 대신 읽어치우면 안 되니까.
 // 🔖 배포 표식 — pre-commit 훅이 me.html 을 커밋할 때마다 자동으로 올린다(사람이 기억하지 않는다).
-const BUILD = '20261210-130508';
+const BUILD = '20261210-161658';
 // 🔄 페이지 캐시 무효화 (2026-09-13) — GitHub Pages 는 me.html 도 max-age=600 으로 준다.
 //   09-13 실측: 이다연 18:55~19:02 "오답노트 열기" 8회 = 답이 올라와 있는데 옛 화면을 보던 구간.
 //   (데이터는 refreshData 가 맡지만 페이지 파일 자체는 그대로였다)
@@ -1489,6 +1489,18 @@ function penDraw(st, s, from, live){
   if (s.erase && live) penComposite(st);
 }
 function penRedraw(st){ st.ictx.clearRect(0,0,st.W,st.H); st.strokes.forEach(s=>penDraw(st,s,1,false)); penComposite(st); }
+// 칠판 모드 선 보정 (2026-12-10 원장 「손으로 쓰니까 … 울퉁불퉁」): 옛 적외선 칠판은 점이 떨려 들어온다.
+//   들어온 점을 바로 쓰지 않고 지난 점 쪽으로 당겨(따라가기 비율 BOARD_SMOOTH) 떨림을 편다. 아주 가까운 점은 버린다.
+//   칠판 모드(board=1)에서만 켠다. 아이 앱·작은 펜 칸은 그대로.
+const BOARD_SMOOTH = BOARD_MODE ? 0.35 : 0;
+function penPush(st, p){
+  const pts = st.cur.pts;
+  if (!BOARD_SMOOTH || !pts.length){ pts.push(p); return; }
+  const q = pts[pts.length-1];
+  const x = q[0] + (p[0]-q[0])*BOARD_SMOOTH, y = q[1] + (p[1]-q[1])*BOARD_SMOOTH;
+  if (Math.hypot(x-q[0], y-q[1]) < 0.8) return;
+  pts.push([x, y, p[2]]);
+}
 function penBind(st){   // 포인터 필기 공용(작은 펜 칸·전체화면 판서)
   const cv = st.cv;
   const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX-r.left, e.clientY-r.top, e.pressure||0.5]; };
@@ -1505,10 +1517,14 @@ function penBind(st){   // 포인터 필기 공용(작은 펜 칸·전체화면 
     if (!st.cur) return; e.preventDefault();
     const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
     const from = st.cur.pts.length;
-    (evs.length ? evs : [e]).forEach(ev => st.cur.pts.push(pos(ev)));
-    penDraw(st, st.cur, from, true);
+    (evs.length ? evs : [e]).forEach(ev => penPush(st, pos(ev)));
+    if (st.cur.pts.length > from) penDraw(st, st.cur, from, true);
   });
-  const up = () => { st.cur = null; };
+  const up = e => {
+    // 칠판 모드: 따라오던 점이 손 뗀 자리까지 마저 닿게 마지막 점을 하나 더 찍는다
+    if (st.cur && BOARD_SMOOTH && e && e.clientX !== undefined && st.cur.pts.length > 1){ const from = st.cur.pts.length; st.cur.pts.push(pos(e)); penDraw(st, st.cur, from, true); }
+    st.cur = null;
+  };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('pointerleave', up);
 }
 // ── 🖊 전체화면 판서 (2026-09-07 원장 "쓰는 동안 화면이 움직이고 문제 위에 못 쓴다") ──
