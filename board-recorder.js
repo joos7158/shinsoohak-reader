@@ -95,8 +95,8 @@
         ctx.drawImage(board.cv,r.x,r.y,r.width,r.height,dx+r.left*k,dy+r.top*k,r.cssW*k,r.cssH*k);
       };
       paint();s.stream=out.captureStream(15);s.mic.getAudioTracks().forEach(t=>s.stream.addTrack(t));
-      const type=mimeType(MediaRecorder);s.recorder=new MediaRecorder(s.stream,{...(type?{mimeType:type}:{}),videoBitsPerSecond:1800000,audioBitsPerSecond:128000});
-      s.recorder.ondataavailable=e=>{if(e.data.size){s.chunks.push(e.data);s.bytes+=e.data.size;if(s.bytes>=100*1024*1024)stop('파일 크기 한도에 도달해 녹화를 마쳤어요.');}};
+      const type=mimeType(MediaRecorder);s.recorder=new MediaRecorder(s.stream,{...(type?{mimeType:type}:{}),videoBitsPerSecond:root.BOARD_VBPS||1800000,audioBitsPerSecond:root.BOARD_ABPS||128000});
+      s.recorder.ondataavailable=e=>{if(e.data.size){s.chunks.push(e.data);s.bytes+=e.data.size;if(s.bytes>=(root.BOARD_MAX_BYTES||100*1024*1024))stop('파일 크기 한도에 도달해 녹화를 마쳤어요.');}};
       s.recorder.onerror=()=>{s.error=true;stop('녹화가 중단됐어요. 남아 있는 영상을 확인해 주세요.');};
       s.recorder.onstop=async()=>{
         cleanup(s);if(session===s)session=null;label();
@@ -121,6 +121,6 @@
   function beforeClose(){if(busy()){status('먼저 녹화 종료 또는 마이크 연결 취소를 눌러주세요.');return false;}if(panel)document.body.appendChild(panel);return true;}
   window.addEventListener('beforeunload',e=>{if(busy()){e.preventDefault();e.returnValue='';}});
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&busy())stop('화면을 벗어나 녹화를 마쳤어요.');});
-  root.BoardRecorder={mount,beforeClose,stop,busy,attach,encoded,playReply,has:cid=>attachments.has(cid),clear:cid=>attachments.delete(cid),hasResult:()=>!!result};
+  root.BoardRecorder={mount,beforeClose,stop,busy,attach,encoded,playReply,has:cid=>attachments.has(cid),clear:cid=>attachments.delete(cid),hasResult:()=>!!result,resultInfo:()=>result?{created:result.created,cid:result.cid,size:result.blob.size}:null};
   db().then(database=>{const tx=database.transaction('drafts');const req=tx.objectStore('drafts').get('latest');req.onsuccess=()=>{if(!result&&!session&&req.result?.blob){result=req.result;}};}).catch(()=>{});
 })(typeof window!=='undefined'?window:globalThis);

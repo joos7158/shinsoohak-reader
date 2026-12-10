@@ -333,7 +333,7 @@
 <script src="me_rewards.js"></script>
 <script src="book_index.js"></script>
 <script src="question-photo.js?v=20261011-board"></script>
-<script src="board-recorder.js?v=20261014-mp4"></script>
+<script src="board-recorder.js?v=20261210-board"></script>
 <script>
 // 📱 2026-08-28 원장 승인 — "앱처럼": 한 번 열면 토큰을 이 폰에 기억해서, 다음부터는
 //   홈 화면 아이콘(주소만 열어도)으로 자기 페이지가 바로 뜬다. 복구 경로 = 오답노트 표지 QR.
@@ -347,6 +347,11 @@ let SID = QS.get('s') || '';
 // 💬 &k=답장열쇠 — 카톡 알림 링크에 실려 온다. 있으면 선생님 보기 + "답 보내기" 칸. 원장 폰에만 기억한다.
 let RKEY = QS.get('k') || '';
 const TEACHER = QS.get('v') === 't' || !!RKEY;
+// 🖥 2026-12-10 칠판 모드 — 원장 답장 열쇠(&k=)가 있고 &board=1 이면, 자유질문 빈 칠판을 바로 연다.
+// 전자칠판에 연결한 노트북의 「칠판 시작 화면」(학원 PC 안 파일)에서 아이 이름을 누르면 이 꼴로 열린다. 아이 화면엔 영향 없음.
+const BOARD_MODE = !!RKEY && QS.get('board') === '1';
+let BOARD_OPENED_AT = 0;
+if (BOARD_MODE) { window.BOARD_VBPS = 500000; window.BOARD_ABPS = 64000; window.BOARD_MAX_BYTES = 19 * 1024 * 1024; }
 try { if (RKEY) localStorage.setItem('me_rkey', RKEY); else if (TEACHER) RKEY = localStorage.getItem('me_rkey') || ''; } catch(e) {}
 const JUMP = QS.get('q') || '';
 try {
@@ -837,7 +842,7 @@ function replyBody(t){
 //   · 저장은 이 기기 localStorage — **정본 아님**. 기기를 바꾸면 한 번 더 NEW 로 보일 뿐.
 //   · 원장 화면(TEACHER)에는 안 뜬다 — 아이 것을 원장이 대신 읽어치우면 안 되니까.
 // 🔖 배포 표식 — pre-commit 훅이 me.html 을 커밋할 때마다 자동으로 올린다(사람이 기억하지 않는다).
-const BUILD = '20261120-180330';
+const BUILD = '20261210-130508';
 // 🔄 페이지 캐시 무효화 (2026-09-13) — GitHub Pages 는 me.html 도 max-age=600 으로 준다.
 //   09-13 실측: 이다연 18:55~19:02 "오답노트 열기" 8회 = 답이 올라와 있는데 옛 화면을 보던 구간.
 //   (데이터는 refreshData 가 맡지만 페이지 파일 자체는 그대로였다)
@@ -1551,6 +1556,7 @@ async function boardOpen(cid, key, selectedPhoto){
   const st = PEN['board'] = BOARD = {cv, ctx:null, W, H: Math.max(window.innerHeight*2, 1400), dpr, strokes:[], cur:null, color:'#1a1a1a', width:2.8, penSeen:false, bg:null, bgW:0, bgH:0, cid, key};
   penSize(st); penBind(st);
   window.BoardRecorder?.mount(st);
+  if (BOARD_MODE) boardModeBar(ov, cid, key);
   st.resizeObserver = new ResizeObserver(()=>{
     if (BOARD!==st) return;
     const width=Math.min(ov.querySelector('.bwrap').clientWidth,1400);
@@ -1582,6 +1588,15 @@ async function boardOpen(cid, key, selectedPhoto){
       ov.querySelector('.bmsg').textContent=error.message;
       ov.querySelector('[onclick^="boardAttach"]').disabled=true;
     }
+    return;
+  }
+  // 자유질문(사진 없음) = 빈 칠판. 예전엔 "문제 데이터를 못 찾았어요" 글자가 바탕에 찍혔다 (2026-12-10).
+  if (key === 'free') {
+    const c = document.createElement('canvas'); c.width = Math.max(2, Math.round(W*dpr)); c.height = Math.max(2, Math.round(40*dpr));
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+    st.bg = c; st.bgW = W; st.bgH = 40;
+    penRedraw(st);
+    const m0 = ov.querySelector('.bmsg'); if (m0) m0.remove();
     return;
   }
   // 문제 그림 — 화면 폭에 맞춰 html2canvas 로 찍는다. 실패하면 글자만이라도 깐다.
@@ -1798,7 +1813,56 @@ function boxCard(o){
     <span class="ck">✅ 손에 잡힘${seg? ' · '+rlink('강의 다시보기', `#u${seg[0]}q${seg[1]}`):''}</span>
   </div>`;
 }
-document.addEventListener('DOMContentLoaded', function(){ render(); jumpTo(JUMP); markNew(); liveReplies(); refreshData(); checkBuild(); });
+document.addEventListener('DOMContentLoaded', function(){ render(); jumpTo(JUMP); markNew(); liveReplies(); refreshData(); checkBuild(); if (BOARD_MODE) boardModeStart(); });
+// ── 🖥 칠판 모드 (2026-12-10) ─────────────────────────────
+function boardModeStart(tries){
+  tries = tries || 0;
+  const el = document.getElementById('card_free');
+  if (!el || !document.getElementById('tr_card_free')) {
+    if (tries < 40) return setTimeout(() => boardModeStart(tries + 1), 250);
+    alert('이 아이의 오답노트를 열지 못했어요. 칠판 시작 화면에서 다시 골라 주세요.');
+    return;
+  }
+  BOARD_OPENED_AT = Date.now();
+  boardOpen('card_free', 'free');
+}
+function boardModeName(){
+  // 공개 데이터엔 이름이 없다. 시작 화면이 주소 # 뒤(서버로 안 감)에 실어 보낸 이름만 쓴다.
+  try { return decodeURIComponent((location.hash.match(/(?:^#|&)n=([^&]*)/) || [])[1] || '').slice(0, 10); } catch(e) { return ''; }
+}
+function boardModeBar(ov, cid, key){
+  const bar = ov.querySelector('.btb'); if (!bar) return;
+  const wrap = document.createElement('div');
+  wrap.className = 'bm-send';
+  wrap.style.cssText = 'flex-basis:100%;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px';
+  const who = boardModeName();
+  wrap.innerHTML = `<b style="font-size:18px;color:#1f3b73">${who ? esc(who) + ' 학생에게 보낼 영상' : '이 학생에게 보낼 영상'}</b>
+    <input id="bm_q" maxlength="40" placeholder="질문 한 줄 (선택) — 예: 근과 계수의 관계" style="flex:1;min-width:200px;font-size:18px;padding:8px;border:1px solid #c9a96a;border-radius:8px">
+    <button class="pbtn" id="bm_send" style="background:#1f5fbf;color:#fff;border-color:#1f5fbf;font-size:18px;padding:8px 18px">📨 아이에게 보내기</button>`;
+  bar.appendChild(wrap);
+  wrap.querySelector('#bm_send').onclick = () => boardModeSend(cid, key);
+}
+async function boardModeSend(cid, key){
+  const R = window.BoardRecorder; if (!R) return;
+  if (R.busy()) { alert('먼저 ■ 녹화 종료를 눌러 주세요.'); return; }
+  const info = R.resultInfo && R.resultInfo();
+  // 이 칠판을 연 뒤에 찍은 영상만 보낸다 — 앞 아이 영상(기기 임시 보관분)이 다음 아이에게 가는 일을 막는다.
+  if (!info || info.created < BOARD_OPENED_AT) { alert('이 학생 영상이 아직 없어요. 빨간 녹화 단추로 녹화하고 ■ 녹화 종료를 누른 뒤 보내 주세요.'); return; }
+  const q = (document.getElementById('bm_q')?.value || '').trim();
+  if (!R.attach(cid)) return;                       // 붙이면 칠판이 닫힌다
+  const ta = document.getElementById('tr_' + cid); if (ta) ta.value = q;
+  boardModeBanner('🎬 영상을 올리는 중이에요… 이 창을 닫지 마세요.', '#8a5a00');
+  await teacherSend(cid, key);
+  const s = (document.getElementById('trs_' + cid) || {}).textContent || '';
+  if (s.indexOf('✅') === 0) boardModeBanner('✅ 보냈어요. 아이 오답노트에 「풀이 영상」이 들어갔어요.<br>이 창을 닫고 칠판 시작 화면에서 다음 아이를 고르세요.', '#2e7d32');
+  else boardModeBanner('⚠ ' + esc(s || '보내지 못했어요.') + '<br>영상은 이 기기에 보관돼 있어요. 아래 답 보내기를 한 번 더 눌러 보세요.', '#b42335');
+}
+function boardModeBanner(html, color){
+  let b = document.getElementById('bm_banner');
+  if (!b) { b = document.createElement('div'); b.id = 'bm_banner'; document.body.appendChild(b); }
+  b.style.cssText = 'position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:10002;background:#fff;border:3px solid ' + color + ';color:' + color + ';font-size:22px;font-weight:700;padding:18px 26px;border-radius:16px;box-shadow:0 8px 40px #0004;max-width:90vw;text-align:center;line-height:1.5';
+  b.innerHTML = html;
+}
 </script>
 <!-- 📷 질문 사진 파일선택 — 모바일에선 카메라/갤러리 선택창이 뜬다 (askbox 공용) -->
 <input type="file" id="qphoto_file" accept="image/*" style="display:none" onchange="phOnPick(this)">
