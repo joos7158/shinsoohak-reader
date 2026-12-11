@@ -14,7 +14,7 @@ window.ME_REWARDS = {
    "2026-09-23",
    "2026-11-25"
   ],
-  "today": "2026-12-10"
+  "today": "2026-12-11"
  },
  "a2oUfrMpGPlQW0veGZoM5Q": {
   "stamps": 6,
@@ -32,7 +32,7 @@ window.ME_REWARDS = {
    "2026-10-17",
    "2026-10-22"
   ],
-  "today": "2026-12-10"
+  "today": "2026-12-11"
  },
  "IywvFfBf-6KH3O4MS7PqqQ": {
   "stamps": 9,
@@ -54,7 +54,7 @@ window.ME_REWARDS = {
    "2026-10-28",
    "2026-12-09"
   ],
-  "today": "2026-12-10"
+  "today": "2026-12-11"
  },
  "mzsdyDG658RvaW4ZeG2qsA": {
   "stamps": 4,
@@ -69,7 +69,7 @@ window.ME_REWARDS = {
    "2026-10-14",
    "2026-10-16"
   ],
-  "today": "2026-12-10"
+  "today": "2026-12-11"
  },
  "PbcD92Dv87ukiUoSIhypUw": {
   "stamps": 5,
@@ -85,7 +85,7 @@ window.ME_REWARDS = {
    "2026-10-16",
    "2026-10-21"
   ],
-  "today": "2026-12-10"
+  "today": "2026-12-11"
  },
  "haOPA17TodCIFf0HoU8z3A": {
   "stamps": 11,
@@ -109,7 +109,7 @@ window.ME_REWARDS = {
    "2026-10-10",
    "2026-10-13"
   ],
-  "today": "2026-12-10"
+  "today": "2026-12-11"
  },
  "BrCadZk4dgNpTxQg8u8qcQ": {
   "stamps": 4,
@@ -125,7 +125,7 @@ window.ME_REWARDS = {
    "2026-09-30",
    "2026-10-13"
   ],
-  "today": "2026-12-10"
+  "today": "2026-12-11"
  },
  "Dq57-e2nPl01TtHsM-Xtuw": {
   "stamps": 11,
@@ -149,7 +149,7 @@ window.ME_REWARDS = {
    "2026-10-21",
    "2026-10-24"
   ],
-  "today": "2026-12-10"
+  "today": "2026-12-11"
  },
  "qyW_ZLn0AEWZmFat76kQ4w": {
   "stamps": 60,
@@ -201,7 +201,7 @@ window.ME_REWARDS = {
    "2026-09-29",
    "2026-10-07"
   ],
-  "today": "2026-12-10"
+  "today": "2026-12-11"
  },
  "L-0jFQ2UTmnO4308juedZw": {
   "stamps": 3,
@@ -215,7 +215,7 @@ window.ME_REWARDS = {
    "2026-10-13",
    "2026-11-05"
   ],
-  "today": "2026-12-10"
+  "today": "2026-12-11"
  },
  "Mvyuvyc4aXfF7qK_a79DZw": {
   "stamps": 8,
@@ -234,7 +234,7 @@ window.ME_REWARDS = {
    "2026-10-29",
    "2026-11-10"
   ],
-  "today": "2026-12-10"
+  "today": "2026-12-11"
  },
  "4fWLMN7ybNWqk_IWZYr5zQ": {
   "stamps": 28,
@@ -265,7 +265,7 @@ window.ME_REWARDS = {
    "2026-12-06",
    "2026-12-07"
   ],
-  "today": "2026-12-10"
+  "today": "2026-12-11"
  },
  "QymwTX87H7xSJtAsB2q4jg": {
   "stamps": 18,
@@ -295,7 +295,7 @@ window.ME_REWARDS = {
    "2026-10-22",
    "2026-10-24"
   ],
-  "today": "2026-12-10"
+  "today": "2026-12-11"
  },
  "UQ43f7baq7LRh0t_2B4m7Q": {
   "stamps": 27,
@@ -323,7 +323,7 @@ window.ME_REWARDS = {
    "2026-11-27",
    "2026-12-07"
   ],
-  "today": "2026-12-10"
+  "today": "2026-12-11"
  },
  "two5_UoBGrOoKWv6uWq5-w": {
   "stamps": 1,
@@ -335,7 +335,7 @@ window.ME_REWARDS = {
   "scan": [
    "2026-10-24"
   ],
-  "today": "2026-12-10"
+  "today": "2026-12-11"
  },
  "aG8aMT-yg-zPFfl5YqoAVw": {
   "stamps": 4,
@@ -350,13 +350,13 @@ window.ME_REWARDS = {
    "2026-11-05",
    "2026-11-10"
   ],
-  "today": "2026-12-10"
+  "today": "2026-12-11"
  },
  "-y2XKWWWXqVLfhP2QgYBxg": {
   "stamps": 11,
-  "redeemed": 0,
+  "redeemed": 1,
   "per": 10,
-  "gift": "편의점 5천원 기프티콘",
+  "gift": "문화상품권 5천원",
   "days": [],
   "gold": [
    "삼각형의 무게중심과 선분의 길이",
@@ -373,13 +373,13 @@ window.ME_REWARDS = {
    "2026-12-02",
    "2026-12-08"
   ],
-  "today": "2026-12-10"
+  "today": "2026-12-11"
  },
  "H-U7NmlUs5ml7lFC0Dtvgw": {
   "stamps": 11,
-  "redeemed": 0,
+  "redeemed": 1,
   "per": 10,
-  "gift": "편의점 5천원 기프티콘",
+  "gift": "문화상품권 5천원",
   "days": [],
   "gold": [
    "삼각형의 두 변의 중점을 연결한 선분"
@@ -396,7 +396,7 @@ window.ME_REWARDS = {
    "2026-12-02",
    "2026-12-08"
   ],
-  "today": "2026-12-10"
+  "today": "2026-12-11"
  },
  "8bPDj77vIvmNSOpRs3PzVQ": {
   "stamps": 1,
@@ -408,7 +408,7 @@ window.ME_REWARDS = {
   "scan": [
    "2026-11-10"
   ],
-  "today": "2026-12-10"
+  "today": "2026-12-11"
  },
  "rgWEUQtcI-YzuOb7yGfXBw": {
   "stamps": 2,
@@ -421,7 +421,7 @@ window.ME_REWARDS = {
    "2026-12-02",
    "2026-12-09"
   ],
-  "today": "2026-12-10"
+  "today": "2026-12-11"
  },
  "2nlytJrvx-A58OYtY3hfzA": {
   "stamps": 1,
@@ -433,7 +433,7 @@ window.ME_REWARDS = {
   "scan": [
    "2026-12-08"
   ],
-  "today": "2026-12-10"
+  "today": "2026-12-11"
  },
  "M8etR4EcAoHBQ-s2Udo12A": {
   "stamps": 0,
@@ -443,7 +443,7 @@ window.ME_REWARDS = {
   "days": [],
   "gold": [],
   "scan": [],
-  "today": "2026-12-10"
+  "today": "2026-12-11"
  },
  "WITqLfrdtuDYZk3XvxyClw": {
   "stamps": 0,
@@ -453,7 +453,7 @@ window.ME_REWARDS = {
   "days": [],
   "gold": [],
   "scan": [],
-  "today": "2026-12-10"
+  "today": "2026-12-11"
  },
  "demo": {
   "stamps": 6,
@@ -464,6 +464,6 @@ window.ME_REWARDS = {
   "gold": [
    "(예시) 두 점 사이의 거리"
   ],
-  "today": "2026-12-10"
+  "today": "2026-12-11"
  }
 };
