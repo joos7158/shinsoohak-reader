@@ -842,7 +842,7 @@ function replyBody(t){
 //   · 저장은 이 기기 localStorage — **정본 아님**. 기기를 바꾸면 한 번 더 NEW 로 보일 뿐.
 //   · 원장 화면(TEACHER)에는 안 뜬다 — 아이 것을 원장이 대신 읽어치우면 안 되니까.
 // 🔖 배포 표식 — pre-commit 훅이 me.html 을 커밋할 때마다 자동으로 올린다(사람이 기억하지 않는다).
-const BUILD = '20261210-161658';
+const BUILD = '20261215-012955';
 // 🔄 페이지 캐시 무효화 (2026-09-13) — GitHub Pages 는 me.html 도 max-age=600 으로 준다.
 //   09-13 실측: 이다연 18:55~19:02 "오답노트 열기" 8회 = 답이 올라와 있는데 옛 화면을 보던 구간.
 //   (데이터는 refreshData 가 맡지만 페이지 파일 자체는 그대로였다)
@@ -991,11 +991,12 @@ function vplay(btn){
 //   즉시 보여준다(localStorage). 내일 정본이 따라오면 그 자리는 정본 값으로 대체된다.
 //   다른 아이와 비교 없음 — 자기 판만.
 function _rw(){ return (window.ME_REWARDS||{})[SID] || null; }
-function _stampKey(){ return 'me_stamp_' + SID + '_' + new Date().toISOString().slice(0,10); }
+function _studyDay(){ return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date()); }
+function _stampKey(){ return 'me_stamp_' + SID + '_' + _studyDay(); }
 function _rwCount(R){
   const base = R.stamps - R.redeemed*R.per;
   let pend = 0;
-  try { if (!IS_DEMO && localStorage.getItem(_stampKey()) && !(R.days||[]).includes(R.today) && !(R.days||[]).includes(new Date().toISOString().slice(0,10))) pend = 1; } catch(e){}
+  try { if (!IS_DEMO && localStorage.getItem(_stampKey()) && !(R.days||[]).includes(_studyDay())) pend = 1; } catch(e){}
   return {cur: base + pend, pend};
 }
 function rewardHtml(){
@@ -1020,8 +1021,8 @@ function rewardHtml(){
 function toast(t){ const d=document.createElement('div'); d.className='toast'; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),2500); }
 // 오늘 첫 행동에 도장 1개 — 같은 날 두 번째부터는 조용히(상한 1개).
 function stampToday(){
-  const R = _rw(); if (!R || IS_DEMO) return;
-  const today = new Date().toISOString().slice(0,10);
+  const R = _rw(); if (!R || IS_DEMO || TEACHER) return;
+  const today = _studyDay();
   try {
     if ((R.days||[]).includes(today) || localStorage.getItem(_stampKey())) return;
     localStorage.setItem(_stampKey(), '1');
@@ -1029,6 +1030,7 @@ function stampToday(){
   const el = document.getElementById('reward');
   if (el) el.outerHTML = rewardHtml();
   const {cur} = _rwCount(R);
+  document.dispatchEvent(new CustomEvent('study-reward'));
   toast(cur >= (R.per||10) ? '🎁 도장판 완성! 선생님께 보여주세요' : '🔵 도장 +1');
 }
 function render(){
@@ -1036,6 +1038,8 @@ function render(){
   RC = (D && D.리더코드) || (SID.length <= 6 ? SID : '');
   // 🔒 2026-11-08 원장 — 휴원·퇴원생(me_close.py). 데이터는 없고 표시만 남는다. 다시 오면 같은 링크로 열린다.
   if (D && D.닫힘) {
+    document.querySelector('dialog.sk-palace')?.close();
+    document.querySelector('.sk-celebrate')?.remove();
     // 폰 캐시의 옛 데이터로 홈·질문함이 먼저 떴어도(refreshData 가 뒤늦게 닫힘을 받는 경우) 같이 걷는다.
     document.querySelectorAll('.qi-entry,#question-inbox,#student-home,#student-home-nav,#student-home-toolbar').forEach(e => e.remove());
     app.hidden = false;
@@ -1164,7 +1168,10 @@ function pickAns(id, chosen, mark, el){
     vd.className = 'verdict ok';
     vd.textContent = '✅ 맞았어요 — 다음 수업에서 선생님이 한 번 더 확인해요. 그때도 혼자 풀리면 진짜 내 것!';
     logAct('정복 ⭕ ' + t);
-    if (OK_KEY[id]) memSet(OK_KEY[id], 1);
+    if (OK_KEY[id] && !TEACHER) {
+      if (!IS_DEMO) memSet(OK_KEY[id], 1);
+      document.dispatchEvent(new CustomEvent('study-reward', {detail:{correct:OK_KEY[id]}}));
+    }
   } else {
     vd.className = 'verdict no';
     vd.textContent = '아직 헷갈리는구나 — 괜찮아요. 강의 한 번 보고, 막힌 곳은 다음 수업에서 선생님이랑 같이 봐요.';
@@ -1890,7 +1897,15 @@ function boardModeBanner(html, color){
 <script src="student-home-persona.js?v=20261028"></script>
 <script src="student-home-cat.js?v=20261028"></script>
 <script src="student-home-feed.js?v=20261011"></script>
-<script src="student-home.js?v=20261120b"></script>
+<link rel="stylesheet" href="kingdom/stars.css?v=1215">
+<script src="kingdom/reward.js?v=1215"></script>
+<script src="kingdom/stars.js?v=1215"></script>
+<link rel="stylesheet" href="kingdom/palace.css?v=1215">
+<script src="kingdom/world.js?v=1215"></script>
+<link rel="stylesheet" href="kingdom/visit.css?v=1215">
+<script src="kingdom/invite.js?v=1215"></script>
+<script src="kingdom/palace.js?v=1215"></script>
+<script src="student-home.js?v=20261215"></script>
 </body>
 </html>
 
