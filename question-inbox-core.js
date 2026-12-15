@@ -1,6 +1,14 @@
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.QuestionInboxCore=api;})(globalThis,function(){
   'use strict';
   const time=v=>Number.isFinite(Date.parse(v))?Date.parse(v):0;
+  // 같은 보관함을 쓰더라도 개별 문제와 풀이 기록은 질문·답장 목록에 섞지 않는다.
+  function isPenRecord(row){
+    if (!row || /^pen_/i.test(row.card||'') || row.type==='개별 문제') return true;
+    const t=String(row.rawText||row.text||row.답||'').trim();
+    if (/^[^가-힣\s]{0,8}\s*개별풀이(?:\s|$)/u.test(t)) return true;
+    // 이전 형식의 정적 답변은 카드 번호와 유형이 빠질 수 있다.
+    return t.startsWith('{') && /"key"\s*:/.test(t) && /"title"\s*:/.test(t) && /"at"\s*:/.test(t);
+  }
   const clean=v=>String(v||'').replace(/\s*\[카드:[^\]]+\]\s*$/,'').replace(/^🙋(?:자유)?질문(?:사진)?\s*[—-]?\s*/,'').trim();
   const answerId=v=>(String(v||'').match(/^\[질문ID:(q-[a-f0-9]{16})\]\r?\n/)||[])[1]||'';
   const answerText=v=>String(v||'').replace(/^\[질문ID:q-[a-f0-9]{16}\]\r?\n/,'');
@@ -13,6 +21,7 @@
   function tagAnswer(id,text){return /^q-[a-f0-9]{16}$/.test(id)?`[질문ID:${id}]\n${answerText(text)}`:String(text||'');}
   function replyId(r){return 'r-'+questionId({at:r.at,text:r.text??r.답??''}).slice(2);}
   function coalesceQuestions(questions){
+    questions=questions.filter(q=>!isPenRecord(q));
     const photoOnly=q=>/^🙋(?:자유)?질문사진\s/.test(String(q.text||''));
     const body=q=>clean(q.text).replace(/\s*(?:\[사진\]|📷)\s*$/,'').replace(/[「」]/g,'').replace(/\s+/g,' ').trim();
     const photos=questions.filter(photoOnly),texts=questions.filter(q=>!photoOnly(q)),used=new Set();
@@ -41,13 +50,14 @@
     }
     function get(key,title){const meta=identity(key,title);if(!groups.has(meta.id))groups.set(meta.id,{...meta,questions:[],replies:[]});return groups.get(meta.id);}
     questions.forEach((q,i)=>{
+      if(isPenRecord(q))return;
       const raw=String(q.text||''),key=(raw.match(/\[카드:([^\]]+)\]/)||[])[1]||(/^🙋자유질문/.test(raw)?'free':'');
       const title=(raw.match(/「([^」]+)」/)||[])[1]||'';
       const g=get(key||(!title?'unlinked:'+i:''),title);
       g.questions.push({...q,rawText:raw,text:clean(raw),kind:'question'});
     });
-    [...cards.flatMap(c=>(c.replies||[]).map(r=>({card:c.key,type:c.key==='free'?'':c.title,text:r.답,at:r.at}))),...replies].forEach(r=>{
-      if(!r.text)return;
+    [...cards.flatMap(c=>(c.replies||[]).filter(r=>!isPenRecord(r)).map(r=>({card:c.key,type:c.key==='free'?'':c.title,text:r.답,at:r.at}))),...replies].forEach(r=>{
+      if(isPenRecord(r)||!r.text)return;
       const g=get(r.card,r.type),stamp=time(r.at);
       if(!g.replies.some(x=>x.text===r.text&&(time(x.at)===stamp||String(x.at).slice(0,10)===String(r.at).slice(0,10))))g.replies.push({...r,kind:'reply'});
     });
@@ -91,5 +101,5 @@
     rows.forEach(r=>{r.replies.sort((a,b)=>time(a.at)-time(b.at));r.waiting=!r.replies.length&&!r.uncertain;r.updated=Math.max(r.updated,...r.replies.map(a=>time(a.at)));});
     return {items:rows.sort((a,b)=>b.updated-a.updated),unlinked:unlinked.sort((a,b)=>b.updated-a.updated)};
   }
-  return {build,problems,coalesceQuestions,time,clean,questionId,replyId,answerId,answerText,tagAnswer};
+  return {build,problems,coalesceQuestions,isPenRecord,time,clean,questionId,replyId,answerId,answerText,tagAnswer};
 });

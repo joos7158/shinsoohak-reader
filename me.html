@@ -324,6 +324,7 @@
   }
 </style>
 <link rel="stylesheet" href="question-inbox.css?v=20261017-problem">
+<link rel="stylesheet" href="student-problems.css?v=20261216">
 </head>
 <body>
 <header class="academy-brand" aria-label="신수학학원">
@@ -849,7 +850,7 @@ function replyBody(t){
 //   · 저장은 이 기기 localStorage — **정본 아님**. 기기를 바꾸면 한 번 더 NEW 로 보일 뿐.
 //   · 원장 화면(TEACHER)에는 안 뜬다 — 아이 것을 원장이 대신 읽어치우면 안 되니까.
 // 🔖 배포 표식 — pre-commit 훅이 me.html 을 커밋할 때마다 자동으로 올린다(사람이 기억하지 않는다).
-const BUILD = '20261215-143050';
+const BUILD = '20261216-015656';
 // 🔄 페이지 캐시 무효화 (2026-09-13) — GitHub Pages 는 me.html 도 max-age=600 으로 준다.
 //   09-13 실측: 이다연 18:55~19:02 "오답노트 열기" 8회 = 답이 올라와 있는데 옛 화면을 보던 구간.
 //   (데이터는 refreshData 가 맡지만 페이지 파일 자체는 그대로였다)
@@ -956,6 +957,7 @@ function refreshData(){
     const after  = JSON.stringify(d[SID] || null);
     if (before === after) return;                 // 달라진 게 없으면 화면을 건드리지 않는다
     window.ME_DATA = d;
+    syncStudentProblems();
     render(); jumpTo(JUMP); markNew(); liveReplies();
   }).catch(function(){});
 }
@@ -1321,8 +1323,12 @@ function askSend(id, btn){
 //   숙제·수업·"그냥 이게 안 풀려요" 같은 문항 밖 질문도 여기로 온다.
 //   🔴 문항 카드와 달리 **내용이 필수**다 — 붙일 문항이 없으니 빈 전송은 원장이 읽을 수 없다.
 //   답장은 유형이 없으므로 `_자유` 키로 쌓이고 D.자유답변 으로 내려온다.
+function visibleReplies(rows){
+  const core = window.QuestionInboxCore;
+  return core?.isPenRecord ? (rows||[]).filter(r=>!core.isPenRecord(r)) : [];
+}
 function freeAskHtml(D){
-  const rp = (D && D.자유답변) || [];
+  const rp = visibleReplies(D && D.자유답변);
   const reply = rp.map(r => `<div class="reply" ${replyAttr(r.답, r.at)}>
       <div class="rh">💬 선생님 답</div>
       ${replyBody(r.답)}
@@ -1734,7 +1740,7 @@ async function teacherSend(cid, key){
 function liveReplies(){
   if (!SID || IS_DEMO || !QPHOTO || SID.length < 12) return;
   fetch(QPHOTO + '?t=' + encodeURIComponent(SID) + '&mode=replies&_=' + Date.now()).then(r=>r.json()).then(j=>{
-    const rs = j.replies || []; let n = 0, firstEl = null;
+    const rs = visibleReplies(j.replies); let n = 0, firstEl = null;
     rs.forEach(r => {
       let el = null;
       if (r.card === 'free') el = document.getElementById('card_free');
@@ -1797,7 +1803,7 @@ function actsHtml(i, o){
   // 💬 선생님 답 — 2026-08-25. 아이가 물은 뒤 답이 없으면 그 창구는 두 번째부터 안 쓴다.
   //   답은 카드 **안에** 남는다(따로 알림을 보내지 않는다 — 아이가 열었을 때 거기 있으면 된다).
   //   여러 번 주고받을 수 있게 배열로 받는다.
-  const rp = (o && o.답변) || [];
+  const rp = visibleReplies(o && o.답변);
   const reply = rp.map(r => `<div class="reply" ${replyAttr(r.답, r.at)}>
       <div class="rh">💬 선생님 답</div>
       ${replyBody(r.답)}
@@ -1899,7 +1905,7 @@ function boardModeBanner(html, color){
 <!-- 📷 질문 사진 파일선택 — 모바일에선 카메라/갤러리 선택창이 뜬다 (askbox 공용) -->
 <input type="file" id="qphoto_file" accept="image/*" style="display:none" onchange="phOnPick(this)">
 <!-- student-home-live -->
-<script src="question-inbox-core.js?v=20261017-repair1"></script>
+<script src="question-inbox-core.js?v=20261216"></script>
 <script src="question-inbox-links.js?v=20261017-repair1"></script>
 <script src="question-inbox.js?v=20261108-close"></script>
 <script src="student-home-core.js?v=20261016"></script>
@@ -1915,6 +1921,18 @@ function boardModeBanner(html, color){
 <script src="kingdom/invite.js?v=1215"></script>
 <script src="kingdom/palace.js?v=1215"></script>
 <script src="student-home.js?v=20261215"></script>
+<script src="pen-transport.js?v=20261216"></script>
+<script src="student-problems.js?v=20261216"></script>
+<script>
+function syncStudentProblems() {
+  if (!window.PenApi || !window.StudentProblems) return;
+  const student = window.ME_DATA?.[SID];
+  const enabled = !!SID && !IS_DEMO && !TEACHER && !BOARD_MODE && !!student && !student.닫힘;
+  if (!enabled) return StudentProblems.stop();
+  StudentProblems.start(PenApi, () => PenApi.init({sid: SID, base: QPHOTO, enabled, post: postLog}));
+}
+syncStudentProblems();
+</script>
 </body>
 </html>
 
