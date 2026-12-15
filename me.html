@@ -236,6 +236,12 @@
   #board .btb { display:flex; flex-wrap:wrap; gap:4px; padding:6px 8px; background:#fff6dc; border-bottom:1px solid #e0a020; align-items:center; }
   #board .btb .pbtn { padding:6px 8px; font-size:.85rem; }
   .pbtn.on { background:#e0a020; color:#fff; border-color:#e0a020; }
+  #board .bf-bar { flex-basis:100%; display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:4px; }
+  #board .bf-bar .pbtn { font-size:1rem; padding:8px 12px; }
+  #board .bf-bar .bf-main { background:#1f3b73; color:#fff; border-color:#1f3b73; font-weight:700; cursor:pointer; }
+  #board .bf-bar span:not([data-note]):not([hidden]) { display:inline-flex; gap:6px; align-items:center; }
+  #board .bf-bar [data-no] { width:56px; font-size:1rem; padding:7px 4px; text-align:center; border:1px solid #c9a96a; border-radius:8px; }
+  #board .bf-bar [data-note] { font-size:.9rem; overflow-wrap:anywhere; }
   #board .bwrap { flex:1; overflow:hidden; position:relative; touch-action:none; }
   #board .bwrap canvas { touch-action:none; display:block; }
   #board .bmsg { position:absolute; top:12px; left:12px; background:#fff6dc; border:1px solid #e0a020; border-radius:8px; padding:6px 10px; font-size:.9rem; z-index:2; }
@@ -333,7 +339,8 @@
 <script src="me_rewards.js"></script>
 <script src="book_index.js"></script>
 <script src="question-photo.js?v=20261011-board"></script>
-<script src="board-recorder.js?v=20261210-board"></script>
+<script src="board-recorder.js?v=20261215"></script>
+<script src="board-file.js?v=20261215"></script>
 <script>
 // 📱 2026-08-28 원장 승인 — "앱처럼": 한 번 열면 토큰을 이 폰에 기억해서, 다음부터는
 //   홈 화면 아이콘(주소만 열어도)으로 자기 페이지가 바로 뜬다. 복구 경로 = 오답노트 표지 QR.
@@ -842,7 +849,7 @@ function replyBody(t){
 //   · 저장은 이 기기 localStorage — **정본 아님**. 기기를 바꾸면 한 번 더 NEW 로 보일 뿐.
 //   · 원장 화면(TEACHER)에는 안 뜬다 — 아이 것을 원장이 대신 읽어치우면 안 되니까.
 // 🔖 배포 표식 — pre-commit 훅이 me.html 을 커밋할 때마다 자동으로 올린다(사람이 기억하지 않는다).
-const BUILD = '20261215-012955';
+const BUILD = '20261215-143050';
 // 🔄 페이지 캐시 무효화 (2026-09-13) — GitHub Pages 는 me.html 도 max-age=600 으로 준다.
 //   09-13 실측: 이다연 18:55~19:02 "오답노트 열기" 8회 = 답이 올라와 있는데 옛 화면을 보던 구간.
 //   (데이터는 refreshData 가 맡지만 페이지 파일 자체는 그대로였다)
@@ -1499,10 +1506,11 @@ function penRedraw(st){ st.ictx.clearRect(0,0,st.W,st.H); st.strokes.forEach(s=>
 // 칠판 모드 선 보정 (2026-12-10 원장 「손으로 쓰니까 … 울퉁불퉁」): 옛 적외선 칠판은 점이 떨려 들어온다.
 //   들어온 점을 바로 쓰지 않고 지난 점 쪽으로 당겨(따라가기 비율 BOARD_SMOOTH) 떨림을 편다. 아주 가까운 점은 버린다.
 //   칠판 모드(board=1)에서만 켠다. 아이 앱·작은 펜 칸은 그대로.
+//   태블릿 펜(2026-12-15)은 떨림이 없고 보정하면 선이 늦게 따라오므로 들어온 점을 그대로 쓴다.
 const BOARD_SMOOTH = BOARD_MODE ? 0.35 : 0;
 function penPush(st, p){
   const pts = st.cur.pts;
-  if (!BOARD_SMOOTH || !pts.length){ pts.push(p); return; }
+  if (!BOARD_SMOOTH || st.curPen || !pts.length){ pts.push(p); return; }
   const q = pts[pts.length-1];
   const x = q[0] + (p[0]-q[0])*BOARD_SMOOTH, y = q[1] + (p[1]-q[1])*BOARD_SMOOTH;
   if (Math.hypot(x-q[0], y-q[1]) < 0.8) return;
@@ -1514,6 +1522,7 @@ function penBind(st){   // 포인터 필기 공용(작은 펜 칸·전체화면 
   cv.addEventListener('pointerdown', e => {
     if (e.pointerType==='pen') st.penSeen = true;
     if (e.pointerType==='touch' && st.penSeen) return;
+    st.curPen = e.pointerType==='pen';
     e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch(x){}
     // S펜 뒤 버튼(button 5 / buttons&32) 을 누르고 쓰면 그 획만 지우개
     const er = st.eraser || (e.pointerType==='pen' && ((e.buttons & 32) || e.button === 5));
@@ -1579,7 +1588,7 @@ async function boardOpen(cid, key, selectedPhoto){
   const st = PEN['board'] = BOARD = {cv, ctx:null, W, H: Math.max(window.innerHeight*2, 1400), dpr, strokes:[], cur:null, color:'#1a1a1a', width:2.8, penSeen:false, bg:null, bgW:0, bgH:0, cid, key};
   penSize(st); penBind(st);
   window.BoardRecorder?.mount(st);
-  if (BOARD_MODE) boardModeBar(ov, cid, key);
+  if (BOARD_MODE) { window.BoardFile?.mount(st, ov); boardModeBar(ov, cid, key); }
   st.resizeObserver = new ResizeObserver(()=>{
     if (BOARD!==st) return;
     const width=Math.min(ov.querySelector('.bwrap').clientWidth,1400);
@@ -1649,7 +1658,7 @@ function boardAttach(cid){
   if(window.BoardRecorder?.busy()){ window.BoardRecorder.beforeClose(); return; }
   if(window.BoardRecorder?.hasResult()){ window.BoardRecorder.attach(cid); return; }
   const st = PEN['board']; if (!st) return;
-  PEN_FILE[cid] = st.cv.toDataURL('image/png');
+  PEN_FILE[cid] = window.BoardFile?.snapshot(st) || st.cv.toDataURL('image/png');
   const p = document.getElementById('pf_'+cid); if (p) p.innerHTML = '🖊 판서 그림이 붙었어요 — 아래 <b>답 보내기</b>를 누르면 아이에게 갑니다. <a href="#" onclick="delete PEN_FILE[\'' + cid + '\'];this.parentNode.textContent=\'\';return false">✕ 떼기</a>';
   boardClose();
 }
@@ -1846,7 +1855,7 @@ function boardModeStart(tries){
     alert('이 아이의 오답노트를 열지 못했어요. 칠판 시작 화면에서 다시 골라 주세요.');
     return;
   }
-  BOARD_OPENED_AT = Date.now();
+  BOARD_OPENED_AT = window.BOARD_OPENED_MS = Date.now();
   boardOpen('card_free', 'free');
 }
 function boardModeName(){

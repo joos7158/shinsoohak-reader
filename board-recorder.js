@@ -29,8 +29,11 @@
     }catch(e){button.disabled=false;button.textContent='영상을 불러오지 못했어요 · 다시 시도';}
   }
   const attachments=new Map();
+  const stale=()=>!!(root.BOARD_OPENED_MS&&result&&result.created<root.BOARD_OPENED_MS);
   function attach(cid){
     if(!result||!cid)return false;
+    // 칠판 모드: 이 아이 칠판을 열기 전에 찍은 영상(앞 아이 것)은 어느 단추로도 못 붙인다 (2026-12-15)
+    if(stale()){alert('이 영상은 이 학생 칠판을 열기 전에 찍은 것이라 붙이지 않았어요. 다시 녹화해 주세요.');return false;}
     if(result.blob.size>20*1024*1024){alert('영상 답장 첨부는 20MB까지 가능해요. 이 영상은 저장·공유를 이용하거나 짧게 다시 녹화해 주세요.');return false;}
     if(result.cid!==cid&&!confirm('최근 녹화 영상을 현재 질문의 답장에 붙일까요? 영상 내용을 먼저 확인해 주세요.'))return false;
     attachments.set(cid,{blob:result.blob,id:crypto.randomUUID()});
@@ -121,6 +124,6 @@
   function beforeClose(){if(busy()){status('먼저 녹화 종료 또는 마이크 연결 취소를 눌러주세요.');return false;}if(panel)document.body.appendChild(panel);return true;}
   window.addEventListener('beforeunload',e=>{if(busy()){e.preventDefault();e.returnValue='';}});
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&busy())stop('화면을 벗어나 녹화를 마쳤어요.');});
-  root.BoardRecorder={mount,beforeClose,stop,busy,attach,encoded,playReply,has:cid=>attachments.has(cid),clear:cid=>attachments.delete(cid),hasResult:()=>!!result,resultInfo:()=>result?{created:result.created,cid:result.cid,size:result.blob.size}:null};
+  root.BoardRecorder={mount,beforeClose,stop,busy,attach,encoded,playReply,has:cid=>attachments.has(cid),clear:cid=>attachments.delete(cid),hasResult:()=>!!result&&!stale(),resultInfo:()=>result?{created:result.created,cid:result.cid,size:result.blob.size}:null};
   db().then(database=>{const tx=database.transaction('drafts');const req=tx.objectStore('drafts').get('latest');req.onsuccess=()=>{if(!result&&!session&&req.result?.blob){result=req.result;}};}).catch(()=>{});
 })(typeof window!=='undefined'?window:globalThis);
