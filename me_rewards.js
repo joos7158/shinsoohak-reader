@@ -470,6 +470,18 @@ window.ME_REWARDS = {
   "today": "2026-12-16"
  },
  "dJmjjBG-I9W0X4qAOggpBQ": {
+  "stamps": 1,
+  "redeemed": 0,
+  "per": 10,
+  "gift": "편의점 5천원 기프티콘",
+  "days": [],
+  "gold": [],
+  "scan": [
+   "2026-12-16"
+  ],
+  "today": "2026-12-16"
+ },
+ "0zYlFN9Bg_ahgUvuYNT38Q": {
   "stamps": 0,
   "redeemed": 0,
   "per": 10,
