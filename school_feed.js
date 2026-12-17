@@ -145,19 +145,6 @@ window.SCHOOL_FEED = {
     }
    ]
   },
-  "qyW_ZLn0AEWZmFat76kQ4w": {
-   "s": "저현고",
-   "exams": [
-    {
-     "d": "2026-09-29",
-     "label": "2학기 중간고사"
-    },
-    {
-     "d": "2026-12-08",
-     "label": "2학기 기말고사"
-    }
-   ]
-  },
   "L-0jFQ2UTmnO4308juedZw": {
    "s": "주엽고",
    "exams": [
