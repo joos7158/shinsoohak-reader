@@ -2931,5 +2931,9 @@ window.ME_DATA = {
  "0zYlFN9Bg_ahgUvuYNT38Q": {
   "대기": true,
   "리더코드": ""
+ },
+ "Io8cr-TxOgggxnmwju1MlA": {
+  "대기": true,
+  "리더코드": ""
  }
 };
