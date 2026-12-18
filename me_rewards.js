@@ -14,7 +14,7 @@ window.ME_REWARDS = {
    "2026-09-23",
    "2026-11-25"
   ],
-  "today": "2026-12-17"
+  "today": "2026-12-18"
  },
  "a2oUfrMpGPlQW0veGZoM5Q": {
   "stamps": 6,
@@ -32,7 +32,7 @@ window.ME_REWARDS = {
    "2026-10-17",
    "2026-10-22"
   ],
-  "today": "2026-12-17"
+  "today": "2026-12-18"
  },
  "IywvFfBf-6KH3O4MS7PqqQ": {
   "stamps": 11,
@@ -56,7 +56,7 @@ window.ME_REWARDS = {
    "2026-12-11",
    "2026-12-14"
   ],
-  "today": "2026-12-17"
+  "today": "2026-12-18"
  },
  "mzsdyDG658RvaW4ZeG2qsA": {
   "stamps": 4,
@@ -71,7 +71,7 @@ window.ME_REWARDS = {
    "2026-10-14",
    "2026-10-16"
   ],
-  "today": "2026-12-17"
+  "today": "2026-12-18"
  },
  "PbcD92Dv87ukiUoSIhypUw": {
   "stamps": 5,
@@ -87,7 +87,7 @@ window.ME_REWARDS = {
    "2026-10-16",
    "2026-10-21"
   ],
-  "today": "2026-12-17"
+  "today": "2026-12-18"
  },
  "haOPA17TodCIFf0HoU8z3A": {
   "stamps": 11,
@@ -111,7 +111,7 @@ window.ME_REWARDS = {
    "2026-10-10",
    "2026-10-13"
   ],
-  "today": "2026-12-17"
+  "today": "2026-12-18"
  },
  "BrCadZk4dgNpTxQg8u8qcQ": {
   "stamps": 4,
@@ -127,7 +127,7 @@ window.ME_REWARDS = {
    "2026-09-30",
    "2026-10-13"
   ],
-  "today": "2026-12-17"
+  "today": "2026-12-18"
  },
  "Dq57-e2nPl01TtHsM-Xtuw": {
   "stamps": 11,
@@ -151,7 +151,7 @@ window.ME_REWARDS = {
    "2026-10-21",
    "2026-10-24"
   ],
-  "today": "2026-12-17"
+  "today": "2026-12-18"
  },
  "L-0jFQ2UTmnO4308juedZw": {
   "stamps": 3,
@@ -165,7 +165,7 @@ window.ME_REWARDS = {
    "2026-10-13",
    "2026-11-05"
   ],
-  "today": "2026-12-17"
+  "today": "2026-12-18"
  },
  "Mvyuvyc4aXfF7qK_a79DZw": {
   "stamps": 8,
@@ -184,7 +184,7 @@ window.ME_REWARDS = {
    "2026-10-29",
    "2026-11-10"
   ],
-  "today": "2026-12-17"
+  "today": "2026-12-18"
  },
  "4fWLMN7ybNWqk_IWZYr5zQ": {
   "stamps": 28,
@@ -215,7 +215,7 @@ window.ME_REWARDS = {
    "2026-12-06",
    "2026-12-07"
   ],
-  "today": "2026-12-17"
+  "today": "2026-12-18"
  },
  "QymwTX87H7xSJtAsB2q4jg": {
   "stamps": 18,
@@ -245,7 +245,7 @@ window.ME_REWARDS = {
    "2026-10-22",
    "2026-10-24"
   ],
-  "today": "2026-12-17"
+  "today": "2026-12-18"
  },
  "UQ43f7baq7LRh0t_2B4m7Q": {
   "stamps": 28,
@@ -273,7 +273,7 @@ window.ME_REWARDS = {
    "2026-12-07",
    "2026-12-11"
   ],
-  "today": "2026-12-17"
+  "today": "2026-12-18"
  },
  "two5_UoBGrOoKWv6uWq5-w": {
   "stamps": 1,
@@ -285,7 +285,7 @@ window.ME_REWARDS = {
   "scan": [
    "2026-10-24"
   ],
-  "today": "2026-12-17"
+  "today": "2026-12-18"
  },
  "aG8aMT-yg-zPFfl5YqoAVw": {
   "stamps": 4,
@@ -300,7 +300,7 @@ window.ME_REWARDS = {
    "2026-11-05",
    "2026-11-10"
   ],
-  "today": "2026-12-17"
+  "today": "2026-12-18"
  },
  "-y2XKWWWXqVLfhP2QgYBxg": {
   "stamps": 11,
@@ -323,7 +323,7 @@ window.ME_REWARDS = {
    "2026-12-02",
    "2026-12-08"
   ],
-  "today": "2026-12-17"
+  "today": "2026-12-18"
  },
  "H-U7NmlUs5ml7lFC0Dtvgw": {
   "stamps": 11,
@@ -346,7 +346,7 @@ window.ME_REWARDS = {
    "2026-12-02",
    "2026-12-08"
   ],
-  "today": "2026-12-17"
+  "today": "2026-12-18"
  },
  "8bPDj77vIvmNSOpRs3PzVQ": {
   "stamps": 1,
@@ -358,10 +358,10 @@ window.ME_REWARDS = {
   "scan": [
    "2026-11-10"
   ],
-  "today": "2026-12-17"
+  "today": "2026-12-18"
  },
  "rgWEUQtcI-YzuOb7yGfXBw": {
-  "stamps": 4,
+  "stamps": 5,
   "redeemed": 0,
   "per": 10,
   "gift": "편의점 5천원 기프티콘",
@@ -371,9 +371,10 @@ window.ME_REWARDS = {
    "2026-12-02",
    "2026-12-09",
    "2026-12-11",
-   "2026-12-16"
+   "2026-12-16",
+   "2026-12-18"
   ],
-  "today": "2026-12-17"
+  "today": "2026-12-18"
  },
  "2nlytJrvx-A58OYtY3hfzA": {
   "stamps": 1,
@@ -385,7 +386,7 @@ window.ME_REWARDS = {
   "scan": [
    "2026-12-08"
   ],
-  "today": "2026-12-17"
+  "today": "2026-12-18"
  },
  "M8etR4EcAoHBQ-s2Udo12A": {
   "stamps": 1,
@@ -397,17 +398,19 @@ window.ME_REWARDS = {
   "scan": [
    "2026-12-17"
   ],
-  "today": "2026-12-17"
+  "today": "2026-12-18"
  },
  "WITqLfrdtuDYZk3XvxyClw": {
-  "stamps": 0,
+  "stamps": 1,
   "redeemed": 0,
   "per": 10,
   "gift": "편의점 5천원 기프티콘",
   "days": [],
-  "gold": [],
+  "gold": [
+   "순열의 수 계산 (nPr)"
+  ],
   "scan": [],
-  "today": "2026-12-17"
+  "today": "2026-12-18"
  },
  "0enqR7q3R3QYatwDdOuXow": {
   "stamps": 0,
@@ -417,7 +420,7 @@ window.ME_REWARDS = {
   "days": [],
   "gold": [],
   "scan": [],
-  "today": "2026-12-17"
+  "today": "2026-12-18"
  },
  "dJmjjBG-I9W0X4qAOggpBQ": {
   "stamps": 1,
@@ -429,7 +432,7 @@ window.ME_REWARDS = {
   "scan": [
    "2026-12-16"
   ],
-  "today": "2026-12-17"
+  "today": "2026-12-18"
  },
  "0zYlFN9Bg_ahgUvuYNT38Q": {
   "stamps": 0,
@@ -439,7 +442,7 @@ window.ME_REWARDS = {
   "days": [],
   "gold": [],
   "scan": [],
-  "today": "2026-12-17"
+  "today": "2026-12-18"
  },
  "demo": {
   "stamps": 6,
@@ -450,6 +453,6 @@ window.ME_REWARDS = {
   "gold": [
    "(예시) 두 점 사이의 거리"
   ],
-  "today": "2026-12-17"
+  "today": "2026-12-18"
  }
 };
