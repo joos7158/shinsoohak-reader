@@ -268,6 +268,10 @@ window.SCHOOL_FEED = {
    "s": "오마중",
    "exams": []
   },
+  "Io8cr-TxOgggxnmwju1MlA": {
+   "s": "오마중",
+   "exams": []
+  },
   "demo": {
    "s": "오마중학교",
    "exams": [
