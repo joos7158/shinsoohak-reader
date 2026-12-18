@@ -327,13 +327,14 @@ window.ME_REWARDS = {
   "today": "2026-12-18"
  },
  "H-U7NmlUs5ml7lFC0Dtvgw": {
-  "stamps": 12,
+  "stamps": 13,
   "redeemed": 1,
   "per": 10,
   "gift": "문화상품권 5천원",
   "days": [],
   "gold": [
-   "삼각형의 두 변의 중점을 연결한 선분"
+   "삼각형의 두 변의 중점을 연결한 선분",
+   "제곱근의 뜻과 표현"
   ],
   "scan": [
    "2026-11-04",
