@@ -7,77 +7,202 @@
   margin: 0 auto 12px;
 }
 #student-problems {
-  --sp-ink: #183448;
-  --sp-blue: #175ab0;
-  --sp-soft: #eaf3ff;
-  --sp-muted: #516579;
+  --sp-ink: #191f28;
+  --sp-muted: #6b7684;
+  --sp-base: #f2f4f6;
+  --sp-line: #e5e8eb;
+  --sp-blue: #3182f6;
+  --sp-text-blue: #1764c9;
+  --sp-soft: #e8f3ff;
+  --sp-padding: clamp(16px,4vw,28px);
+  container: problem-inbox / inline-size;
   color: var(--sp-ink);
+  background: var(--sp-base);
+  border-radius: 22px;
   margin: 0 0 16px;
-  background: white;
-  border: 1px solid #b7d3f4;
-  border-radius: 20px;
   overflow-wrap: anywhere;
+  word-break: keep-all;
   font-size: 16px;
+  letter-spacing: -.02em;
   line-height: 1.55;
   scroll-margin-top: 16px;
 }
 #student-problems[hidden], #student-problems [hidden] { display: none !important }
 #student-problems :where(h2,h3,p,fieldset) { margin: 0 }
-#student-problems :where(button,textarea,select) { color: inherit; font: inherit; min-height: 44px }
-#student-problems button { font-weight: 700; border: 0; cursor: pointer; border-radius: 12px; padding: 10px 14px; background: var(--sp-soft); color: var(--sp-blue); line-height: 1.4 }
-#student-problems button:disabled { opacity: .6; cursor: wait }
-#student-problems :is(button,input,textarea,select):focus-visible { outline: 3px solid #1377df; outline-offset: 2px }
-#student-problems .sp-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px }
-#student-problems .sp-banner { display: flex; width: 100%; padding: 16px 18px; text-align: left; align-items: center; gap: 12px; border-radius: 19px; color: var(--sp-ink); background: var(--sp-soft) }
-#student-problems .sp-banner[aria-expanded=true] { border-radius: 19px 19px 0 0 }
+#student-problems :where(button,textarea,select) { color: inherit; font: inherit; letter-spacing: inherit; min-height: 44px }
+#student-problems button {
+  font-weight: 650; border: 0; cursor: pointer; border-radius: 14px; padding: 12px 16px;
+  background: var(--sp-soft); color: var(--sp-text-blue); line-height: 1.4;
+  word-break: inherit; overflow-wrap: anywhere; touch-action: manipulation;
+}
+#student-problems button:disabled { opacity: .55; cursor: wait }
+#student-problems :is(button,input,textarea,select):focus-visible { outline: 3px solid var(--sp-blue); outline-offset: 2px }
+#student-problems .sp-icon {
+  flex: none; width: 19px; height: 19px; fill: none; stroke: currentColor;
+  stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; pointer-events: none;
+}
+
+/* 새 문제 알림과 목록 */
+#student-problems .sp-banner {
+  display: flex; width: 100%; padding: 20px; text-align: left; align-items: center; gap: 14px;
+  border-radius: 21px; color: var(--sp-ink); background: white; box-shadow: 0 2px 8px #191f2808;
+}
+#student-problems .sp-banner[aria-expanded=true] { border-radius: 21px 21px 0 0; box-shadow: none }
 #student-problems .sp-lead { min-width: 0; flex: 1 }
-#student-problems .sp-lead strong { font-size: 1.09rem; letter-spacing: -.04em }
-#student-problems .sp-lead small { display: block; font-size: .91rem; margin-top: 4px; color: var(--sp-muted); font-weight: 500; line-height: 1.5 }
-#student-problems .sp-label { color: var(--sp-blue); font-size: .94rem; font-weight: 750 }
-#student-problems .sp-prompt { font-size: 1.16rem; letter-spacing: -.035em; line-height: 1.5; white-space: pre-wrap }
-#student-problems .sp-hint, #student-problems time { color: var(--sp-muted); font-size: .89rem }
-#student-problems .sp-list { display: grid; grid-template-columns: minmax(0,1fr); gap: 6px; max-height: 240px; overflow-y: auto; padding: 4px }
-#student-problems .sp-option { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; text-align: left; width: 100%; padding: 11px; background: #f4f7fa; color: var(--sp-ink); border: 1px solid transparent }
-#student-problems .sp-option[aria-current=true] { border-color: var(--sp-blue); background: var(--sp-soft) }
-#student-problems .sp-option span:first-child { flex: 1 1 120px; min-width: 0; white-space: nowrap; text-overflow: ellipsis; overflow: hidden }
-#student-problems .sp-box { padding: 16px 18px; display: grid; grid-template-columns: minmax(0,1fr); gap: 12px }
-#student-problems .sp-bar { justify-content: space-between }
-#student-problems .sp-bar button { font-size: .9rem; background: transparent; padding: 6px; text-decoration: underline; text-underline-offset: 3px }
-#student-problems .sp-content { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; border-top: 1px solid #dbe4ed; padding-top: 15px }
-#student-problems .sp-sheet { white-space: pre-wrap }
-#student-problems .sp-picture { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid #dbe4ed; object-fit: contain }
-#student-problems .sp-enlarge { background: white; border: 1px solid #dbe4ed; padding: 3px; width: 100% }
-#student-problems .sp-enlarge span { display: block; font-size: .9rem; padding: 8px }
-#student-problems .sp-dialog { width: min(100%, 1440px); max-width: 100%; max-height: 97dvh; padding: 10px; border: none; border-radius: 12px; background: #fff }
-#student-problems .sp-dialog::backdrop { background: rgb(17 35 58 / .76) }
-#student-problems .sp-dialog img { display: block; width: 100%; height: auto }
+#student-problems .sp-lead strong { font-size: 18px; letter-spacing: -.035em }
+#student-problems .sp-lead small {
+  display: block; font-size: 14px; margin-top: 4px; color: var(--sp-muted); font-weight: 500;
+  line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; overflow: hidden;
+}
+#student-problems .sp-label { color: var(--sp-text-blue); font-size: 14px; font-weight: 700; white-space: nowrap }
+#student-problems .sp-banner .sp-label { display: flex; align-items: center; gap: 7px; border-radius: 11px; background: var(--sp-soft); padding: 9px 13px }
+#student-problems .sp-banner .sp-label::after {
+  content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+#student-problems .sp-banner[aria-expanded=true] .sp-label::after { transform: translateY(2px) rotate(225deg) }
+#student-problems .sp-box, #student-problems .sp-content, #student-problems .sp-form {
+  display: grid; grid-template-columns: minmax(0,1fr); gap: 12px;
+}
+#student-problems .sp-box { padding: 0 10px 10px; gap: 8px }
+#student-problems .sp-row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px }
+#student-problems .sp-bar { justify-content: space-between; padding: 3px 10px 0 }
+#student-problems .sp-bar button {
+  display: inline-flex; align-items: center; gap: 5px; font-size: 14px; background: transparent;
+  padding: 6px 0; color: #4e5968;
+}
+#student-problems .sp-bar .sp-icon { width: 16px; height: 16px }
+#student-problems .sp-hint, #student-problems time { color: var(--sp-muted); font-size: 14px }
+#student-problems .sp-list {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,246px),1fr));
+  gap: 7px; max-height: 134px; overflow-y: auto; padding: 5px; margin: -5px -5px 0;
+}
+#student-problems .sp-option {
+  display: flex; align-items: center; gap: 10px; text-align: left; width: 100%; min-width: 0;
+  padding: 12px 14px; background: white; color: #333d4b; border: 1px solid transparent; font-size: 15px;
+}
+#student-problems .sp-option[aria-current=true] { border-color: var(--sp-blue); box-shadow: inset 0 0 0 1px var(--sp-blue) }
+#student-problems .sp-option span:first-child { flex: 1; min-width: 0; white-space: nowrap; text-overflow: ellipsis; overflow: hidden }
+#student-problems .sp-option .sp-label { background: var(--sp-soft); border-radius: 7px; padding: 4px 8px; font-size: 13px }
+#student-problems .sp-option[data-status=done] .sp-label { color: #4e5968; background: var(--sp-base) }
+#student-problems .sp-option[data-status=editing] .sp-label { color: #79510a; background: #fff4d6 }
+
+/* 사진은 원래 비율로 보여 주고 확대 화면에서는 높이를 제한하지 않는다. */
+#student-problems .sp-content { scroll-margin-top: 12px }
+#student-problems :is(.sp-problem,.sp-form,.sp-record) {
+  min-width: 0; background: white; padding: var(--sp-padding); border-radius: 19px;
+}
+#student-problems .sp-problem time { display: block; margin-bottom: 6px; font-variant-numeric: tabular-nums }
+#student-problems .sp-prompt {
+  font-size: clamp(21px,4vw,26px); font-weight: 750; letter-spacing: -.04em; line-height: 1.42;
+  color: var(--sp-ink); background: transparent; white-space: pre-wrap; padding: 0; border: 0;
+}
+#student-problems .sp-sheet { white-space: pre-wrap; margin-top: 10px; color: #4e5968; line-height: 1.7 }
+#student-problems .sp-figure { margin-top: 20px; min-width: 0 }
+#student-problems .sp-image-pending { background: #f9fafb; padding: 22px 12px; border-radius: 14px; text-align: center }
+#student-problems .sp-image-pending button { margin-top: 10px }
+#student-problems .sp-enlarge { display: block; background: white; padding: 0; width: 100%; border-radius: 8px }
+#student-problems .sp-picture { display: block; width: 100%; height: auto; max-height: max(500px,68vh); object-fit: contain }
+#student-problems .sp-enlarge span {
+  display: flex; width: fit-content; align-items: center; gap: 6px; margin: 16px auto 0;
+  font-size: 14px; padding: 9px 14px; background: var(--sp-base); color: #4e5968; border-radius: 12px;
+}
+#student-problems .sp-dialog {
+  width: min(100%,1440px); max-width: 100%; max-height: 97dvh; padding: 10px;
+  border: none; border-radius: 18px; background: white;
+}
+#student-problems .sp-dialog::backdrop { background: rgb(25 31 40 / .72) }
+#student-problems .sp-dialog img { display: block; width: 100%; height: auto; max-height: none }
 #student-problems .sp-dialog button { position: sticky; top: 0; display: block; margin: 0 0 8px auto }
+
+/* 기본 선택 입력을 칸 전체 크기로 두어 펜·터치와 키보드 조작을 모두 유지한다. */
+#student-problems .sp-form { gap: 24px }
+#student-problems .sp-form > * { min-width: 0 }
 #student-problems fieldset { border: 0; padding: 0; min-width: 0 }
-#student-problems :where(legend,.sp-title) { display: block; padding: 0; font-weight: 750; margin: 0 0 6px }
-#student-problems .sp-choices { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)) }
-#student-problems .sp-choice { display: flex; gap: 8px; align-items: center; border-radius: 12px; background: #f5f7fa; border: 1px solid #dbe4ed; min-height: 48px; padding: 10px; cursor: pointer; font-size: .96rem; line-height: 1.35 }
-#student-problems .sp-choice:has(:checked) { background: var(--sp-soft); border-color: var(--sp-blue); color: var(--sp-blue); font-weight: 700 }
-#student-problems input[type=radio] { flex: none; width: 18px; height: 18px; accent-color: var(--sp-blue); margin: 0 }
-#student-problems textarea { display: block; border: 1px solid #a5b7c9; border-radius: 12px; margin: 0; padding: 12px; width: 100%; background: white; color: var(--sp-ink); line-height: 1.5; resize: vertical; font-size: max(16px,1rem) }
-#student-problems .sp-notice { color: var(--sp-muted); white-space: pre-wrap; font-size: .94rem }
+#student-problems :where(legend,.sp-title) {
+  display: block; padding: 0; font-size: 18px; font-weight: 700; margin: 0 0 12px;
+  letter-spacing: -.035em; line-height: 1.45; color: var(--sp-ink);
+}
+#student-problems .sp-choices { display: grid; gap: 9px; grid-template-columns: repeat(2,minmax(0,1fr)) }
+#student-problems .sp-form fieldset:first-child .sp-choices { grid-template-columns: 1fr }
+#student-problems .sp-choice {
+  position: relative; display: flex; align-items: center; justify-content: center; text-align: center;
+  border-radius: 13px; background: #f9fafb; border: 1px solid var(--sp-line); color: #333d4b;
+  min-height: 50px; padding: 11px 7px; cursor: pointer; font-size: 15px; font-weight: 550;
+  line-height: 1.4; touch-action: manipulation;
+}
+#student-problems .sp-form fieldset:first-child .sp-choice {
+  min-height: 54px; justify-content: flex-start; text-align: left; padding: 12px 37px 12px 16px; font-size: 16px;
+}
+#student-problems input[type=radio] {
+  position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: inherit;
+}
+#student-problems .sp-choice:has(:checked) {
+  background: var(--sp-soft); border-color: var(--sp-blue); color: var(--sp-text-blue); font-weight: 700;
+  box-shadow: inset 0 0 0 1px var(--sp-blue);
+}
+#student-problems .sp-choice:has(:checked)::after {
+  content: ""; position: absolute; right: 7px; top: 6px; width: 7px; height: 4px;
+  border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(-45deg); pointer-events: none;
+}
+#student-problems .sp-form fieldset:first-child .sp-choice:has(:checked)::after {
+  right: 16px; top: 50%; width: 12px; height: 6px; transform: translateY(-75%) rotate(-45deg);
+}
+#student-problems .sp-choice:has(:focus-visible) { outline: 3px solid var(--sp-blue); outline-offset: 2px }
+#student-problems .sp-choice:has(:disabled) { opacity: .66; cursor: wait }
+#student-problems textarea {
+  display: block; border: 1px solid var(--sp-line); border-radius: 14px; margin: 0; padding: 14px 15px;
+  width: 100%; background: #f9fafb; color: var(--sp-ink); line-height: 1.65; resize: vertical;
+  font-size: max(16px,1rem); word-break: normal;
+}
+#student-problems textarea[rows="3"] { min-height: 126px }
+#student-problems textarea::placeholder { color: var(--sp-muted); opacity: 1 }
+#student-problems textarea:focus { border-color: var(--sp-blue); outline: 0; box-shadow: inset 0 0 0 1px var(--sp-blue); background: white }
+#student-problems .sp-notice { color: var(--sp-muted); white-space: pre-wrap; font-size: 15px; padding: 0 5px }
 #student-problems .sp-notice:empty { display: none }
-#student-problems .sp-error { color: #a43718 }
-#student-problems .sp-saved { color: #096948 }
-#student-problems .sp-action { background: var(--sp-blue); color: white; width: 100%; min-height: 49px }
-#student-problems .sp-record { background: #f2f6f9; padding: 14px; border-radius: 12px }
-#student-problems .sp-record p { white-space: pre-wrap; margin-top: 6px }
-#student-problems .sp-form { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px }
-#student-problems .sp-list[hidden] { display: none }
-@media (min-width: 630px) {
+#student-problems .sp-error { color: #c23b40 }
+#student-problems .sp-saved { color: var(--sp-text-blue) }
+#student-problems .sp-action { background: var(--sp-blue); color: white; font-size: 18px; width: 100%; min-height: 54px; font-weight: 700 }
+#student-problems .sp-content > button:not(.sp-action), #student-problems .sp-form > button:not(.sp-action) {
+  background: white; color: var(--sp-text-blue); min-height: 48px;
+}
+#student-problems .sp-form > button + button { margin-top: -14px }
+
+/* 보낸 기록 */
+#student-problems .sp-record-head { display: flex; flex-wrap: wrap; gap: 5px 8px; align-items: center }
+#student-problems .sp-record-head .sp-icon { color: var(--sp-blue); width: 22px; height: 22px }
+#student-problems .sp-record-head strong { font-size: 17px }
+#student-problems .sp-record-head .sp-hint { margin-left: auto; font-variant-numeric: tabular-nums }
+#student-problems .sp-record > p { white-space: pre-wrap; margin-top: 12px; line-height: 1.7 }
+#student-problems .sp-record-reason { color: #4e5968; font-size: 15px }
+#student-problems .sp-record-memo { padding: 14px 16px; border-radius: 12px; background: #f9fafb }
+
+@container problem-inbox (min-width: 580px) {
   #student-problems .sp-form fieldset:first-child .sp-choices { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  #student-problems .sp-form fieldset:first-child .sp-choice { padding-left: 12px; padding-right: 29px; font-size: 15px }
+  #student-problems .sp-form fieldset:first-child .sp-choice:has(:checked)::after { right: 11px }
+  #student-problems .sp-choices { grid-template-columns: repeat(3,minmax(0,1fr)) }
 }
-@media (max-width: 470px) {
-  #student-problems .sp-banner, #student-problems .sp-box { padding: 13px }
-  #student-problems .sp-choice { font-size: .93rem; padding: 9px; gap: 6px }
+@container problem-inbox (min-width: 755px) {
+  #student-problems .sp-choices { grid-template-columns: repeat(5,minmax(0,1fr)) }
 }
-@media (max-width: 629px) {
-  #student-problems .sp-form fieldset:first-child .sp-choices { grid-template-columns: 1fr }
+@container problem-inbox (max-width: 390px) {
+  #student-problems .sp-banner { padding: 16px 14px; gap: 8px }
+  #student-problems .sp-lead strong { font-size: 16px }
+  #student-problems .sp-banner .sp-label { padding: 8px 10px }
+  #student-problems .sp-box { padding: 0 7px 7px }
+  #student-problems .sp-bar { padding-inline: 7px }
+  #student-problems .sp-hint, #student-problems .sp-bar button { font-size: 13px }
+  #student-problems .sp-choice { font-size: 14px }
+  #student-problems .sp-record-head .sp-hint { width: 100%; padding-left: 30px }
 }
-@media (max-width: 390px) {
+@container problem-inbox (max-width: 282px) {
   #student-problems .sp-choices { grid-template-columns: 1fr }
+}
+@media (hover:hover) {
+  #student-problems .sp-action:hover:not(:disabled) { background: #1b70df }
+  #student-problems .sp-choice:hover:not(:has(:disabled)), #student-problems .sp-option:hover:not(:disabled) { border-color: var(--sp-blue) }
+}
+@media (forced-colors:active) {
+  #student-problems .sp-choice:has(:checked), #student-problems .sp-option[aria-current=true] { outline: 2px solid Highlight }
 }

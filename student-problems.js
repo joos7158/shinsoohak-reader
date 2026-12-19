@@ -19,6 +19,21 @@
     if (value != null) n.textContent = value;
     return n;
   }
+  function lineIcon(name) {
+    const paths = {
+      zoom:'M17 17l4 4M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M7.5 10.5h6M10.5 7.5v6',
+      refresh:'M20 10a8.2 8.2 0 1 0-.7 6M20 4v6h-6',
+      done:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M7.8 12.1l2.8 2.9 5.7-6'
+    };
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns,'svg'), path = document.createElementNS(ns,'path');
+    svg.setAttribute('viewBox','0 0 24 24');
+    svg.setAttribute('class','sp-icon');
+    svg.setAttribute('aria-hidden','true');
+    path.setAttribute('d',paths[name]);
+    svg.append(path);
+    return svg;
+  }
   function button(cls, text, click) {
     const b = el('button', cls, text);
     b.type = 'button';
@@ -70,7 +85,9 @@
       big.addEventListener('close', () => big.remove(), {once:true});
       big.showModal();
     });
-    open.append(img,el('span','','문제 크게 보기'));
+    const zoom = el('span','','문제 크게 보기');
+    zoom.prepend(lineIcon('zoom'));
+    open.append(img,zoom);
     img.onload = () => {
       if (!block.isConnected) return;
       block.replaceChildren(open);
@@ -95,10 +112,12 @@
   }
   function resultBlock(result) {
     const n = el('div','sp-record');
-    n.append(el('strong','','보낸 기록 · ' + shortState[result.state]));
-    if (result.at) n.append(el('p','sp-hint',result.at));
-    if (result.reason) n.append(el('p','','막힌 곳 · ' + result.reason));
-    if (result.memo) n.append(el('p','',result.memo));
+    const head = el('div','sp-record-head');
+    head.append(lineIcon('done'),el('strong','','보낸 기록 · ' + shortState[result.state]));
+    if (result.at) head.append(el('p','sp-hint',result.at));
+    n.append(head);
+    if (result.reason) n.append(el('p','sp-record-reason','막힌 곳 · ' + result.reason));
+    if (result.memo) n.append(el('p','sp-record-memo',result.memo));
     return n;
   }
 
@@ -120,6 +139,7 @@
     status.setAttribute('role','status');
     lead.append(heading, preview);
     toggle.append(lead,caption);
+    refresh.prepend(lineIcon('refresh'));
     bar.append(counter, refresh);
     box.append(bar,status,list,content);
     root.append(toggle,box);
@@ -167,6 +187,7 @@
       for (const p of rows) {
         const option = button('sp-option','', () => select(p.id));
         option.setAttribute('aria-current',String(p.id === selected));
+        option.dataset.status = drafts.has(p.id) ? 'editing' : (p.result ? 'done' : 'new');
         option.disabled = sending;
         option.append(el('span','',p.title),el('span','sp-label',
           drafts.has(p.id) ? '작성 중' : (p.result ? shortState[p.result.state] : '새 문제')));
@@ -185,11 +206,13 @@
       const p = current();
       content.hidden = !p;
       if (!p || box.hidden) return;
-      if (p.at) content.append(el('time','', p.at + '에 받은 문제'));
-      content.append(el('h2','sp-prompt',p.title));
-      if (p.note) content.append(el('p','sp-sheet',p.note));
-      const block = el('div','sp-image-pending');
-      if (p.image || typeof p.fetchImage === 'function') content.append(block);
+      const problem = el('div','sp-problem');
+      if (p.at) problem.append(el('time','', p.at + '에 받은 문제'));
+      problem.append(el('h2','sp-prompt',p.title));
+      if (p.note) problem.append(el('p','sp-sheet',p.note));
+      const block = el('div','sp-figure sp-image-pending');
+      if (p.image || typeof p.fetchImage === 'function') problem.append(block);
+      content.append(problem);
       if (p.result) content.append(resultBlock(p.result));
       if (p.result && !drafts.has(p.id)) {
         if (saved) {

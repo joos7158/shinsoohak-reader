@@ -323,8 +323,149 @@
     .academy-brand-copy span { font-size:10px; }
   }
 </style>
-<link rel="stylesheet" href="question-inbox.css?v=20261017-problem">
-<link rel="stylesheet" href="student-problems.css?v=20261216">
+<link rel="stylesheet" href="question-inbox.css?v=20261220-solve">
+<link rel="stylesheet" href="student-problems.css?v=20261220-solve">
+<style id="notebook-style">
+body.nb-student{--nb-ink:#191f28;--nb-blue:#1b64da;--nb-gray:#6b7684;--nb-lite:#e8f3ff;--nb-line:#e5e8eb}
+body.nb-student:not(.student-home-active),body.nb-student.student-home-legacy{max-width:1000px;background:#f2f4f6;color:#191f28;--accent:#1b64da;--muted:#6b7684;--line:#e5e8eb;--card:white;--bg:#f2f4f6;--ink:#191f28;font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;letter-spacing:-.025em;padding:16px 24px 116px}
+body.nb-student .academy-brand{padding:0 0 12px;margin:0 0 12px;border:0}
+body.nb-student .academy-brand-copy{color:#4e5968}
+body.nb-student.student-home-legacy #app{max-width:none}
+body.nb-student.student-home-legacy #student-home-toolbar,body.nb-student.student-home-legacy .qi-entry{display:none}
+body.nb-student #app>.nav{margin:0;display:flex;justify-content:flex-end;gap:16px;flex-wrap:wrap}
+body.nb-student #app>.nav a{padding:7px 2px;background:none;color:#4e5968;border:0;font-weight:600;font-size:14px}
+body.nb-student .nb-button,body.nb-student .nb-page,body.nb-student .nb-practice button{font-family:inherit;letter-spacing:inherit;cursor:pointer;touch-action:manipulation;transition:background .15s,color .15s}
+body.nb-student .nb-button,body.nb-student .nb-page{border:0;border-radius:13px;background:#f2f4f6;color:#333d4b;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font-size:15px;font-weight:650;padding:9px 15px}
+.nb-student .nb-heading,.nb-student .nb-head,.nb-student .nb-links{display:flex;align-items:center;gap:12px}
+.nb-student .nb-head{justify-content:space-between;flex-wrap:wrap;margin:3px 0 22px}
+.nb-student .nb-heading>svg{width:46px;height:46px;flex:none}
+.nb-student #app .nb-heading h1{font-size:28px;font-weight:750;color:var(--nb-ink);line-height:1.3;letter-spacing:-.05em;text-align:left;margin:0}
+.nb-student .nb-heading p,.nb-student .nb-empty p{font-size:15px;line-height:1.5;color:#6b7684;margin:3px 0 0;font-weight:500;overflow-wrap:anywhere}
+.nb-student .nb-links{margin:12px 0;flex-wrap:wrap}
+.nb-student #student-home .nb-links button{background:white;flex:1 1 auto;color:#333d4b;min-height:48px}
+.nb-student #student-home .nb-links .nb-movie,body.nb-student .nb-movie{background:#e1eeff;color:#195abe}
+.nb-student .nb-movie svg{width:17px}
+body.nb-student .nb-practice [hidden],body.nb-student .nb-button[hidden],body.nb-student #student-home .nb-links [hidden]{display:none!important}
+.nb-student .nb-practice{display:grid;grid-template-columns:minmax(210px,28%) minmax(0,1fr);align-items:start;gap:18px;margin:0 0 28px;text-align:left;word-break:keep-all;overflow-wrap:anywhere}
+.nb-student #nb-rail,.nb-student #nb-work{min-width:0;background:white;border:0;border-radius:23px;box-shadow:0 2px 6px #192f4d05;margin:0;scroll-margin-top:16px}
+.nb-student #nb-rail{padding:10px 12px}
+.nb-student #nb-rail summary{display:flex;gap:9px;align-items:center;min-height:44px;padding:0 9px;color:#333d4b;font-size:16px;cursor:pointer;list-style:none}
+.nb-student #nb-rail summary::after,.nb-student #nb-work details summary::after{content:'';display:block;width:8px;height:8px;transform:rotate(45deg);border-right:2px solid #8b95a1;border-bottom:2px solid #8b95a1;flex:none;margin:-4px 4px 0 0}
+.nb-student #nb-rail[open]>summary::after,.nb-student #nb-work details[open]>summary::after{transform:rotate(225deg);margin-top:5px}
+.nb-student #nb-rail summary span{margin-left:auto;font-size:14px;color:var(--nb-gray)}
+.nb-student #nb-rail h2{color:#4e5968;font-size:15px;font-weight:700;margin:15px 10px 7px}
+.nb-student #nb-rail h2 em{font-style:normal;color:#1b64da;margin-left:3px}
+.nb-student #nb-rail .nb-button{display:flex;align-items:baseline;justify-content:flex-start;text-align:left;font-size:15px;line-height:1.5;color:#333d4b;background:transparent;width:100%;gap:10px;padding:13px 10px;font-weight:600}
+.nb-student #nb-rail .nb-button:hover{background:#f9fafb}
+.nb-student #nb-rail .nb-button[aria-current=true]{background:var(--nb-lite);color:#195bc3;font-weight:700}
+.nb-student #nb-rail .nb-button>span:first-child{font-size:13px;opacity:.8;font-variant-numeric:tabular-nums}
+.nb-student #nb-rail small:not(:empty){display:block;color:var(--nb-gray);margin-top:2px;font-size:12px}
+.nb-student #nb-rail [data-status=ok] small{color:#008462}
+.nb-student #nb-rail [data-status=again] small{color:#d64943}
+.nb-student #nb-work{padding:28px;outline:none}
+.nb-student .nb-position{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.nb-student .nb-index{font-size:15px;font-weight:650;white-space:pre;color:#1b64da}
+.nb-student .nb-track{width:min(35%,140px);height:6px;background:#e8f3ff;border-radius:10px;overflow:hidden}
+.nb-student .nb-track i{display:block;height:100%;background:#3182f6;border-radius:10px}
+.nb-student #nb-work .nb-exercise{background:none;border-radius:0;border:0;padding:0;box-shadow:none;margin:0;scroll-margin-top:64px}
+.nb-student #nb-work .badge{display:block;background:none;padding:0;color:#191f28;font-size:23px;font-weight:750;letter-spacing:-.04em;line-height:1.38;margin:0;white-space:normal}
+.nb-student #nb-work .nb-exercise>.sub{font-size:14px;line-height:1.6;color:#6b7684}
+.nb-student #nb-work .problem{color:#191f28;background:transparent;border:0;border-radius:0;margin:22px 0;padding:0;font-size:18px;line-height:1.82;font-weight:500;max-width:100%;overflow-x:auto}
+.nb-student #nb-work .katex{font-size:1.13em}
+.nb-student #nb-work .katex-display,.nb-student #nb-work .slot-body,.nb-student #nb-work .hstep{overflow-x:auto;max-width:100%}
+.nb-student #nb-work .choices[id]{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin:0 0 16px;padding:0;background:transparent}
+.nb-student #nb-work .choices.nb-short{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nb-student #nb-work .pick{display:flex;align-items:center;text-align:left;gap:11px;padding:12px 14px;width:100%;min-height:55px;min-width:0;background:#f7f9fb;border:1.5px solid #edf0f3;box-shadow:none;color:#191f28;font-size:17px;font-weight:500;border-radius:15px;line-height:1.55;margin:0}
+.nb-student .nb-num{flex:none;display:grid;place-items:center;background:#e8edf2;color:#4e5968;border-radius:50%;height:26px;width:26px;font-size:14px;font-weight:650}
+.nb-student .nb-choice{max-width:100%;min-width:0;overflow-x:auto;padding:2px 0}
+.nb-student #nb-work .pick:not(:disabled):is(:hover,:focus-visible){border-color:#3182f6;background:#f2f8ff}
+.nb-student #nb-work .pick:disabled{opacity:1;cursor:default;color:#6b7684}
+.nb-student #nb-work .pick.ok{color:#007c60;border-color:#15b77d;background:#eefbf6}
+.nb-student #nb-work .pick.no{color:#cc383e;border-color:#f38686;background:#fff5f5}
+.nb-student #nb-work .pick.ok .nb-num{background:#008966;color:white}
+.nb-student #nb-work .pick.no .nb-num{background:#dc484e;color:white}
+.nb-student #nb-work .verdict:not(:empty){display:block;font-size:15px;line-height:1.65;padding:14px;border-radius:12px}
+.nb-student #nb-work .verdict.ok{color:#007656;background:#e8faf2}
+.nb-student #nb-work .verdict.no{color:#a52e35;background:#fff2f2}
+.nb-student #nb-work .nb-hint,.nb-student #nb-work .acts .ask{display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;line-height:1.5;min-height:48px;font-weight:650;border:0;border-radius:13px;box-shadow:none;padding:10px 14px;width:100%;margin:14px 0;background:#e8f3ff;color:#1b64da}
+.nb-student #nb-work .nb-hint span{color:#1b64da;font-weight:550}
+.nb-student #nb-work .acts .ask{background:#f2f4f6;color:#333d4b;margin:0}
+.nb-student #nb-work .acts{margin-top:14px}
+.nb-student #nb-work details{border:0;border-top:1px solid #edf0f3;border-radius:0;padding:0;background:none;margin:0!important}
+.nb-student #nb-work summary{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:16px;color:#333d4b;min-height:54px;padding:5px 2px;cursor:pointer;background:transparent}
+.nb-student .nb-practice summary::-webkit-details-marker{display:none}
+.nb-student #nb-work .slot-body,.nb-student #nb-work .hstep{background:#f7f9fb;color:#333d4b;font-size:16px;line-height:1.8;border-radius:14px;border:0;margin:0 0 14px;padding:16px}
+.nb-student .nb-pager{display:flex;gap:10px;margin-top:14px}
+.nb-student #nb-work .nb-page{min-height:52px;margin:0;font-size:16px}
+.nb-student #nb-work .nb-page:last-child{background:#2675ea;color:white;flex:1}
+.nb-student #nb-work .nb-page:disabled{background:#f7f9fb;color:#a1aab6;cursor:default}
+.nb-student :is(.nb-button,.nb-page,.nb-hint,.pick,summary):focus-visible{outline:3px solid #1b64da;outline-offset:2px}
+.nb-student .private-video .btn{border-radius:14px;border:0;min-height:48px;white-space:normal;background:#2675ea;color:white;font-weight:650;padding:12px 16px;width:100%;cursor:pointer}
+.nb-student .private-video video{max-width:100%;border-radius:12px}
+.nb-student #app>.card,.nb-student #app>.tool{border:0;border-radius:18px;background:white}
+.nb-student #app>.sect{color:#333d4b;font-weight:700}
+@media(max-width:759px){
+ body.nb-student:not(.student-home-active),body.nb-student.student-home-legacy{padding:12px 14px 110px}
+ .nb-student .nb-practice{display:block}
+ .nb-student #nb-rail{padding:3px 8px;margin-bottom:10px;border-radius:15px}
+ .nb-student #nb-rail[open]{padding-bottom:12px}
+ .nb-student #nb-rail summary{font-size:15px}
+ .nb-student #nb-work{padding:20px 17px;border-radius:20px}
+ .nb-student .nb-heading>svg{width:36px;height:36px}
+ .nb-student #app .nb-heading h1{font-size:24px}
+ .nb-student .nb-heading p{font-size:14px}
+ .nb-student .nb-head{margin:4px 2px 16px;gap:10px}
+ .nb-student #nb-work .badge{font-size:21px}
+ .nb-student #nb-work .problem{font-size:17px;margin:18px 0}
+ .nb-student #nb-work .pick{padding:10px;gap:8px}
+ .nb-student .nb-links{gap:8px}
+ .nb-student #student-home .nb-links .nb-button{font-size:14px;padding:9px}
+}
+@media(max-width:350px){.nb-student #nb-work .choices.nb-short{grid-template-columns:minmax(0,1fr)}}
+body.nb-student .academy-logo{width:99px;height:51px;flex-basis:99px}
+body.nb-student .academy-logo img{width:196px;left:-50px;top:-45px}
+body.nb-student .academy-brand{margin-bottom:4px;padding-bottom:5px}
+body.nb-student.student-home-legacy #student-home-nav{background:#fffffff7;box-shadow:0 4px 20px #191f2814;border-color:#e5e8eb;bottom:max(10px,env(safe-area-inset-bottom))}
+body.nb-student.student-home-legacy #student-home-nav button{color:#4e5968;padding:4px 1px}
+body.nb-student.student-home-legacy #student-home-nav button[aria-current=page]{color:#195abe;background:#e8f3ff}
+.nb-student #nb-rail .nb-button>span:first-child{white-space:nowrap;flex:none}
+.nb-student #nb-work .pick.ok .nb-num::after{content:'✓';position:absolute;margin:0 0 22px 22px;color:#007656;font-size:15px}
+.nb-student #nb-work .pick.no .nb-num::after{content:'×';position:absolute;margin:0 0 22px 22px;color:#bd3034;font-size:15px}
+.nb-student #app .nb-exercise .pick{scroll-margin-bottom:110px}
+.nb-student #nb-work :is(summary,.nb-hint,.ask,.nb-page){scroll-margin-block:18px 115px}
+.nb-student .nb-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nb-student #app .nb-tools .nav{display:flex;gap:4px;flex-wrap:wrap;margin:0}
+.nb-student #app .nb-tools .nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 9px;margin:0;font-size:14px;background:transparent;color:#4e5968;text-decoration:none;box-shadow:none;border:0}
+.nb-student #app .nb-tools .nav a:hover{background:#e5e8eb}
+@media(max-width:759px){.nb-student .nb-tools{justify-content:space-between;gap:4px;width:100%}.nb-student #app .nb-tools .nav a{font-size:13px;padding:6px}.nb-student #app .nb-tools .nb-movie{font-size:14px;padding:9px 10px}.nb-student .nb-head{margin-bottom:10px}}
+
+.nb-student .academy-brand:has(#nb-save) .academy-brand-copy,.nb-student #nb-check[hidden],.nb-student #nb-guide:not([open]),.nb-student #nb-check [hidden],.nb-student #nb-check [role=status]:empty{display:none!important}
+body.nb-student #nb-save{background:#fff;color:#1b64da;border:1px solid #e5e8eb;min-height:44px;padding:8px 13px;font-size:14px;font-weight:650}
+.nb-student #nb-check{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:15px 16px;background:#e8f3ff;color:#195bc3;font-size:15px;line-height:1.55;border-radius:18px;margin:6px 0 18px;text-align:left}
+.nb-student #nb-check p{margin:0;font-size:14px;color:#4e5968}
+.nb-student #nb-check .nb-confirm,.nb-student #nb-guide .nb-confirm{background:#226de0;color:white;min-height:46px}
+.nb-student #nb-guide{box-sizing:border-box;max-width:calc(100% - 22px);width:470px;max-height:90vh;max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;padding:24px;border-radius:25px;background:#fff;color:#191f28;box-shadow:0 8px 60px #191f2826;text-align:left;border:0;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;margin:auto}
+.nb-student #nb-guide::backdrop{background:rgba(18,29,46,.45)}
+body.nb-student:has(#nb-guide[open]){overflow:hidden}
+.nb-student #nb-guide .nb-dtop{display:flex;align-items:center;justify-content:space-between}
+.nb-student #nb-guide h2{margin:0;font-size:22px;font-weight:750;letter-spacing:-.04em;color:#191f28}
+.nb-student #nb-guide .nb-dtop button{background:transparent;padding:0;width:44px;height:44px;color:#4e5968}
+.nb-student #nb-guide p{font-size:15px;color:#4e5968;margin:4px 0 0}
+.nb-student #nb-guide .nb-devices{display:flex;background:#f2f4f6;padding:4px;border-radius:15px;margin:20px 0;gap:3px}
+.nb-student #nb-guide [data-os]{font:inherit;color:#4e5968;background:transparent;padding:6px;min-height:44px;flex:1;border:0;border-radius:12px;cursor:pointer;font-size:15px;font-weight:650}
+.nb-student #nb-guide [data-os=android]{flex:1.5}
+.nb-student #nb-guide [aria-pressed=true]{background:white;color:#1b64da;box-shadow:0 2px 6px #191f2810}
+.nb-student .nb-steps>div{display:flex;gap:10px;font-size:16px;margin:18px 0}
+.nb-student .nb-steps span{display:grid;place-items:center;flex:none;width:25px;height:25px;color:#1b64da;background:#e8f3ff;font-size:14px;border-radius:50%;font-weight:700}
+.nb-student #nb-guide .nb-private{padding:14px;background:#f2f4f6;border-radius:13px;font-size:14px}
+.nb-student #nb-guide .nb-confirm{width:100%;margin-top:15px}
+@media(max-width:560px){.nb-student #nb-check .nb-confirm{width:100%}.nb-student #nb-guide{padding:16px 18px 20px}.nb-student #nb-guide h2{font-size:20px}.nb-student #nb-guide .nb-steps p{font-size:14px}}
+@media(max-width:360px){body.nb-student #nb-save{font-size:13px;padding:6px 9px}}
+.nb-student #nb-guide .nb-finish,.nb-student #nb-check .nb-see{background:#226de0;color:white;min-height:46px}
+.nb-student #nb-guide .nb-finish{width:100%;margin-top:14px}
+@media(max-width:560px){.nb-student #nb-check .nb-see{width:100%}}
+
+</style>
 </head>
 <body>
 <header class="academy-brand" aria-label="신수학학원">
@@ -380,7 +521,7 @@ const LOG = { action:"https://docs.google.com/forms/d/e/1FAIpQLSf4uKawAYL5SKV4A2
 const _logged = new Set();
 function logView(label){ if(!SID||IS_DEMO||TEACHER||_logged.has(label))return; _logged.add(label);
   const b=new URLSearchParams(); b.append(LOG.코드,SID); b.append(LOG.내용,label);
-  fetch(LOG.action,{method:'POST',mode:'no-cors',body:b}).catch(()=>{}); }
+  return fetch(LOG.action,{method:'POST',mode:'no-cors',body:b,keepalive:true}).then(()=>true,()=>{_logged.delete(label);return false;}); }
 // 🔴 2026-08-25 — 아이 행동(질문·정복)도 **같은 폼**으로 남긴다. 이 페이지는 GitHub Pages(정적)라
 //   서버가 없다. 열람 로그가 이미 이 폼을 쓰고 있으니 새 인프라를 만들지 않는다.
 //   logView 와 달리 중복 차단을 하지 않는다 — 같은 문항을 두 번 물으면 두 번 다 원장에게 가야 한다.
@@ -773,22 +914,7 @@ function footHtml(){
 function noticeHtml(){
   if (IS_DEMO) return `<div class="notice demo">👀 <b>학부모 미리보기</b> — 실제 학생이 아닌 <b>가상 예시 화면</b>입니다.<br>
     재원생은 이 자리에 본인의 오답·유사문제·단계별 힌트·선생님 답장(영상)이 담깁니다.</div>`;
-  try {
-    if (!SID || localStorage.getItem('me_a2hs') === '1') return '';
-    if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
-      localStorage.setItem('me_a2hs','1'); return '';   // 이미 앱으로 열었다 — 다시 안 띄움
-    }
-  } catch(e){ return ''; }
-  const ua = navigator.userAgent;
-  const ios = /iPhone|iPad/.test(ua);
-  // 카톡 인앱은 OS마다 나가는 길이 다르다 — 아이폰 카톡엔 ⋮가 없고 공유판에 "Safari로 열기"가
-  // 있다(2026-08-28 원장 실기기 스크린샷으로 확인). 안드로이드 카톡은 ⋮ → 다른 브라우저로 열기.
-  const pre = ua.includes('KAKAOTALK')
-    ? (ios ? '공유 버튼 → <b>Safari로 열기</b>를 누른 다음, ' : '오른쪽 아래 <b>⋮ → 다른 브라우저로 열기</b> 한 뒤, ')
-    : '';
-  const how = ios ? '공유 버튼(□↑) → <b>홈 화면에 추가</b>' : '메뉴(⋮) → <b>홈 화면에 추가</b>';
-  return `<div class="notice a2hs"><button onclick="try{localStorage.setItem('me_a2hs','1')}catch(e){};this.parentElement.remove()">닫기 ✕</button>
-    📱 ${pre}${how} 해두면 다음부터 <b>앱처럼 한 번에</b> 열려요!</div>`;
+  return '';
 }
 // 💬 답 본문 — 🎬 답장 영상(2026-08-28 의무 루틴)이 링크로 오면 버튼으로 살린다.
 //   esc() 만 거치면 URL 이 죽은 글자라 아이가 눌러볼 수 없다. 링크는 답장영상 루틴이
@@ -818,7 +944,7 @@ async function playRecordedReply(button,id){
 function replyBody(t){
   t = window.QuestionInboxCore ? window.QuestionInboxCore.answerText(t) : String(t||'');
   const privateVideo=t.match(/🎬VIDEO ([\w-]{10,200})/);
-  if(privateVideo)return `<div class="rb">${esc(t.replace(privateVideo[0],'').trim())}</div><div class="private-video"><button class="btn" onclick="playRecordedReply(this,'${privateVideo[1]}')">▶ 풀이 영상 보기</button></div>`;
+  if(privateVideo)return `<div class="rb">${esc(t.replace(privateVideo[0],'').trim())}</div><div class="private-video" data-video-id="${privateVideo[1]}"><button class="btn" onclick="playRecordedReply(this,'${privateVideo[1]}')">▶ 풀이 영상 보기</button></div>`;
   // ✍ 손글씨/사진 답 (2026-09-07) — 원장이 갤럭시 펜으로 쓴 그림. 누르면 크게.
   let img = '';
   const im = t.match(/✍IMG\s+(https?:\/\/\S+)/);
@@ -851,7 +977,7 @@ function replyBody(t){
 //   · 저장은 이 기기 localStorage — **정본 아님**. 기기를 바꾸면 한 번 더 NEW 로 보일 뿐.
 //   · 원장 화면(TEACHER)에는 안 뜬다 — 아이 것을 원장이 대신 읽어치우면 안 되니까.
 // 🔖 배포 표식 — pre-commit 훅이 me.html 을 커밋할 때마다 자동으로 올린다(사람이 기억하지 않는다).
-const BUILD = '20261219-212505';
+const BUILD = '20261220-020202';
 // 🔄 페이지 캐시 무효화 (2026-09-13) — GitHub Pages 는 me.html 도 max-age=600 으로 준다.
 //   09-13 실측: 한 학생이 18:55~19:02 "오답노트 열기" 8회 = 답이 올라와 있는데 옛 화면을 보던 구간.
 //   (데이터는 refreshData 가 맡지만 페이지 파일 자체는 그대로였다)
@@ -920,7 +1046,7 @@ function markNew(){
     const sig = el.dataset.sig;
     if (!sig || el.dataset.fresh !== '1' || seen.includes(sig) || el.classList.contains('isnew')) return;
     el.classList.add('isnew');
-    _shown.add(sig);
+    if (!el.closest('[hidden]')) _shown.add(sig);
     const rh = el.querySelector('.rh');
     if (rh && !rh.querySelector('.newchip')) rh.insertAdjacentHTML('beforeend', ' <span class="newchip">NEW</span>');
     const card = el.closest('.card'), badge = card && card.querySelector('.badge');
@@ -932,15 +1058,15 @@ function markNew(){
 function newBar(){
   const old = document.getElementById('newbar'); if (old) old.remove();
   if (TEACHER) return;
-  const els = [].slice.call(document.querySelectorAll('.reply.isnew'));
+  const els = [...app.querySelectorAll('.reply.isnew')];
   if (!els.length) return;
-  const vid = els.some(function(el){ return (el.textContent || '').indexOf('🎬') >= 0; });
+  const vid = els.some(el=>el.querySelector('.private-video,.vwrap') || (el.textContent||'').includes('🎬'));
   const first = els[0].closest('.card') || els[0];
   if (!first.id) first.id = 'newtarget';
   const bar = document.createElement('div');
   bar.id = 'newbar'; bar.className = 'jump-note new-note';
   bar.innerHTML = (vid ? '🎬 <b>선생님 답장 영상</b>이 왔어요!' : '💬 <b>선생님 답</b>이 ' + els.length + '개 왔어요!')
-    + ' <a href="#" data-to="' + first.id + '" onclick="document.getElementById(this.dataset.to).scrollIntoView({block:&quot;start&quot;});return false">▼ 보러 가기</a>';
+    + ' <a href="#" data-to="' + first.id + '" onclick="nbReveal(document.getElementById(this.dataset.to),false);document.getElementById(this.dataset.to).scrollIntoView({block:&quot;start&quot;});return false">▼ 보러 가기</a>';
   app.insertBefore(bar, app.firstChild);
 }
 // 🔄 데이터 캐시 우회 (2026-09-13 실측) — GitHub Pages 가 me_data.js 를 max-age=600 으로
@@ -1042,11 +1168,283 @@ function stampToday(){
   const {cur} = _rwCount(R);
   toast(cur >= (R.per||10) ? '🎁 도장판 완성! 선생님께 보여주세요' : '🔵 도장 +1');
 }
+// 이번 재안내 주소로 연 경우에만 해당 안내의 열람·홈 실행·학생의 확인을 구분해 기록한다.
+function nbTag(){
+  const student=window.ME_DATA?.[SID],key=QS.get('again')||'';
+  if(!SID||TEACHER||IS_DEMO||BOARD_MODE||!student||student.닫힘||QS.get('s')!==SID||QS.getAll('s').length!==1||QS.getAll('again').length!==1)return '';
+  return /^[a-f0-9]{16}$/.test(key)?key:'';
+}
+function nbStandalone(){
+  return !!(navigator.standalone||matchMedia('(display-mode: standalone)').matches);
+}
+function nbTrackArrival(){
+  const key=nbTag();
+  if(!key)return;
+  logView('오답노트 안내 열기 '+key);
+  if(nbStandalone())logView('오답노트 홈 실행 '+key);
+}
+function nbRemoveShortcut(){
+  document.getElementById('nb-save')?.remove();
+  document.getElementById('nb-guide')?.remove();
+  document.getElementById('nb-check')?.remove();
+}
+function nbShortcutMount(D){
+  nbRemoveShortcut();
+  if(!SID||TEACHER||IS_DEMO||BOARD_MODE||!D||D.닫힘)return;
+  const brand=document.querySelector('.academy-brand');
+  if(!brand)return;
+  const ua=navigator.userAgent, kakao=/KAKAOTALK/i.test(ua), key=nbTag();
+  const apple=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const save=document.createElement('button');
+  save.id='nb-save';save.className='nb-button';save.type='button';
+  save.innerHTML=nbIcon('save')+'홈 화면에 저장';save.setAttribute('aria-haspopup','dialog');
+  brand.append(save);
+  const dlg=document.createElement('dialog');
+  dlg.id='nb-guide';dlg.setAttribute('aria-labelledby','nb-title');
+  dlg.innerHTML='<div class="nb-dtop"><h2 id="nb-title">홈 화면에 저장하기</h2><button class="nb-button" aria-label="닫기" type="button">'+nbIcon('close')+'</button></div>'+
+    '<p>다음부터는 카톡을 찾지 않고 아이콘을 눌러 바로 열 수 있어요.</p>'+
+    '<div class="nb-devices"><button type="button" data-os="android">갤럭시 · 안드로이드</button><button type="button" data-os="ios">아이폰</button></div>'+
+    '<div class="nb-steps"></div><p class="nb-private">내 오답과 질문이 담긴 주소예요. 내 휴대폰에만 저장하세요.</p>';
+  document.body.append(dlg);
+  const tabs=dlg.querySelectorAll('[data-os]');
+  function guide(ios){
+    const browser=ios?'사파리':'크롬';
+    const items=[
+      ['이 페이지를 '+browser+'에서 열어요.',(kakao?'지금은 카톡 안에 있어요. ':'카톡에서 열었다면 ')+'메뉴에서 외부 브라우저로 열기를 선택해요. 메뉴가 없으면 주소를 복사해 '+browser+' 주소창에 붙여 넣으세요.'],
+      ios?['공유를 누르고 ‘홈 화면에 추가’를 찾아요.','공유가 안 보이면 더 보기(…)를 눌러요. 목록을 아래로 내려 보세요.']:['오른쪽 위 메뉴(⋮)를 눌러요.','‘홈 화면에 추가’를 누르고 ‘바로가기 만들기’를 선택해요. ‘설치’로 표시될 수도 있어요.'],
+      ['‘추가’를 누른 뒤 홈 화면에서 다시 열어요.',(ios?'‘웹 앱으로 열기’가 보이면 켜세요. ':'')+'홈 화면에서 신수학 아이콘을 찾아 눌러 보세요.'+(key?' 다시 열린 화면에서 ‘바로가기로 열었어요’를 눌러 주세요.':'')]
+    ];
+    dlg.querySelector('.nb-steps').innerHTML=items.map(([t,s],i)=>'<div><span>'+(i+1)+'</span><div><b>'+t+'</b><p>'+s+'</p></div></div>').join('');
+    tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.os===(ios?'ios':'android'))));
+  }
+  tabs.forEach(b=>b.onclick=()=>guide(b.dataset.os==='ios'));
+  guide(apple);
+  const close=()=>dlg.close();
+  save.onclick=()=>dlg.showModal();
+  dlg.querySelector('.nb-dtop button').onclick=close;
+  dlg.onclick=e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();}};
+  if(!key)return;
+  const line=document.createElement('div');line.id='nb-check';
+  line.innerHTML='<div><b>홈 화면 아이콘으로 다시 열었나요?</b><p>열람과 확인 여부가 선생님께 보여요.</p></div>';
+  brand.after(line);
+  function addConfirm(where){
+    const b=document.createElement('button');
+    b.type='button';b.className='nb-button nb-confirm';
+    b.textContent='바로가기로 열었어요';b.onclick=confirmHome;where.append(b);
+  }
+  if(kakao&&!nbStandalone()){
+    line.querySelector('b').textContent='카톡에서 찾지 말고 홈 화면에 저장해요';
+    const show=document.createElement('button');
+    show.className='nb-button nb-see';show.type='button';show.textContent='저장 방법 보기';
+    show.onclick=()=>save.click();line.append(show);
+    const exit=document.createElement('button');
+    exit.className='nb-button nb-finish';exit.type='button';exit.textContent='알겠어요';
+    exit.onclick=close;dlg.append(exit);
+    return;
+  }
+  addConfirm(line);addConfirm(dlg);
+  const result=document.createElement('p');result.setAttribute('role','status');line.append(result);
+  const remembered='nb_checked_'+key;
+  function done(){
+    line.querySelector('div').hidden=true;
+    line.querySelector('button').hidden=true;
+    result.textContent='바로가기 확인을 보냈어요.';
+    dlg.querySelector('.nb-confirm').textContent='확인 다시 보내기';
+  }
+  try{if(localStorage.getItem(remembered)==='1'){done();line.hidden=true;}}catch(e){}
+  async function confirmHome(){
+    if(nbTag()!==key)return;
+    const buttons=[line.querySelector('button'),dlg.querySelector('.nb-confirm')];
+    if(buttons.some(b=>b.disabled))return;
+    buttons.forEach(b=>b.disabled=true);
+    if(dlg.open)close();
+    line.hidden=false;
+    result.textContent='확인을 보내고 있어요…';
+    const label='오답노트 바로가기 확인 '+key;
+    _logged.delete(label);
+    const sent=await logView(label);
+    if(sent){
+      done();
+      try{localStorage.setItem(remembered,'1')}catch(e){}
+    }else{
+      line.querySelector('div').hidden=false;
+      line.querySelector('button').hidden=false;
+      result.textContent='연결이 끊겼어요. 인터넷을 확인한 뒤 다시 눌러 주세요.';
+    }
+    buttons.forEach(b=>b.disabled=false);
+  }
+}
+
+function nbIcon(which){
+  const paths={
+    play:'<path fill="currentColor" stroke="none" d="M6 5a2 2 0 0 1 3-1.7l12 7a2 2 0 0 1 0 3.4l-12 7A2 2 0 0 1 6 19Z"/>',
+    list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/>',
+    next:'<path d="m9 5 7 7-7 7"/>',prev:'<path d="m15 5-7 7 7 7"/>',
+    hint:'<path d="M10 21h4M9 17h6c0-4 4-4 4-9a7 7 0 1 0-14 0c0 5 4 5 4 9ZM10 8a2 2 0 0 1 2-2"/>',
+    save:'<path d="m3 11 9-8 9 8m-16-1v10h14V10m-10 5h6m-3-3v6"/>',
+    close:'<path d="M5 5l14 14M5 19 19 5"/>',
+    check:'<path d="m4 12 5 5L20 6"/>',
+    book:'<g transform="rotate(-10 12 12)" stroke="none"><rect x="4" y="3" width="17" height="20" rx="3" fill="#1b64da"/><rect x="4" y="3" width="16" height="18.6" rx="2.5" fill="white"/><rect x="3" y="1" width="18" height="19" rx="3" fill="#398dff"/><path d="M7 1h1v19H7z" fill="#7ec1ff"/><path d="m11 10 2.2 2.2L18 7.5" stroke="white" stroke-width="1.9" fill="none"/></g>'
+  };
+  return '<svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true">'+paths[which]+'</svg>';
+}
+function nbMovieButton(){
+  return '<button type="button" class="nb-button nb-movie" hidden onclick="nbMovies()">'+nbIcon('play')+'선생님 풀이 영상</button>';
+}
+function nbHomeLinks(){
+  if(TEACHER) return '';
+  return '<div class="nb-links"><button class="nb-button" data-sh="nav" data-tab="notebook">'+nbIcon('book')+'오답노트 열기'+nbIcon('next')+'</button>'+nbMovieButton()+'</div>';
+}
+function nbUpdateVideos(){
+  const has=!!document.querySelector('#app .reply .private-video,#app .reply .vwrap,#app .reply video');
+  document.querySelectorAll('.nb-movie').forEach(b=>{b.hidden=!has});
+}
+function nbMovies(){
+  document.querySelector('#student-home-nav [data-tab="questions"]')?.click();
+  if(!window.QuestionInbox?.showVideos()){
+    const el=document.querySelector('#app .reply .private-video,#app .reply .vwrap,#app .reply video');
+    if(el){nbReveal(el,false);el.scrollIntoView({block:'center'});}
+  }else window.scrollTo({top:0});
+}
+function nbStatus(id,ok){
+  const row=document.querySelector('#nb-rail [data-id="'+id+'"]');
+  if(!row)return;
+  row.dataset.status=ok?'ok':'again';
+  row.querySelector('small').textContent=ok?'맞혔어요':'다시 풀기';
+  const vd=document.getElementById('vd_'+id);
+  if(vd){
+    const right=vd.closest('.nb-exercise').querySelector('.pick.ok .nb-num');
+    vd.textContent=ok?'맞았어요! 다음 수업에서 한 번 더 확인해요.':(right?'정답은 '+right.textContent+'번이에요. ':'')+(vd.closest('.nb-exercise').querySelector(':scope > .solx')?'해설에서 풀이 과정을 확인해 보세요.':'어디서 막혔는지 선생님께 물어보세요.');
+  }
+}
+function nbReveal(el,scroll=true){
+  const card=el?.closest('.nb-exercise'),work=document.getElementById('nb-work');
+  if(!card||!work)return;
+  const cards=[...work.querySelectorAll('.nb-exercise')], pos=cards.indexOf(card);
+  if(pos<0)return;
+  const id=card.id.slice(5);
+  cards.forEach(c=>{ c.hidden=c!==card; });
+  document.querySelectorAll('#nb-rail button[data-id]').forEach(b=>b.setAttribute('aria-current',b.dataset.id===id?'true':'false'));
+  work.querySelector('.nb-index').textContent=(id[0]==='t'?'오늘의 오답':'복습 대기')+'  ·  '+(pos+1)+' / '+cards.length;
+  work.querySelector('.nb-track i').style.width=(100*(pos+1)/cards.length)+'%';
+  const rail=document.getElementById('nb-rail');
+  if(matchMedia('(max-width:759px)').matches)rail.open=false;
+  work.querySelector('[data-step="-1"]').disabled=pos===0;
+  work.querySelector('[data-step="1"]').disabled=pos===cards.length-1;
+  work.querySelector('.nb-pager').hidden=cards.length<2;
+  if(scroll){
+    work.scrollIntoView({block:'start'});
+    work.focus({preventScroll:true});
+  }
+}
+function nbLayout(D,preferred){
+  nbShortcutMount(D);
+  if(TEACHER||BOARD_MODE||!D||D.닫힘)return;
+  const hero=app.querySelector(':scope > .hero,:scope > h1');
+  if(!hero)return;
+  const header=document.createElement('div');
+  header.className='nb-head';
+  header.innerHTML='<div class="nb-heading">'+nbIcon('book')+'<div><h1>오답노트</h1>'+(D.진도?'<p>'+esc(D.진도)+'</p>':'')+'</div></div>'+nbMovieButton();
+  hero.replaceWith(header);
+  const tools=document.createElement('div'),nav=app.querySelector(':scope > .nav');
+  tools.className='nb-tools';header.append(tools);tools.append(header.querySelector('.nb-movie'));
+  if(nav){
+    for(const a of nav.querySelectorAll('a')){
+      if(a.getAttribute('href')==='#'){
+        a.textContent='새로고침';a.onclick=e=>{e.preventDefault();location.reload()};
+      }else a.textContent='유형별 강의';
+    }
+    if(nav.querySelector('a'))tools.append(nav);
+  }
+  nbUpdateVideos();
+  if(D.대기)return;
+  const items=[];
+  for(const [kind,list] of [['t',D.오답||[]],['w',D.복습대기||[]]]){
+    list.forEach((o,i)=>{
+      const id=kind+i,card=document.getElementById('card_'+id);
+      if(card)items.push({id,kind,card,o});
+    });
+  }
+  for(const sect of app.querySelectorAll(':scope > .sect')){
+    if(sect.classList.contains('today')||/오늘 틀린 것|복습 대기/.test(sect.textContent)){
+      const next=sect.nextElementSibling;
+      if(next?.matches('.card:not([id])')&&/오늘 틀린 건 위에|오늘은 틀린 게/.test(next.textContent))next.remove();
+      sect.remove();
+    }
+  }
+  if(!items.length){
+    header.insertAdjacentHTML('afterend','<div class="card nb-empty"><b>오늘 오답은 다 정리했어요</b><p>새 문제가 생기면 여기에 모아 드릴게요.</p></div>');
+    return;
+  }
+  const practice=document.createElement('section');
+  practice.className='nb-practice';
+  practice.setAttribute('aria-label','문제 풀기');
+  practice.innerHTML='<details id="nb-rail"><summary>'+nbIcon('list')+'문제 목록 <span>'+items.length+'문제</span></summary><div class="nb-rows"></div></details>'+
+    '<section id="nb-work" tabindex="-1" aria-label="선택한 문제"><div class="nb-position"><b class="nb-index" aria-live="polite"></b><div class="nb-track"><i></i></div></div>'+
+    '<div class="nb-pager"><button class="nb-page" data-step="-1">'+nbIcon('prev')+'이전</button><button class="nb-page" data-step="1">다음 문제'+nbIcon('next')+'</button></div></section>';
+  header.after(practice);
+  const rail=practice.querySelector('#nb-rail'),work=practice.querySelector('#nb-work'),rows=rail.querySelector('.nb-rows'),pager=work.querySelector('.nb-pager');
+  rail.open=matchMedia('(min-width:760px)').matches;
+  const mem=memGet();
+  let prev='';
+  for(const {card,kind,id,o} of items){
+    if(kind!==prev){
+      const size=items.filter(t=>t.kind===kind).length;
+      rows.insertAdjacentHTML('beforeend','<h2>'+(kind==='t'?'오늘의 오답':'복습 대기')+' <em>'+size+'</em></h2>');
+      prev=kind;
+    }
+    const was=!!mem[OK_KEY[id]],row=document.createElement('button');
+    row.className='nb-button';row.dataset.id=id;row.dataset.status=was?'ok':'';
+    row.innerHTML='<span>'+String(+id.slice(1)+1).padStart(2,'0')+'</span><span>'+esc(o.유형||'유형 복습')+'<small>'+(was?'맞혔어요':o.유사?'':'원래 문제')+'</small></span>';
+    row.onclick=()=>nbReveal(card);rows.append(row);
+    card.classList.add('nb-exercise');card.hidden=true;pager.before(card);
+    const sub=card.querySelector(':scope > .sub');
+    if(kind==='t'&&sub?.textContent.includes('같은 유형')&&o.유사){
+      const src=sub.querySelector('.src');
+      sub.textContent=card.querySelector('.pick')?'같은 유형의 문제예요. 답을 하나 골라 보세요.':'같은 유형의 문제를 풀어 보세요.';
+      if(src)sub.append(' ',src);
+    }
+    const vd=card.querySelector('.verdict');
+    if(vd)vd.setAttribute('role','status');
+    const choices=card.querySelector(':scope > .choices');
+    if(choices?.querySelector('button.pick')){
+      const short=o.유사.choices.every(c=>String(c).length<15);
+      choices.classList.toggle('nb-short',short);
+      choices.querySelectorAll('.pick').forEach((b,i)=>{
+        const first=b.firstChild;
+        if(first?.nodeType===3)first.nodeValue=first.nodeValue.replace(/^\s*[①②③④⑤]\s*/,'');
+        const label=document.createElement('span');
+        label.className='nb-choice';label.append(...b.childNodes);
+        const num=document.createElement('span');
+        num.className='nb-num';num.textContent=i+1;
+        b.append(num,label);b.setAttribute('aria-label',(i+1)+'번 '+String(o.유사.choices[i]).replace(/^\s*[①②③④⑤]\s*/,''));
+      });
+    }
+    const hint=card.querySelector('.hbtn');
+    if(hint){
+      const s=hint.querySelector('span');
+      hint.classList.add('nb-hint');hint.innerHTML=nbIcon('hint')+'힌트 보기';hint.append(s);
+    }
+    for(const summary of card.querySelectorAll('details > summary')){
+      if(summary.textContent==='📖 해설 보기')summary.textContent='해설 보기';
+      if(summary.textContent==='아까 틀린 문제 다시 보기')summary.textContent='처음 틀린 문제 보기';
+    }
+    const ask=card.querySelector('.acts .ask');
+    if(ask)ask.textContent='선생님께 질문하기';
+  }
+  pager.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    const i=items.findIndex(t=>!t.card.hidden);nbReveal(items[i+Number(b.dataset.step)]?.card);
+  });
+  nbReveal(items.find(t=>t.id===preferred)?.card||items[0].card,false);
+}
+
 function render(){
   const D = (window.ME_DATA||{})[SID];
+  document.body.classList.toggle("nb-student",!!SID && !!D && !D.닫힘 && !TEACHER);
   RC = (D && D.리더코드) || (SID.length <= 6 ? SID : '');
   // 🔒 2026-11-08 원장 — 휴원·퇴원생(me_close.py). 데이터는 없고 표시만 남는다. 다시 오면 같은 링크로 열린다.
   if (D && D.닫힘) {
+    nbRemoveShortcut();
     // 폰 캐시의 옛 데이터로 홈·질문함이 먼저 떴어도(refreshData 가 뒤늦게 닫힘을 받는 경우) 같이 걷는다.
     document.querySelectorAll('.qi-entry,#question-inbox,#student-home,#student-home-nav,#student-home-toolbar').forEach(e => e.remove());
     app.hidden = false;
@@ -1058,6 +1456,7 @@ function render(){
     return;
   }
   logView('오답노트 열기');
+  nbTrackArrival();
   if (D.대기) {
     app.innerHTML = `${noticeHtml()}<div class="nav">${rlink('▶ 유형별 강의')}</div>
       <h1>📕 나의 오답노트</h1>
@@ -1068,6 +1467,7 @@ function render(){
       ${freeAskHtml(D)}
       ${footHtml()}`;   /* 채점 전에도 물어볼 수 있어야 한다 (2026-08-25 (나)) */
     app.querySelectorAll('[data-bk-panel]').forEach(bkMath);   // 열려 있던 교재 힌트의 수식
+    nbLayout(D, "");
     renderPending(qGet().length);
     flushQueue(renderPending);
     return;
@@ -1134,6 +1534,7 @@ function render(){
     ${footHtml()}`;
   if (window.renderMathInElement) renderMathInElement(app, {
     delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});
+  nbLayout(D,todayId);
   // 지난번에 못 보낸 질문이 있으면 지금 조용히 다시 보낸다(아이가 다시 쓸 필요 없다).
   renderPending(qGet().length);
   flushQueue(renderPending);
@@ -1181,6 +1582,7 @@ function pickAns(id, chosen, mark, el){
     vd.textContent = '아직 헷갈리는구나 — 괜찮아요. 강의 한 번 보고, 막힌 곳은 다음 수업에서 선생님이랑 같이 봐요.';
     logAct('재도전 ❌ ' + t);
   }
+  nbStatus(id,ok);
   stampToday();
   if (window.renderMathInElement) renderMathInElement(vd, {delimiters:[{left:'$',right:'$',display:false}]});
 }
@@ -1390,11 +1792,12 @@ function jumpTo(q){
   const note = document.createElement('div');
   note.className = 'jump-note';
   if (el){
+    nbReveal(el,false);
     el.classList.add('jump');
     if (TEACHER) el.querySelectorAll('details').forEach(d => { d.open = true; });   // 원문·정답·힌트 다 펼침
     if (TEACHER) teacherTools(el, key, h);
     note.innerHTML = (TEACHER ? '👨‍🏫 선생님 확인용 화면 — 아이가 물어본 카드로 이동했어요. 여기서 누른 건 아이 기록에 남지 않아요. ' : '🔗 물어봤던 카드로 이동했어요 ')
-      + '<a href="#" data-to="' + el.id + '" onclick="document.getElementById(this.dataset.to).scrollIntoView({block:&quot;start&quot;});return false">▼ 카드로 다시 이동</a>';
+      + '<a href="#" data-to="' + el.id + '" onclick="nbReveal(document.getElementById(this.dataset.to),false);document.getElementById(this.dataset.to).scrollIntoView({block:&quot;start&quot;});return false">▼ 카드로 다시 이동</a>';
     app.insertBefore(note, app.firstChild);
     // 페이지가 길고(1만 px+) 늦게 그려지는 조각(수식·이미지)이 있어 한 번으로는 밀린다 — 세 번 맞춘다.
     [300, 1200, 2600].forEach(ms => setTimeout(()=>{ try { el.scrollIntoView({block:'start'}); } catch(e){} }, ms));
@@ -1744,6 +2147,8 @@ function liveReplies(){
         el = document.querySelector('.card[data-h="'+hh+'"]') || document.querySelector('.card[data-h="'+h4(r.type)+'"]');
       }
       if (!el) return;
+      const videoId = (r.text||'').match(/🎬VIDEO ([\w-]{10,200})/)?.[1];
+      if (videoId && [...el.querySelectorAll('.private-video')].some(node=>node.dataset.videoId===videoId)) return;
       if ([...el.querySelectorAll('.reply .rb, .reply a')].some(x => (x.textContent||'').trim() === r.text.trim() || (x.href && r.text.indexOf(x.href) >= 0))) return;
       const d = document.createElement('div'); d.className = 'reply live';
       d.dataset.sig = replySig(r.text, r.at); if (isFresh(r.at)) d.dataset.fresh = '1';
@@ -1753,7 +2158,7 @@ function liveReplies(){
     });
     // 2026-09-13 — 옛 배너는 live 답만, 그것도 읽었는지 상관없이 매번 떴다.
     //   이제 정적 답(🎬 영상 포함)까지 한 배너가 맡는다 → markNew() 하나로 통일.
-    if (n) markNew();
+    if (n) { nbUpdateVideos(); markNew(); }
   }).catch(()=>{});
 }
 function card(o,i){
@@ -1902,14 +2307,14 @@ function boardModeBanner(html, color){
 <!-- student-home-live -->
 <script src="question-inbox-core.js?v=20261216"></script>
 <script src="question-inbox-links.js?v=20261017-repair1"></script>
-<script src="question-inbox.js?v=20261108-close"></script>
+<script src="question-inbox.js?v=20261220-solve"></script>
 <script src="student-home-core.js?v=20261016"></script>
 <script src="student-home-persona.js?v=20261028"></script>
 <script src="student-home-cat.js?v=20261028"></script>
 <script src="student-home-feed.js?v=20261011"></script>
-<script src="student-home.js?v=20261219b"></script>
+<script src="student-home.js?v=20261220-solve"></script>
 <script src="pen-transport.js?v=20261216"></script>
-<script src="student-problems.js?v=20261216"></script>
+<script src="student-problems.js?v=20261220-solve"></script>
 <script>
 function syncStudentProblems() {
   if (!window.PenApi || !window.StudentProblems) return;
