@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>나 사용 설명서</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbf6ec; --kraft:#eadfc8; --line:#e2d3b8; --desk:#d9c8a8; --card:#fffaf0;
+  --ink:#2a2420; --sub:#5a5048; --mute:#7d6e58;
+  --brown:#5d4526; --brown2:#8a6a3c; --gold:#c9a25a; --gold2:#f0dfb4;
+  --green:#2f6b5e; --green2:#235347; --red:#b5482f;
+  --hand:"Gaegu","Pretendard Variable",Pretendard,"Malgun Gothic",cursive;
+  --body:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--desk);color:var(--ink);font:17px/1.6 var(--body);word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,p{margin:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1:focus{outline:none}
+
+/* 책 한 권 */
+.book{min-height:100svh;display:flex;flex-direction:column;background-color:var(--paper);
+  background-image:radial-gradient(rgba(138,106,60,.14) 1px,transparent 1.2px);background-size:18px 18px}
+.top{display:flex;align-items:center;gap:12px;height:54px;padding:0 14px;border-bottom:1px solid var(--line)}
+.top button{width:44px;height:44px;margin-left:-8px;border:0;background:none;font-size:22px;line-height:1}
+.bar{flex:1;height:8px;border-radius:4px;background:var(--kraft);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--green);border-radius:4px;transition:width .3s ease}
+.top span{font-size:14px;color:var(--sub);white-space:nowrap}
+.spread{flex:1;display:grid;grid-template-rows:auto 1fr}
+.side{display:flex;align-items:center;gap:6px;padding:14px 18px 2px}
+.side svg{width:118px;height:auto;flex:none}
+.bubble{position:relative;flex:1;background:var(--card);border:1.5px solid var(--ink);border-radius:14px;padding:11px 14px;font:700 20px/1.35 var(--hand)}
+.bubble::before{content:"";position:absolute;left:-8px;top:50%;width:13px;height:13px;background:var(--card);border:solid var(--ink);border-width:0 0 1.5px 1.5px;transform:translateY(-50%) rotate(45deg)}
+.main{padding:18px 18px 34px;display:flex;flex-direction:column;gap:16px;max-width:560px;width:100%;margin:0 auto}
+h1{font:700 32px/1.22 var(--hand);text-wrap:balance}
+.lead{color:var(--sub)}
+.small{font-size:14.5px;color:var(--mute);line-height:1.5}
+
+/* 단추 */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 24px;border-radius:26px;border:1.5px solid var(--ink);background:var(--green);color:#fff;font-weight:800;box-shadow:2px 3px 0 rgba(42,36,32,.2);align-self:flex-start;text-decoration:none}
+.btn:hover{background:var(--green2)}
+.btn:active,.pick:active{transform:translate(1px,2px);box-shadow:1px 1px 0 rgba(42,36,32,.2)}
+.btn:disabled{background:var(--kraft);color:var(--mute);border-color:var(--brown2);box-shadow:none;cursor:default}
+.btn.ghost{background:var(--card);color:var(--ink)}
+.btn.ghost:hover{background:var(--gold2)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.pick{display:block;width:100%;text-align:left;min-height:92px;padding:18px 20px;border:1.5px solid var(--ink);border-radius:16px;background:var(--card);box-shadow:3px 4px 0 rgba(42,36,32,.14);font-size:19px;font-weight:700;line-height:1.4}
+@media(hover:hover){.pick:hover{border-color:var(--green);box-shadow:3px 4px 0 rgba(47,107,94,.4)}}
+.pick.on{background:var(--green);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{min-height:46px;padding:8px 16px;border:1.5px solid var(--brown2);border-radius:23px;background:var(--card);font-weight:600;text-align:left;line-height:1.35}
+@media(hover:hover){.chip:hover{border-color:var(--ink)}}
+.chip[aria-pressed=true]{background:var(--brown);border-color:var(--brown);color:#fff}
+input[type=text],textarea{width:100%;border:1.5px solid var(--ink);border-radius:12px;background:#fff;padding:12px 14px;font:700 22px/1.4 var(--hand)}
+textarea{min-height:120px;resize:vertical;display:block}
+::placeholder{color:#a3947b;opacity:1}
+label{font-weight:700;display:grid;gap:7px}
+
+/* 초안 쪽지 */
+.note{background:var(--card);border:1.5px solid var(--ink);border-radius:14px;padding:18px 18px 16px;box-shadow:3px 4px 0 rgba(42,36,32,.14)}
+.note small{display:block;font-size:15px;font-weight:700;color:var(--green)}
+.note p{font:700 25px/1.35 var(--hand);margin-top:4px}
+.letter{background:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:22px 22px 20px;box-shadow:4px 5px 0 rgba(42,36,32,.16);transform:rotate(-1deg);font:700 23px/1.5 var(--hand);
+  background-image:linear-gradient(transparent calc(1.5em - 1px),var(--line) 0);background-size:100% 1.5em;background-position:0 22px;white-space:pre-wrap}
+.letter b{color:var(--red)}
+
+/* 완성 설명서 */
+.book.done .side{display:none}
+.book.done .spread{display:block}
+.book.done .main{max-width:960px}
+.sheet{background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:20px 18px;box-shadow:4px 5px 0 rgba(42,36,32,.16)}
+.head{display:flex;align-items:center;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.head svg{width:104px;height:auto;flex:none}
+.head h2{font:700 30px/1.15 var(--hand)}
+.head p{color:var(--sub);font-size:15.5px;line-height:1.45;margin-top:4px}
+.cells{display:grid;gap:0}
+.cell{position:relative;padding:11px 72px 11px 0;border-bottom:1px dashed var(--line);break-inside:avoid}
+.cell dt{font-size:14.5px;font-weight:800;color:var(--green)}
+.cell dd{margin:2px 0 0;font:700 21px/1.35 var(--hand);white-space:pre-wrap}
+.cell em{font:700 13px/1 var(--body);color:var(--red);margin-left:6px;white-space:nowrap}
+.cell button{position:absolute;right:0;top:8px;min-height:44px;min-width:60px;border:0;background:none;color:var(--brown2);font-size:14.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.cell.hid dd{color:transparent;background:repeating-linear-gradient(-45deg,var(--kraft) 0 6px,var(--paper) 6px 12px);border-radius:6px;min-height:30px;user-select:none}
+.teacher{margin-top:16px;background:var(--paper);border:1.5px solid var(--ink);border-radius:10px;padding:12px 14px}
+.teacher b{font-size:15px;color:var(--brown)}
+.teacher i{display:block;height:34px;border-bottom:1px solid var(--brown2)}
+.pp{display:none!important}
+dl{margin:0}
+
+/* 2판: 호기심 요소 */
+.tape{align-self:flex-start;background:var(--red);color:#fff;font-weight:800;font-size:15px;padding:4px 12px;border-radius:4px;transform:rotate(-2deg)}
+.big{font-size:34px;line-height:1.3}
+.danger{align-self:flex-start;display:flex;align-items:center;gap:12px;border:0;background:none;padding:4px 0;font-weight:800;color:var(--red);min-height:60px}
+.danger::before{content:"";width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#e2735c,var(--red) 62%);border:1.5px solid var(--ink);box-shadow:0 5px 0 #7c2d1c;flex:none}
+.danger:active::before{transform:translateY(4px);box-shadow:0 1px 0 #7c2d1c}
+.duo{display:grid;gap:12px}
+.duo .note{display:grid;grid-template-columns:92px 1fr;gap:4px 12px;align-items:center;padding:12px 16px 12px 10px}
+.duo svg{width:92px;height:auto;display:block}
+.duo .note p{font-size:21px}
+.duo b{display:block;font-size:18px}
+.stamp{align-self:flex-start;border:4px solid var(--red);color:var(--red);border-radius:12px;padding:2px 18px;font:700 44px/1.2 var(--hand);transform:rotate(-6deg)}
+.stamp.t{border-color:var(--green);color:var(--green)}
+.meter{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:15.5px;margin-top:10px}
+.meter strong{font-variant-numeric:tabular-nums}
+.meter i{grid-column:1/-1;position:relative;display:block;height:14px;border-radius:7px;background:var(--kraft)}
+.meter i b{display:block;height:100%;border-radius:7px;background:var(--green)}
+.meter i u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.facts{margin:12px 0 0;display:grid;gap:8px;font-size:16px;line-height:1.5}
+.facts b{color:var(--green)}
+.verdict{border:2px solid var(--green);border-radius:14px;background:#fff;padding:14px 16px}
+.verdict b{color:var(--green)}
+.movie{position:fixed;inset:0;z-index:8;background:radial-gradient(ellipse at 50% 42%,#3a2c1e,#14100d 66%);color:#fdf6e6;display:grid;grid-template-rows:9vh 1fr auto 9vh;text-align:center}
+.movie::before,.movie::after{content:"";background:#000}
+.movie::after{grid-row:4}
+.movie .scene{grid-row:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px 24px;border:0;background:none;color:inherit;width:100%}
+.movie small{font-size:18px;color:#d9c8a8}
+.movie strong{font:700 clamp(34px,7.4vw,60px)/1.25 var(--hand);max-width:16em;text-wrap:balance}
+.movie .scene svg{width:min(230px,50vw);height:auto;background:var(--paper);border-radius:50%;padding:14px}
+.movie .row{grid-row:3;justify-content:center;padding:0 16px 22px;min-height:78px}
+.movie .skip{background:none;border:0;color:#d9c8a8;min-height:48px;padding:0 18px;text-decoration:underline;text-underline-offset:4px}
+.press{color:var(--red)!important;font-weight:700}
+
+/* 3판: 좁혀 가며 고르기 */
+.six{display:grid;gap:10px}
+.pick.s{min-height:76px;padding:11px 16px;font-size:18px;line-height:1.35}
+.pick small{display:block;font-size:15px;font-weight:500;color:var(--sub);line-height:1.45;margin-top:2px}
+.pick.on small{color:#fff}
+.pick.ic{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:center}
+.pick.ic svg{width:48px;height:56px;display:block;background:var(--paper);border-radius:10px;padding:3px}
+.env{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;width:100%;min-height:74px;padding:12px 18px;text-align:left;border:1.5px solid var(--ink);border-radius:8px;font-weight:700;font-size:18px;line-height:1.35;
+  background:linear-gradient(to bottom right,transparent calc(50% - .8px),var(--brown2) 50%,transparent calc(50% + .8px)) 0 0/50% 30px no-repeat,linear-gradient(to bottom left,transparent calc(50% - .8px),var(--brown2) 50%,transparent calc(50% + .8px)) 100% 0/50% 30px no-repeat,var(--kraft);padding-top:36px}
+.env small{font-size:15px;color:var(--brown);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.why{font-size:15px;line-height:1.55;color:var(--sub);margin-top:6px}
+.note p.why{font:400 15px/1.55 var(--body)}
+.note p.txt{font:400 17px/1.6 var(--body)}
+.txt b{color:var(--green)}
+.more{color:var(--green);font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0;margin-bottom:8px;font-weight:700}
+.nb{white-space:nowrap}
+.gr .chips{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.gr .chip{padding:8px 0;text-align:center}
+.cell{padding-right:0}.cell dt{padding-right:64px}.cell button{top:0}
+.sheet h3{font:700 22px/1.3 var(--hand);color:var(--brown);margin:16px 0 0}
+
+/* 숫자 자세히 보기 */
+.note p.sub{font:400 16px/1.55 var(--body);margin-top:2px}
+.grow{border-top:1px dashed var(--line);margin-top:14px;padding-top:6px}
+.grow .why{margin-top:12px}
+.vs table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:6px;font-size:15.5px;line-height:1.4}
+.vs th,.vs td{padding:9px 6px;vertical-align:top;text-align:left;border-top:1px dashed var(--line)}
+.vs thead td{border:0}
+.vs thead th{border:0;font:700 20px/1.25 var(--hand)}
+.vs tbody th{width:27%;font-weight:600;color:var(--sub);font-size:14.5px;padding-left:0}
+.vs td b{font-size:17px}
+.vs col.a{width:27%}
+
+/* 잠깐 카드 */
+.stop{position:fixed;inset:0;z-index:9;background:rgba(42,36,32,.55);display:grid;place-items:center;padding:18px}
+.stop>div{background:var(--paper);border:1.5px solid var(--ink);border-radius:16px;padding:24px 22px;max-width:440px;display:grid;gap:14px}
+.stop h2{font:700 27px/1.3 var(--hand)}
+.stop a{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:50px;padding:6px 16px;border:1.5px solid var(--ink);border-radius:12px;background:#fff;text-decoration:none;color:var(--ink);font-weight:700}
+.stop a b{font-size:21px;color:var(--green)}
+
+@media(min-width:820px){
+  body{display:grid;place-items:center;min-height:100svh;padding:28px}
+  .book{width:min(1060px,100%);min-height:min(680px,calc(100svh - 56px));border:1.5px solid var(--ink);border-radius:18px;overflow:clip;box-shadow:0 18px 44px rgba(60,40,10,.3)}
+  .spread{grid-template:1fr/ 5fr 6fr;background:linear-gradient(90deg,rgba(234,223,200,.55),rgba(234,223,200,.55) 94%,rgba(138,106,60,.3)) 0 0/calc(500%/11) 100% no-repeat}
+  .book.done .spread{background:none}
+  .side{flex-direction:column-reverse;justify-content:center;gap:16px;padding:26px 30px;align-self:start;position:sticky;top:0;min-height:min(620px,calc(100svh - 112px))}
+  .side svg{width:min(290px,84%)}
+  .bubble{flex:none;width:100%;font-size:23px;text-align:center;padding:14px 18px}
+  .bubble::before{left:50%;top:auto;bottom:-8px;transform:translateX(-50%) rotate(-45deg)}
+  .main{justify-content:center;padding:34px 40px;gap:20px}
+  h1{font-size:38px}
+  .six{grid-template-columns:1fr 1fr}
+  .cells{grid-template-columns:1fr 1fr;column-gap:34px}
+  .sheet{padding:26px 30px}
+  .cell dd{font-size:22px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .main>*{animation:up .28s ease both}
+  .letter{animation:drop .5s ease both}
+  .stamp{animation:stamp .32s ease-out both}
+  .movie .scene>*{animation:fade .7s ease both}.movie .scene>*+*{animation-delay:.35s}
+  @keyframes stamp{from{opacity:0;transform:rotate(-16deg) scale(2)}to{opacity:1;transform:rotate(-6deg) scale(1)}}
+  @keyframes fade{from{opacity:0;transform:translateY(12px)}}
+  @keyframes up{from{opacity:0;transform:translateY(8px)}}
+  @keyframes drop{from{opacity:0;transform:translateY(-26px) rotate(-5deg)}}
+}
+@media print{
+  @page{size:A4;margin:10mm 12mm}
+  html,body{background:#fff;display:block;padding:0;min-height:0}
+  .top,.noprint,.cell button,.stop,.movie{display:none!important}
+  .book{border:0;box-shadow:none;background:#fff;width:100%;min-height:0;border-radius:0;display:block;overflow:visible}
+  .main{padding:0;max-width:none!important;display:block}
+  .main>*{animation:none}
+  .sheet{border:0;box-shadow:none;padding:0}
+  .cells{grid-template-columns:1fr 1fr;column-gap:10mm}
+  .sheet{zoom:var(--z,1)}
+  .cell{padding:5px 0}
+  .cell dt{font-size:13px;padding:0}.cell dd{font-size:17.5px;line-height:1.2}
+  .head{padding-bottom:8px}.head svg{width:92px}.head h2{font-size:32px}.head p{font-size:15px;margin-top:2px}
+  .sheet h3{font-size:21px;margin-top:9px}
+  .teacher{margin-top:12px;padding:8px 16px 14px;break-inside:avoid}.teacher i,.teacher .pp{display:block!important;height:34px}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="book" id="book">
+  <header class="top noprint">
+    <button id="back" type="button" aria-label="앞 장으로">←</button>
+    <div class="bar"><i id="bar"></i></div>
+    <span id="where"></span>
+  </header>
+  <div class="spread">
+    <aside class="side"><div id="cat"></div><p class="bubble" id="bubble"></p></aside>
+    <main class="main" id="main"></main>
+  </div>
+</div>
+<div class="movie noprint" id="movie" role="dialog" aria-modal="true" aria-label="내 인생 예고편" hidden></div>
+<div class="stop noprint" id="stop" role="dialog" aria-modal="true" aria-labelledby="stopT" hidden>
+  <div>
+    <h2 id="stopT">잠깐, 이 말은 그냥 넘기고 싶지 않아.</h2>
+    <p>혼자 들고 있지 말고, 믿는 어른 한 사람에게 꼭 말해 줘. 선생님이어도 좋아. 지금 많이 힘들면 여기로 전화해도 돼. 밤에도 받아.</p>
+    <a href="tel:109">자살예방 상담전화 <b>109</b></a>
+    <a href="tel:0311388">청소년 상담전화 <b>031-1388</b></a>
+    <button class="btn" id="stopOk" type="button">읽었어</button>
+  </div>
+</div>
+
+<script>
+{
+/* ───────── 고양이 그림 (학원 손그림 고양이 「귀염 A」 바탕, 든 물건은 새로 그림) ───────── */
+const INK='#3b3b3b', SW=2.2, WOB=3.2;
+const COL={paper:'#fffdf8',pink:'#f2a6b3',cap:'#9b86c9',gold:'#d6a937',blush:'#f4a3ae',mint:'#5fc4a0',blue:'#5b7fc7',
+  bulb:'#f6d34a',gray:'#9a9a9a',wood:'#c79a5e',tomato:'#d9634f',green:'#4f8f7e',pencil:'#f0c84a'};
+const BODY=[
+  ['M196 282 C236 284 250 252 236 230 C230 220 218 224 222 234',null,1.6,'tail'],
+  ['M106 206 C94 230 92 272 100 292 C106 304 126 306 150 306 C174 306 194 304 200 292 C208 272 206 230 194 206 Z','paper',1],
+  ['M124 292 C106 292 104 312 124 312 C144 312 142 292 124 292 Z','paper',1],
+  ['M176 292 C158 292 156 312 176 312 C196 312 194 292 176 292 Z','paper',1],
+  ['M118 300 l0 6 M130 300 l0 6 M170 300 l0 6 M182 300 l0 6',null,.5],
+  ['M66 104 C60 76 64 50 72 44 C86 48 106 62 116 72 Z','paper',1],
+  ['M234 104 C240 76 236 50 228 44 C214 48 194 62 184 72 Z','paper',1],
+  ['M52 140 C50 88 92 62 150 62 C208 62 250 88 248 140 C246 190 204 214 150 214 C96 214 54 190 52 140 Z','paper',1],
+  ['M78 86 C76 72 78 62 81 60 C88 63 95 68 99 74 Z','pink',.6],
+  ['M222 86 C224 72 222 62 219 60 C212 63 205 68 201 74 Z','pink',.6],
+  ['M138 70 L141 88 M150 66 L150 90 M162 70 L159 88',null,1.3,'stripe'],
+  ['M54 126 L74 130 M56 142 L72 143 M246 126 L226 130 M244 142 L228 143',null,1.1,'stripe'],
+  ['M84 172 C84 163 110 163 110 172 C110 181 84 181 84 172 Z','blush',0],
+  ['M190 172 C190 163 216 163 216 172 C216 181 190 181 190 172 Z','blush',0],
+  ['M146 160 L154 160 L150 165 Z','pink',.6],
+  ['M76 166 L46 160 M76 172 L44 176 M224 166 L254 160 M224 172 L256 176',null,.6],
+  ['M150 216 L134 207 L134 225 Z','mint',.9],['M150 216 L166 207 L166 225 Z','mint',.9],['M146 212 L154 212 L154 220 L146 220 Z','mint',.8]
+];
+const EYES=[
+  ['M101 146 C101 129 127 129 127 146 C127 163 101 163 101 146 Z','solid',.5],['M173 146 C173 129 199 129 199 146 C199 163 173 163 173 146 Z','solid',.5],
+  ['M106 140 C106 134 115 134 115 140 C115 146 106 146 106 140 Z','white',0],['M178 140 C178 134 187 134 187 140 C187 146 178 146 178 140 Z','white',0],
+  ['M119 153 C119 150 123 150 123 153 C123 156 119 156 119 153 Z','white',0],['M191 153 C191 150 195 150 195 153 C195 156 191 156 191 153 Z','white',0],
+  ['M150 165 C149 170 143 171 141 167 M150 165 C151 170 157 171 159 167',null,.9]
+];
+const HAPPY=[['M101 150 C105 134 123 134 127 150',null,1.5],['M173 150 C177 134 195 134 199 150',null,1.5],['M141 166 C141 180 159 180 159 166 Z','pink',.8]];
+const paw=(x,y)=>[`M${x-10} ${y} C${x-10} ${y-11} ${x+10} ${y-11} ${x+10} ${y} C${x+10} ${y+11} ${x-10} ${y+11} ${x-10} ${y} Z`,'paper',.9];
+const MANUAL=[['M152 228 L194 222 L200 264 L158 270 Z','green',1],['M163 238 L186 235 M164 246 L180 244',null,.9],paw(159,260),paw(195,242)];
+const PROP={
+  pen:[['M96 252 L72 196 L81 192 L105 248 Z','pencil',.9],['M72 196 L72 184 L81 192 Z','paper',.7],paw(99,246)],
+  hammer:[['M92 248 L68 190 L78 186 L102 244 Z','wood',1],['M46 188 L88 168 L96 186 L54 206 Z','gray',1.1],paw(97,244)],
+  scope:[['M36 168 L74 190 L62 214 L24 190 Z','blue',1.1],['M72 197 L108 218 L102 231 L65 210 Z','gold',1],['M24 112 l5 11 l12 1 l-9 8 l3 12 l-11 -6 l-11 6 l3 -12 l-9 -8 l12 -1 Z','bulb',.8],paw(100,236)],
+  letter:[['M28 186 L98 174 L105 220 L35 232 Z','paper',1.1],['M28 186 L69 208 L98 174',null,.9],['M60 206 C60 199 69 199 69 206 C69 199 78 199 78 206 C78 213 69 218 69 221 C69 218 60 213 60 206 Z','tomato',.7],paw(101,226)],
+  cup:[['M46 196 L98 196 L92 238 L52 238 Z','tomato',1.1],['M47 204 C30 202 31 228 51 225',null,1.5],['M62 186 C55 177 69 173 62 162 M80 186 C73 177 87 173 80 162',null,.9],paw(96,230)],
+  rocket:[['M66 148 C84 164 88 190 84 218 L48 218 C44 190 48 164 66 148 Z','paper',1.1],['M66 148 C75 156 80 165 82 176 L50 176 C52 165 57 156 66 148 Z','tomato',.9],['M57 194 C57 183 75 183 75 194 C75 205 57 205 57 194 Z','blue',.9],['M48 198 L32 224 L49 218 Z','tomato',.9],['M84 198 L100 224 L83 218 Z','tomato',.9],['M57 220 L66 246 L75 220 Z','bulb',.8],paw(97,240)],
+  map:[['M22 182 L48 192 L74 180 L102 192 L102 240 L74 228 L48 240 L22 230 Z','paper',1.1],['M48 192 L48 240 M74 180 L74 228',null,.6],['M32 218 C42 198 56 224 66 206 C72 196 78 204 82 206',null,1.1,'red'],['M84 202 L94 213 M94 202 L84 213',null,1.2,'red'],paw(104,232)],
+  mic:[['M48 182 C48 158 86 158 86 182 C86 203 48 203 48 182 Z','gray',1.1],['M54 196 L81 196 L80 205 L56 205 Z','gold',.8],['M57 205 L79 205 L86 246 L73 248 Z','cap',1],['M36 164 C29 175 29 190 36 201 M25 155 C14 172 14 192 25 209',null,1,'gold'],paw(88,238)],
+  umb:[['M60 146 L80 246 C82 258 70 260 69 251',null,1.6],['M10 190 C10 142 88 124 112 170 C104 165 96 168 91 175 C82 168 71 171 66 180 C57 174 46 177 42 185 C33 180 20 183 10 190 Z','green',1.1],paw(82,236)]
+};
+let nth=0;
+function cat(prop,{happy=false,stripe='#a993d6',book=true}={}){
+  const v='c'+(nth++), shapes=[...BODY,...(happy?HAPPY:EYES),...(book?MANUAL:[]),...(PROP[prop]||[])];
+  const used=new Set(shapes.map(s=>s[1]).filter(k=>COL[k]&&k!=='paper'));
+  const pats=[...used].map(k=>`<pattern id="h${k}${v}" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(${k==='blush'?-30:38})"><rect width="4.5" height="4.5" fill="${COL[k]}" fill-opacity=".25"/><path d="M1 0V4.5" stroke="${COL[k]}" stroke-width="2.4" stroke-opacity=".85"/></pattern>`).join('');
+  let o='';
+  for(const [d,f,w,role] of shapes){
+    if(f==='solid'||f==='white'){o+=`<path d="${d}" fill="${f==='solid'?INK:'#fff'}"/>`}
+    else if(f){o+=`<path d="${d}" fill="${COL.paper}"/>`; if(f!=='paper')o+=`<path d="${d}" fill="url(#h${f}${v})"/>`}
+    if(!w)continue;
+    if(role==='tail'){const t=SW*7.5;o+=`<path d="${d}" fill="none" stroke="${INK}" stroke-width="${t+SW*2}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${COL.paper}" stroke-width="${t}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${stripe}" stroke-width="${t}" stroke-dasharray="7 9" stroke-opacity=".7"/>`;continue}
+    const c=role==='stripe'?stripe:role==='red'?'#d64541':role==='gold'?'#c99a2e':INK;
+    o+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="${SW*w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  return `<svg viewBox="0 34 292 284" role="img" aria-label="고양이 그림"><defs>${pats}<filter id="w${v}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="${WOB}" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#w${v})">${o}</g></svg>`;
+}
+
+/* 고양이 없이 물건만 */
+const VB={hammer:'34 160 80 96',scope:'16 104 100 132',pen:'58 176 56 84',umb:'4 122 116 142',mic:'6 148 88 106',map:'14 170 98 78'};
+function thing(k){
+  const v='t'+(nth++),list=PROP[k].slice(0,-1),used=new Set(list.map(s=>s[1]).filter(x=>COL[x]&&x!=='paper'));
+  return `<svg viewBox="${VB[k]}" aria-hidden="true"><defs>${[...used].map(c=>`<pattern id="${c}${v}" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="4.5" height="4.5" fill="${COL[c]}" fill-opacity=".25"/><path d="M1 0V4.5" stroke="${COL[c]}" stroke-width="2.4" stroke-opacity=".85"/></pattern>`).join('')}</defs>${list.map(([d,f,w,r])=>(f?`<path d="${d}" fill="${COL.paper}"/>${f==='paper'?'':`<path d="${d}" fill="url(#${f}${v})"/>`}`:'')+`<path d="${d}" fill="none" stroke="${r==='red'?'#d64541':r==='gold'?'#c99a2e':INK}" stroke-width="${3*w}" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</svg>`;
+}
+
+/* ───────── 물음 아홉 개 ─────────  [어느 갈래, 물음, [첫째 답, 글자], [둘째 답, 글자]] */
+const Q=[
+  ['학교가 일찍 끝났다. 오늘 오후가 통째로 비었다!',['집에 가서 이불이랑 한 몸이 된다','S'],['“야, 뭐 먹으러 갈 사람?”','T']],
+  ['새 물건을 샀다. 설명서는?',['누르다가 안 되면 그때 본다','G'],['그래도 한 번은 읽고 시작한다','L']],
+  ['나도 모르게 자꾸 누르게 되는 영상은?',['이걸 어떻게 만들었지? 왜 이렇게 되지?','M'],['저 사람은 왜 저럴까? 사람 사는 이야기','P']],
+  ['속상한 일이 생겼다.',['혼자 좀 있어야 풀린다','S'],['누구한테든 말해야 풀린다','T']],
+  ['처음 보는 어려운 문제가 나왔다.',['일단 뭐라도 써 본다','G'],['한참 째려본 다음에 쓴다','L']],
+  ['모둠 활동. 정신 차려 보니 내가 하고 있는 일은?',['자료 찾고 만드는 일','M'],['말 이어 주고 분위기 챙기는 일','P']],
+  ['엄청 재미있는 걸 발견했다!',['나만 알고 몰래 좋아한다','S'],['바로 친구한테 보낸다','T']],
+  ['친구가 갑자기 “지금 나올래?”',['“오케이, 신발 신는 중.”','G'],['“어디? 누구랑? 몇 시까지?”','L']],
+  ['친구가 고민을 털어놓았다. 내 첫마디는?',['“그럼 이렇게 해 보면 어때?”','M'],['“헐, 진짜 속상했겠다.”','P']]
+];
+const QSAY=['고민하지 말고 먼저 끌리는 쪽!','음, 적어 둘게.','둘 다 맞으면 조금 더 맞는 쪽으로.','이건 사람마다 정말 달라.','수학 시간을 떠올려 봐.','벌써 반 넘게 왔어.','솔직하게 골라도 돼. 점수 같은 건 없어.','거의 다 왔다.','마지막이야!'];
+
+/* ───────── 고양이 여덟 마리 ───────── */
+const T={
+  SGM:{n:'몰래 뚝딱냥',p:'hammer',c:'#c98a4b',one:'조용한데, 어느새 뭔가 만들어 놨다.',
+    hit:['조립하고 나서 나사 하나 남은 적 있지?','“뭐 해?” 하면 맨날 “그냥”이라고 하지?','다 만들어 놓고 자랑은 못 하지? 사실 봐 줬으면 하면서.'],
+    on:'아무도 안 건드리고 혼자 해 볼 때',off:'시작도 안 했는데 “그렇게 하는 거 아니야” 할 때',ch:'방문 닫고 좋아하는 것 한 시간',sk:'말보다 손이 먼저 답을 찾는다',hd:'일단 써 보고, 틀리면 그때 고친다'},
+  SLM:{n:'밤하늘 망원경냥',p:'scope',c:'#6f86c9',one:'한번 궁금하면 잠이 안 온다.',
+    hit:['쓸데없는 거 찾아보다가 잠 못 잔 적 있지?','누가 틀린 말 하면 속으로 “아닌데…” 하지?','아는 문제인데 손 안 들었지? 물어봐 주길 기다리면서.'],
+    on:'궁금한 것 하나를 끝까지 파고들 때',off:'아직 알아보는 중인데 “빨리빨리” 할 때',ch:'조용한 곳에서 보고 싶던 것 실컷 보기',sk:'남들이 그냥 지나친 이상한 점을 찾아낸다',hd:'오래 들여다보다가 한 번에 푼다'},
+  SGP:{n:'슬쩍 쪽지냥',p:'letter',c:'#d98a94',one:'말은 안 하는데, 챙길 건 다 챙긴다.',
+    hit:['“괜찮아” 할 때 사실 안 괜찮지?','실컷 챙겨 주고, 몰라줘서 혼자 서운한 적 있지?','쓰다가 지운 문자, 꽤 많지?'],
+    on:'티 안 나게 누군가를 도와줬을 때',off:'애써 한 일을 아무도 몰라줄 때',ch:'제일 편한 사람 한 명이랑 있기',sk:'필요한 순간에 필요한 걸 내민다',hd:'혼자 끙끙대다가 늦게 물어본다'},
+  SLP:{n:'창가 찻잔냥',p:'cup',c:'#a58f7a',one:'가만히 있는 것 같아도 다 보고 있다.',
+    hit:['친구 말투가 조금만 달라져도 하루 종일 신경 쓰이지?','웃고 있는데 속으로는 집에 가고 싶지?','자려고 누웠다가 낮에 한 말 떠올라서 이불 찬 적 있지?'],
+    on:'누군가의 이야기를 조용히 들을 때',off:'시끄러운 곳에 오래 있을 때',ch:'이어폰 끼고 멍하니 걷기',sk:'표정만 보고도 기분을 안다',hd:'틀릴까 봐 속으로 여러 번 풀어 본다'},
+  TGM:{n:'번쩍 로켓냥',p:'rocket',c:'#e0a03a',one:'재밌겠다 싶으면 벌써 시작했다.',
+    hit:['시작한 건 열 개, 끝낸 건… 세 개지?','문제 끝까지 안 읽고 풀다가 틀린 적 있지?','혼나는 것보다 심심한 게 더 싫지?'],
+    on:'“이거 해 볼래?” 하는 말이 나왔을 때',off:'계획만 세우고 아무것도 안 할 때',ch:'안 가 본 곳 가 보기',sk:'남들이 망설일 때 제일 먼저 해 본다',hd:'빨리 시작해서 빨리 틀리고 또 시작한다'},
+  TLM:{n:'척척 지도냥',p:'map',c:'#6ba08f',one:'얘가 있으면 길을 안 잃는다.',
+    hit:['계획표 예쁘게 만드느라 공부할 시간 다 썼지?','친구가 늦으면 티는 안 내도 속은 끓지?','모둠 활동 하면 결국 네가 다 하고 있지?'],
+    on:'여럿이 하는 일이 착착 맞아떨어질 때',off:'다 정해 놨는데 갑자기 바뀔 때',ch:'할 일 목록에 줄 긋기',sk:'복잡한 걸 한눈에 보이게 만든다',hd:'어디까지 아는지부터 정리하고 푼다'},
+  TGP:{n:'왁자 마이크냥',p:'mic',c:'#a77bc4',one:'얘가 오면 분위기가 켜진다.',
+    hit:['갑자기 조용해지면 뭐라도 말해야 할 것 같지?','비밀이라고 들었는데 딱 한 명한테는 말했지?','밖에서 실컷 떠들고 집에 오면 말이 없어지지?'],
+    on:'내 말에 다들 웃을 때',off:'하루 종일 말할 사람이 없을 때',ch:'친구랑 별것 아닌 이야기 실컷 하기',sk:'처음 보는 사람도 금방 편하게 만든다',hd:'소리 내서 설명하다 보면 풀린다'},
+  TLP:{n:'같이 우산냥',p:'umb',c:'#5f9e8c',one:'빠진 사람을 제일 먼저 알아챈다.',
+    hit:['거절 못 해서 약속 두 개가 겹친 적 있지?','남 걱정하다가 정작 네 숙제는 못 했지?','“아무거나 괜찮아” 해 놓고 먹고 싶은 거 따로 있었지?'],
+    on:'다 같이 잘됐을 때',off:'싸운 친구 둘 사이에 끼었을 때',ch:'아무도 안 챙겨도 되는 시간 갖기',sk:'혼자 있는 아이에게 먼저 말을 건다',hd:'친구한테 알려 주다가 내가 더 잘 알게 된다'}
+};
+/* 짝꿍 — 재미로 지은 것. 서로 마주 보게 짝을 지었다 */
+const BEST=[['SGM','TLM','하나는 판을 짜고 하나는 만든다. 모둠 활동 걱정 끝.'],['SLM','TGM','하나는 궁금해하고 하나는 저지른다. 심심할 틈이 없음.'],['SGP','TLP','서로 챙기다가 둘 다 밥을 못 먹는다. 그래도 제일 든든함.'],['SLP','TGP','하나는 말하고 하나는 듣는다. 전화하면 두 시간.']];
+const SPAR=[['TGM','TLM','“일단 해!” “계획부터!” 싸우다가 결국 제일 멀리 간다.'],['SGM','TGP','조용히 만드는데 옆에서 노래한다. 근데 제일 크게 자랑해 주는 것도 얘.'],['SLM','TLP','“왜 그런지 따져 보자.” “지금 그게 중요해?” 그래도 둘이 하면 빠뜨리는 게 없다.'],['SLP','SGP','둘 다 눈치만 보다가 아무도 말을 안 꺼낸다. 알고 보면 똑같은 생각 중.']];
+const mate=(list,c)=>{const x=list.find(y=>y[0]===c||y[1]===c);return [T[x[0]===c?x[1]:x[0]],x[2]]};
+
+/* ───────── 길 찾기 자료 ─────────
+   AREA 여섯 갈래(홀랜드 여섯 흥미 유형의 뼈대) → 장면 넷 → 사람 셋. 하는 일 한 줄과 해 볼 것은 지은 글.
+   a [한 해 평균(만 원), 묶음 이름, [일한 햇수 1년 미만, 1~3년, 3~5년, 5~10년, 10년 이상], 한 달에 일하는 시간, 그중 넘겨 일한 시간] = 고용노동부 고용형태별노동실태조사 2025년 6월(국가통계포털 KOSIS, 2026-12-21 받음). 돈은 월임금총액의 열두 배. 자영업자와 공무원은 빠진 조사
+   pay 공무원이 되는 일: 2026년 공무원 봉급표(공무원보수규정 별표 10·11, 2026-01-02 개정)
+   g 관련 학과, c 커리어넷 번호, u 앞날(1 비슷하거나 조금 늘 2 조금 늘 3 늘) = 교육부·한국직업능력연구원 커리어넷 직업백과(2026-12-20 받음). u 는 커리어넷이 직접 쓴 여섯 직업에만 있다. q 커리어넷 쪽에 예전 숫자가 있는 일
+   f 분야, m 고등 수학(B 미적분Ⅱ·기하 M 미적분Ⅱ P 정한 과목 없는 곳이 많음 Q 대학마다 다름) — 대학별 2028 권장 과목 안내 대조 */
+const AREA=[{"n":"만지고 고치고 움직이기","d":"가만히 앉아 있으면 좀이 쑤시는 사람","s":[{"n":"고장 난 걸 뜯어서 살려 내기","t":"안 쓰는 볼펜 하나를 다 뜯었다가 다시 맞춰 보기","j":[{"n":"항공기 정비사","d":"비행기가 뜨기 전에 구석구석 살피고 고친다","f":"E","m":"B","c":"149","g":["항공정비과","항공우주공학과","기계공학과"],"a":[6356,"비행기·배·기차 정비사",[3613,4183,4759,5330,7864],163.2,11.9]},{"n":"의료 장비 기사","d":"병원 기계를 설치하고 고장 나지 않게 돌본다","f":"E","m":"B","c":"19","g":["의료정보공학과","메카트로닉스공학과","전기전자공학과"],"a":[5416,"전기·전자 기기 수리 기사",[3434,4062,4621,5953,6484],160.5,8.0]},{"n":"자동차 개발자","d":"자동차의 엔진과 차체를 새로 설계한다","f":"E","m":"B","c":"1076","g":["자동차공학과","기계공학과"],"a":[8376,"기계·로봇 기술자",[4746,6161,6829,7729,9793],162.2,13.7]}]},{"n":"몸으로 뛰면서 지키기","t":"일주일 동안 운동한 걸 적고, 언제 제일 잘됐는지 보기","j":[{"n":"스포츠 트레이너","d":"선수가 다치지 않고 제 실력을 내게 돕는다","f":"A","m":"Q","c":"392","g":["체육학과","사회체육학과","물리치료학과"],"a":[3401,"스포츠 전문가",[2716,3052,3374,3733,4204],130.8,3.1]},{"n":"소방관","d":"불을 끄고, 위험에 빠진 사람을 구한다","f":"E","m":"Q","c":"385","g":["소방안전관리과","응급구조과"],"x":"소방관 시험에 붙어야 해.","pay":"cop"},{"n":"경찰관","d":"범인을 잡고, 사고가 나기 전에 막는다","f":"S","m":"P","c":"359","g":["경찰행정학과","법학과","해양경찰학과"],"x":"경찰 시험에 붙어야 해.","pay":"cop"}]},{"n":"커다란 걸 직접 몰기","t":"지금 우리 동네 위로 지나가는 비행기가 어디로 가는지 찾아보기","j":[{"n":"비행기 조종사","d":"하늘길과 날씨를 읽고 비행기를 몬다","f":"E","m":"B","c":"150","g":["항공운항학과","항공우주공학과"],"x":"조종사 자격증이 꼭 있어야 해. 군에서 조종사 경력을 쌓는 길도 있어.","a":[10476,"비행기 조종사와 선장, 관제사",[5719,7883,9016,12036,11120],165.8,16.7]},{"n":"선장, 항해사","d":"바닷길을 정하고 큰 배를 이끈다","f":"E","m":"B","c":"176","g":["항해학과","해양공학과","해양시스템학과"],"q":1},{"n":"드론 전문가","d":"드론을 만들거나, 날려서 찍고 살핀다","f":"E","m":"B","c":"10039","g":["로봇공학과","항공우주공학과","기계공학과"]}]},{"n":"손끝으로 딱 맞게 만들기","t":"간식 하나를 직접 만들고, 다음엔 뭘 바꿀지 적어 보기","j":[{"n":"제과 제빵사","d":"빵과 과자를 만들고 새 맛을 찾아낸다","f":"N","m":"Q","c":"172","g":["제과제빵과","식품영양학과","호텔조리과"],"a":[3570,"제빵사와 식품 기능사",[3102,3444,3395,3638,4120],169.2,14.7]},{"n":"치과기공사","d":"사람마다 다른 이를 진짜처럼 만들어 낸다","f":"M","m":"Q","c":"33","g":["치기공과"],"x":"이 학과를 졸업하고, 나라에서 보는 시험에 붙어야 해.","a":[4408,"치료사와 의료기사",[3344,3754,3943,4301,5567],161.3,7.6]},{"n":"공예가","d":"나무, 흙, 금속으로 하나뿐인 물건을 만든다","f":"A","m":"Q","c":"929","g":["공예학과","금속공예학과","산업디자인학과"],"a":[3122,"공예가와 세공사",[2546,2800,3217,2923,3409],145.6,4.9]}]}]},{"n":"왜 그런지 캐내기","d":"“왜?”가 안 풀리면 잠이 안 오는 사람","s":[{"n":"아픈 까닭을 찾아 낫게 하기","t":"집에 있는 약 하나를 골라 설명서를 끝까지 읽어 보기","j":[{"n":"의사","d":"아픈 까닭을 찾아내고 치료한다","f":"M","m":"M","c":"25","g":["의예과"],"x":"의대를 졸업하고, 나라에서 보는 시험에 붙어야 해.","a":[18762,"의사·치과의사·한의사·수의사",[13826,16379,16984,19872,21925],155.6,6.2]},{"n":"새 약을 찾는 연구원","d":"아직 세상에 없는 약을 찾아 실험한다","f":"N","m":"M","c":"1436","g":["생명공학과","화학공학과","생화학과"],"a":[6607,"생명·자연과학 연구원",[3905,4798,5620,6490,9138],149.4,1.7]},{"n":"임상병리사","d":"피와 세포를 검사해 병의 흔적을 찾는다","f":"M","m":"M","c":"941","g":["임상병리학과"],"x":"이 학과를 졸업하고, 나라에서 보는 시험에 붙어야 해.","a":[4408,"치료사와 의료기사",[3344,3754,3943,4301,5567],161.3,7.6]}]},{"n":"우주와 바다와 하늘의 비밀","t":"맑은 밤, 같은 시각에 사흘 동안 달을 보고 모양과 자리 그려 보기","j":[{"n":"천문학자","d":"별이 태어나고 사라지는 까닭을 밝힌다","f":"N","m":"B","c":"31","g":["천문학과","우주과학과","대기과학과"],"a":[6607,"생명·자연과학 연구원",[3905,4798,5620,6490,9138],149.4,1.7]},{"n":"바다를 연구하는 사람","d":"바다의 날씨와 생물과 자원을 조사한다","f":"N","m":"M","c":"39","g":["해양자원학과","해양공학과","해양시스템학과"],"a":[6607,"생명·자연과학 연구원",[3905,4798,5620,6490,9138],149.4,1.7]},{"n":"날씨를 연구하는 사람","d":"하늘의 자료를 모아 날씨를 더 잘 맞히게 만든다","f":"N","m":"B","c":"6","g":["대기과학과","천문학과"],"a":[6607,"생명·자연과학 연구원",[3905,4798,5620,6490,9138],149.4,1.7]}]},{"n":"흔적을 보고 사건 풀기","t":"가족 한 명의 하루를 흔적만 보고 맞혀 보기. 미리 허락받고!","j":[{"n":"과학수사관","d":"지문과 글씨, 작은 흔적으로 사건을 푼다","f":"S","m":"Q","u":3,"c":"10064","g":["경찰행정학과","법학과","컴퓨터공학과"]},{"n":"프로파일러","d":"범인의 행동을 보고 마음을 읽어 낸다","f":"S","m":"P","c":"10074","g":["심리학과","사회학과","경찰행정학과"]},{"n":"디지털 수사관","d":"휴대폰과 컴퓨터에 남은 단서를 찾는다","f":"E","m":"B","u":2,"c":"10030","g":["정보보호학과","사이버국방학과","컴퓨터공학과"]}]},{"n":"기계에게 일을 가르치기","t":"무료 코딩 사이트 엔트리에서 작은 게임 하나 만들어 보기","j":[{"n":"인공지능 개발자","d":"기계가 보고 듣고 판단하게 가르친다","f":"E","m":"B","u":3,"c":"10117","g":["컴퓨터공학과","수학과","통계학과"],"a":[6982,"컴퓨터 시스템·소프트웨어 개발자",[4152,4952,5518,6878,9140],157.2,6.8]},{"n":"로봇 개발자","d":"스스로 판단하는 로봇의 머리를 만든다","f":"E","m":"B","u":3,"c":"10113","g":["기계공학과","전자공학과","메카트로닉스공학과"],"a":[8376,"기계·로봇 기술자",[4746,6161,6829,7729,9793],162.2,13.7]},{"n":"앱 개발자","d":"휴대폰에서 쓰는 앱을 만든다","f":"E","m":"B","c":"10076","g":["소프트웨어공학과","컴퓨터공학과","게임공학과"],"a":[6982,"컴퓨터 시스템·소프트웨어 개발자",[4152,4952,5518,6878,9140],157.2,6.8]}]}]},{"n":"없던 걸 지어내기","d":"빈 종이를 보면 뭐라도 그리고 쓰는 사람","s":[{"n":"그림으로 보여 주기","t":"오늘 하루를 네 칸 만화로 그려 보기","j":[{"n":"웹툰 작가","d":"이야기를 짜고 그려서 화면에 올린다","f":"A","m":"Q","c":"10072","g":["만화애니메이션학과","만화창작과"],"say":"한국콘텐츠진흥원이 2024년에 조사했더니 1년에 평균 4,268만 원이었어. 5,000만 원 넘게 번 사람은 네 명 중 한 명쯤이고. 작가마다 차이가 크다는 뜻이야."},{"n":"캐릭터 디자이너","d":"사람들이 갖고 싶어 하는 캐릭터를 만든다","f":"A","m":"Q","c":"339","g":["시각디자인과","산업디자인과","제품디자인과"],"a":[5051,"디자이너",[3593,3956,4480,5306,6630],155.4,5.6]},{"n":"제품 디자이너","d":"매일 쓰는 물건을 더 예쁘고 편하게 만든다","f":"A","m":"Q","c":"332","g":["산업디자인학과","제품디자인과","시각디자인학과"],"a":[5051,"디자이너",[3593,3956,4480,5306,6630],155.4,5.6]}]},{"n":"이야기로 사로잡기","t":"좋아하는 영화의 마지막 장면을 다르게 써 보기","j":[{"n":"드라마 작가","d":"다음 편이 궁금해서 못 견디는 대본을 쓴다","f":"H","m":"P","c":"266","g":["문예창작학과","국어국문학과"],"q":1},{"n":"소설가","d":"없던 사람과 세상을 글로 지어낸다","f":"H","m":"P","c":"973","g":["문예창작학과","국어국문학과"],"q":1},{"n":"게임 이야기 작가","d":"게임 속 세상과 사건을 쓴다","f":"H","m":"P","c":"457","g":["문예창작학과","게임콘텐츠과","국어국문학과"],"q":1}]},{"n":"소리로 분위기 바꾸기","t":"영상 하나를 소리 끄고 본 뒤, 어울리는 노래 골라 붙여 보기","j":[{"n":"작곡가","d":"노래와 영화, 광고에 쓰일 음악을 만든다","f":"A","m":"Q","c":"328","g":["작곡과","음악학과","관현악과"],"a":[3727,"화가·가수·작곡가 같은 예술가",[2874,3100,3457,3692,4872],143.4,5.7]},{"n":"음향 기사","d":"발소리 하나까지 영상에 딱 맞게 만든다","f":"A","m":"Q","c":"915","g":["음향제작과"],"a":[5695,"영화와 방송을 만들고 나오는 사람",[3143,3630,4187,5562,8237],158.5,8.3]},{"n":"성우","d":"목소리만으로 울리고 웃긴다","f":"A","m":"Q","c":"270","g":["연극영화학과","방송연예과"],"a":[5695,"영화와 방송을 만들고 나오는 사람",[3143,3630,4187,5562,8237],158.5,8.3]}]},{"n":"공간과 옷을 바꾸기","t":"내 방을 종이에 그려 놓고 가구 자리를 새로 바꿔 보기","j":[{"n":"인테리어 디자이너","d":"집과 가게의 안쪽을 새로 꾸민다","f":"A","m":"Q","c":"326","g":["환경디자인학과","건축공학과","산업디자인학과"],"a":[5051,"디자이너",[3593,3956,4480,5306,6630],155.4,5.6]},{"n":"패션 디자이너","d":"옷감과 색을 골라 새 옷을 만든다","f":"A","m":"Q","c":"344","g":["패션디자인과","의류·의상학과","섬유공학과"],"a":[5051,"디자이너",[3593,3956,4480,5306,6630],155.4,5.6]},{"n":"건축가","d":"사람들이 살고 일할 건물을 설계한다","f":"E","m":"B","c":"1277","g":["건축학과","건축공학과","실내디자인학과"],"a":[5681,"건축·토목 기술자",[4576,4872,5125,5347,6210],159.3,8.0]}]}]},{"n":"사람과 동물 곁에 있기","d":"“고마워” 한마디에 하루가 풀리는 사람","s":[{"n":"모르던 걸 알게 해 주기","t":"동생이나 친구에게 수학 문제 하나를 끝까지 설명해 보기","j":[{"n":"초등학교 선생님","d":"아이들의 첫 배움과 하루를 함께한다","f":"T","m":"Q","c":"410","g":["초등교육과"],"x":"교대나 초등교육과에서 선생님 자격을 따고, 임용 시험에 붙으면 공립 학교에서 일할 수 있어.","pay":"tea"},{"n":"특수학교 선생님","d":"장애가 있는 학생이 제 속도로 배우게 돕는다","f":"T","m":"Q","c":"413","g":["특수교육학과"],"x":"선생님 자격을 따고, 임용 시험에 붙으면 공립 학교에서 일할 수 있어.","pay":"tea"},{"n":"수학·과학 선생님","d":"중학교와 고등학교에서 수학이나 과학을 가르친다","f":"T","m":"B","c":"1089","g":["수학교육과","물리교육과","화학교육과"],"x":"사범대가 아니어도, 교직 과정이 있는 학과에서 선생님 자격을 딸 수 있어.","pay":"tea"}]},{"n":"아픈 사람 곁을 지키기","t":"집에 있는 구급약 상자를 열어 보고, 빠진 것 적어 보기","j":[{"n":"간호사","d":"아픈 사람 곁에서 치료하고 돌보고 설명한다","f":"M","m":"M","c":"354","g":["간호학과"],"x":"간호학과를 졸업하고, 나라에서 보는 시험에 붙어야 해.","a":[5392,"간호사",[3884,4661,5078,5480,6374],160.2,8.5]},{"n":"물리치료사","d":"아픈 몸을 다시 움직이게 한다","f":"M","m":"Q","c":"369","g":["물리치료학과"],"x":"이 학과를 졸업해야 시험을 볼 수 있어.","a":[4408,"치료사와 의료기사",[3344,3754,3943,4301,5567],161.3,7.6]},{"n":"응급구조사","d":"사고 현장에 달려가 응급 처치를 한다","f":"M","m":"Q","c":"397","g":["응급구조학과"],"x":"1급은 이 학과를 졸업하고 시험에 붙어야 해. 2급은 따로 배우는 곳이 있어.","a":[3430,"응급구조사·간호조무사·의료 기록사",[2918,3144,3191,3425,3979],159.0,6.6]}]},{"n":"마음을 들어 주기","t":"친구 이야기를 10분 동안 끼어들지 않고 들어 보기","j":[{"n":"상담 선생님","d":"혼자 풀기 힘든 고민을 같이 풀어 간다","f":"S","m":"P","c":"380","g":["심리학과","교육학과","청소년지도학과"],"q":1},{"n":"사회복지사","d":"도움이 필요한 사람과 제도를 이어 준다","f":"S","m":"P","c":"379","g":["사회복지학과","아동복지학과","노인복지학과"],"a":[3013,"사회복지사·보육교사·상담사",[2578,2658,2736,3058,3756],146.1,4.2]},{"n":"음악치료사","d":"음악으로 몸과 마음을 낫게 돕는다","f":"A","m":"Q","c":"396","g":["음악학과","심리학과","실용음악학과"],"q":1}]},{"n":"동물 곁에 있기","t":"동물 한 마리를 10분 동안 지켜보고 행동 세 가지 적어 보기","j":[{"n":"수의사","d":"말 못 하는 동물의 병을 찾아 치료한다","f":"N","m":"M","c":"15","g":["수의학과"],"x":"수의학과를 졸업하고, 나라에서 보는 시험에 붙어야 해.","q":1},{"n":"반려동물 훈련사","d":"자꾸 짖고 무는 까닭을 찾아 바꿔 준다","f":"N","m":"Q","u":3,"c":"10018","g":["반려동물과","동물자원학과"]},{"n":"아쿠아리스트","d":"수족관의 물고기와 바다 동물을 키운다","f":"N","m":"Q","c":"10073","g":["해양생명과학과","수산학과","해양자원학과"]}]}]},{"n":"앞에 나서서 판 벌이기","d":"“내가 할게!”가 먼저 나오는 사람","s":[{"n":"사람들 앞에서 말하기","t":"좋아하는 물건 하나를 1분 동안 소개하는 영상 찍어 보기. 안 올려도 돼","j":[{"n":"아나운서","d":"새 소식을 또박또박 전하고 방송을 이끈다","f":"S","m":"P","c":"271","g":["신문방송학과","국어국문학과","언론홍보학과"],"a":[5695,"영화와 방송을 만들고 나오는 사람",[3143,3630,4187,5562,8237],158.5,8.3]},{"n":"쇼핑 호스트","d":"물건을 사고 싶게 보여 주고 말한다","f":"S","m":"P","c":"178","g":["미디어학과","광고홍보학과","방송연예과"],"a":[5695,"영화와 방송을 만들고 나오는 사람",[3143,3630,4187,5562,8237],158.5,8.3]},{"n":"변호사","d":"어려움에 빠진 사람을 대신해 법으로 맞선다","f":"S","m":"P","c":"375","g":["법학과","행정학과"],"x":"대학을 졸업한 다음 법학전문대학원(로스쿨)에서 3년 더 배우고, 변호사 시험에 붙어야 해.","a":[11404,"변호사 같은 법률 전문가",[7361,9882,10704,12250,12404],151.9,3.0]}]},{"n":"물건과 회사를 잘되게 하기","t":"동네 가게 하나를 골라 손님이 늘어날 방법 세 가지 적어 보기","j":[{"n":"마케팅 전문가","d":"사람들이 뭘 원하는지 알아내서 팔리게 만든다","f":"S","m":"P","c":"1068","g":["경영학과","심리학과","스포츠마케팅학과"],"a":[5972,"기획·홍보 전문가",[4015,4490,4818,6056,8098],158.9,8.5]},{"n":"회사를 고쳐 주는 컨설턴트","d":"회사의 문제를 찾아 고칠 방법을 알려 준다","f":"S","m":"P","c":"202","g":["경영학과","산업공학과","경제학과"],"a":[10727,"인사·회계·세무·경영 전문가",[6054,8197,10207,11462,13399],159.0,7.7]},{"n":"SNS 마케터","d":"SNS에서 입소문을 만들고 반응을 읽는다","f":"S","m":"P","c":"10077","g":["신문방송학과","경영학과","마케팅경영과"],"a":[5972,"기획·홍보 전문가",[4015,4490,4818,6056,8098],158.9,8.5]}]},{"n":"무대와 화면 뒤에서 이끌기","t":"친구들과 할 작은 모임 하나를 시간표까지 짜 보기","j":[{"n":"방송 피디","d":"방송을 처음부터 끝까지 만들고 이끈다","f":"S","m":"P","c":"301","g":["신문방송학과","언론홍보학과","영상제작과"],"a":[5695,"영화와 방송을 만들고 나오는 사람",[3143,3630,4187,5562,8237],158.5,8.3]},{"n":"영화감독","d":"배우와 제작진을 이끌고 영화를 만든다","f":"A","m":"Q","c":"322","g":["연극영화학과","영화과"],"a":[5695,"영화와 방송을 만들고 나오는 사람",[3143,3630,4187,5562,8237],158.5,8.3]},{"n":"축제 기획자","d":"축제와 전시회를 꾸미고 실제로 열어 낸다","f":"S","m":"P","c":"951","g":["이벤트연출과","컨벤션산업과","경영학과"],"a":[5972,"기획·홍보 전문가",[4015,4490,4818,6056,8098],158.9,8.5]}]},{"n":"세상 문제에 뛰어들기","t":"뉴스 하나를 골라 “나라면 이렇게 하겠다”를 세 줄 쓰기","j":[{"n":"외교관","d":"다른 나라에서 우리나라를 대표해 협상한다","f":"S","m":"P","c":"233","g":["정치외교학과","국제통상학과","영어영문학과"],"x":"외교관 후보자 시험에 붙어야 해. 영어 말고 다른 나라 말도 하나 필요해.","q":1},{"n":"국제 구호 전문가","d":"형편이 어려운 나라를 돕는 일을 짜고 해낸다","f":"S","m":"P","c":"10078","g":["국제관계학과","국제학부","스페인어학과"]},{"n":"기후 전문가","d":"기후가 바뀌면 생길 일을 따지고 대책을 세운다","f":"E","m":"M","u":2,"c":"10026","g":["환경공학과","지구해양과학과"],"a":[6094,"환경·에너지 기술자",[3757,4279,5152,5462,7769],159.7,8.2]}]}]},{"n":"복잡한 걸 딱 맞추기","d":"어질러진 걸 보면 손이 먼저 나가는 사람","s":[{"n":"돈의 흐름 읽기","t":"일주일 동안 쓴 돈을 적고, 제일 아까운 것 하나 골라 보기","j":[{"n":"회계사","d":"회사 살림이 맞는지 숫자로 따진다","f":"S","m":"P","c":"206","g":["회계학과","경영학과","세무학과"],"x":"공인회계사 시험에 붙어야 해.","a":[10727,"인사·회계·세무·경영 전문가",[6054,8197,10207,11462,13399],159.0,7.7]},{"n":"펀드 매니저","d":"맡은 돈을 어디에 넣을지 정해서 굴린다","f":"S","m":"P","c":"244","g":["경영학과","경제학과","수학과"],"a":[11285,"금융·보험 전문가",[5772,7408,9190,10240,13514],153.7,4.0]},{"n":"세무사","d":"세금을 제대로 내게 돕고 대신 따져 준다","f":"S","m":"P","c":"224","g":["세무학과","회계학과","경영학과"],"x":"세무사 시험에 붙어야 해.","a":[10727,"인사·회계·세무·경영 전문가",[6054,8197,10207,11462,13399],159.0,7.7]}]},{"n":"숫자 속에서 답 찾기","t":"가족에게 같은 질문을 하고, 답을 표로 만들어 보기","j":[{"n":"빅데이터 전문가","d":"엄청난 자료에서 사람들의 흐름을 읽는다","f":"E","m":"B","c":"10032","g":["통계학과","컴퓨터공학과","소프트웨어공학과"],"a":[7636,"데이터·보안 전문가",[4505,5438,6011,7406,9761],155.4,6.6]},{"n":"통계학자","d":"숫자로 앞일을 미리 짐작한다","f":"N","m":"B","c":"36","g":["통계학과","수학과"],"a":[6607,"생명·자연과학 연구원",[3905,4798,5620,6490,9138],149.4,1.7]},{"n":"보험계리사","d":"사고가 날 확률을 계산해 보험을 만든다","f":"N","m":"B","c":"217","g":["수학과","통계학과","금융보험학과"],"a":[11285,"금융·보험 전문가",[5772,7408,9190,10240,13514],153.7,4.0]}]},{"n":"빈틈없이 지키기","t":"내 비밀번호가 안전한지 살펴보고 하나 바꾸기","j":[{"n":"해커를 막는 보안 전문가","d":"해커가 들어오는 길을 막는다","f":"E","m":"B","c":"435","g":["정보보호학과","컴퓨터공학과","정보통신공학과"],"a":[7636,"데이터·보안 전문가",[4505,5438,6011,7406,9761],155.4,6.6]},{"n":"항공 관제사","d":"비행기들이 부딪히지 않게 하늘길을 정해 준다","f":"E","m":"B","c":"148","g":["항공우주공학과","교통공학과","정보통신공학과"],"q":1},{"n":"산업 안전 전문가","d":"일하는 사람이 다치지 않게 미리 막는다","f":"E","m":"B","c":"84","g":["안전공학과","산업안전과"],"a":[5758,"소방 기술자와 안전 관리원",[4063,4554,5279,5251,6839],157.7,7.8]}]},{"n":"모으고 정리해서 찾기 쉽게","t":"휴대폰 사진을 열 묶음으로 정리하고 이름 붙여 보기","j":[{"n":"사서","d":"책과 자료를 모아 필요한 사람에게 찾아 준다","f":"H","m":"P","c":"268","g":["문헌정보학과"],"x":"사서 자격증이 있어야 해.","a":[4674,"큐레이터와 사서",[2849,3520,3946,4414,5669],149.7,2.9]},{"n":"큐레이터","d":"전시를 꾸미고 귀한 작품을 돌본다","f":"H","m":"P","c":"348","g":["사학과","고고학과","예술학과"],"a":[4674,"큐레이터와 사서",[2849,3520,3946,4414,5669],149.7,2.9]},{"n":"의료 기록 전문가","d":"병원의 건강 기록을 모으고 분석한다","f":"M","m":"Q","c":"256","g":["보건행정학과","의무행정과"],"x":"이쪽 학과를 졸업하고, 나라에서 보는 시험에 붙어야 해.","a":[3430,"응급구조사·간호조무사·의료 기록사",[2918,3144,3191,3425,3979],159.0,6.6]}]}]}];
+const AP=['hammer','scope','pen','umb','mic','map'];
+const JOBS=AREA.flatMap((a,i)=>a.s.flatMap((s,k)=>s.j.map(j=>Object.assign(j,{at:[i,k]}))));
+const find=n=>JOBS.find(j=>j.n===n);
+/* 교육부 「2024년 고등교육기관 졸업자 취업통계조사」(2025-12-30 발표) 계열별 [취업률, 유지취업률(11개월 뒤)]
+   앞으로 — 고용노동부가 2026-02-12 발표한 2024~2034년 전망의 큰 줄기 한 줄 */
+const ALL=[69.5,81.8];
+const F={E:{n:'공학',v:[70.4,85.8]},M:{n:'의약',v:[79.4,81.4]},T:{n:'교육',v:[71.1,85.7]},S:{n:'사회',v:[69.0,82.7]},A:{n:'예체능',v:[66.7,67.8]},N:{n:'자연과학',v:[65.4,78.8]},H:{n:'인문',v:[61.1,79.0]}};
+const MA={B:['이쪽 학과에는 <b>미적분Ⅱ</b>와 <b>기하</b>를 들어 두라고 권하는 대학이 많아.','미적분Ⅱ, 기하'],M:['이쪽 학과에는 <b>미적분Ⅱ</b>를 들어 두라고 권하는 대학이 많아.','미적분Ⅱ'],
+  P:['이쪽 학과에는 꼭 들으라고 정한 수학 과목이 없는 대학이 많아. 그래도 <b>확률과 통계</b>는 자료를 읽는 힘이 돼.','확률과 통계'],Q:['이쪽 학과는 수학을 보는 방법이 대학마다 달라. 고1 때 배우는 <b>공통수학</b>까지 놓지 않으면 고를 수 있는 길이 넓어져.','공통수학']};
+const GR={'초등':'아직 하나로 정하지 않아도 돼. 이번 방학에 안 해 본 것 하나만 해 봐. 해 봐야 좋은지 싫은지 알거든.',
+  '중1':'시간이 제일 넉넉한 때야. 두세 가지 구경해 보고 재미없는 건 지워도 돼. 지우는 것도 방향이야.',
+  '중2':'내년이면 고등학교를 골라. 그때 쓸 “나는 이쪽이 끌려요” 한마디를 지금 만들어 두자.',
+  '중3':'곧 고등학생이네. 고1이 되면 2학년 때 배울 과목을 네가 골라. 그때 이 설명서를 꺼내 보면 덜 헤매.',
+  '고1':'3학년 때 배울 과목은 보통 내년에 골라. 아래 수학 이야기를 그때 꼭 떠올려 봐.',
+  '고2':'3학년 때 배울 과목이 네가 가려는 길이랑 맞는지 다시 볼 때야. 선생님이랑 보면 10분이면 돼.'};
+const UP={3:'늘어날 거래!',2:'조금 늘어날 거래.',1:'비슷하거나 조금 늘 거래.',0:'지금이랑 비슷할 거래.','-1':'조금 줄어들 거래.'};
+const UPW={3:'일할 사람을 더 찾게 된다는 뜻이야.',2:'일할 사람을 조금 더 찾게 된다는 뜻이야.',1:'갑자기 사라질 걱정은 적다는 뜻이야.',0:'갑자기 늘지도 줄지도 않는다는 뜻이야.','-1':'그래서 이 일은 먼저 준비한 사람이 유리해. 좋아하면 일찍 시작하면 돼.'};
+/* 잣대: 이름, 이 잣대로 재면, 구경해 볼 사람 셋 */
+const YARD=[['fast','빨리 일자리 찾기','<b>의약 쪽</b>이 제일 나아. 졸업하고 열 명 중 여덟 명 가까이 일자리를 찾았어.',['간호사','물리치료사','임상병리사']],
+  ['long','들어가면 오래 다니기','<b>공학 쪽</b>이 제일 나아. 일자리를 찾은 열 명 중 여덟 명 넘게 11개월 뒤에도 일하고 있었어. 교육 쪽도 거의 똑같아.',['로봇 개발자','해커를 막는 보안 전문가','수학·과학 선생님']],
+  ['grow','앞으로 커지는 일','<b>돌봄·보건 쪽</b>과 <b>공학·정보통신 쪽</b>이 나아. 앞으로 10년 동안 사람이 더 필요해질 거래.',['인공지능 개발자','간호사','사회복지사']],
+  ['money','돈을 넉넉히 벌기','2025년 조사에서는 <b>의사</b> 쪽이 제일 많이 벌었어. <b>변호사, 펀드 매니저, 회계사, 비행기 조종사</b> 쪽도 한 해 평균 1억 원을 넘었고. 거의 다 어려운 시험이나 면허를 넘어야 하는 일이야.',['의사','변호사','회계사']],
+  ['time','저녁 시간이 넉넉한 일','정해진 시간을 넘겨 일하는 시간이 제일 적은 쪽은 <b>생명·자연과학 연구원</b>(한 달에 2시간쯤), 그다음이 <b>사서와 큐레이터</b>(3시간쯤)였어. 모든 일을 합치면 10시간 반이야. 회사가 적어 낸 시간이라 실제와는 조금 다를 수 있어.',['천문학자','사서','새 약을 찾는 연구원']],
+  ['love','숫자보다 좋아하는 일','',[]]];
+const TELL=['집에서 제일 편한 사람','제일 친한 친구','수학 선생님','학교 선생님','아직은 비밀'];
+const ASKT=['저 지금부터 하면 늦었어요?','제가 잘하는 게 뭐 같아요?','수학을 못해도 할 수 있어요?','뭘 먼저 하면 돼요?','선생님은 어떻게 정했어요?'];
+const won=w=>w>=10000?`${Math.floor(w/10000)}억 ${w%10000?(w%10000).toLocaleString('ko')+'만 ':''}원`:`${w.toLocaleString('ko')}만 원`;
+const ALLA=[5378,[3264,3872,4385,5058,7103]]; /* 모든 일을 합친 평균, 같은 조사 */
+const YRS=['일한 지 1년이 안 된 사람','1년에서 3년','3년에서 5년','5년에서 10년','10년 넘게 한 사람'];
+const GRP={cop:['소방사와 순경',213.3,276.3,'위험한 일을 할 때 받는 돈, 밤에 일할 때 받는 돈'],tea:['교대나 사범대를 졸업하고 바로 시작하는 선생님(9호봉)',249.6,336.1,'담임을 맡거나 특별한 일을 할 때 받는 돈']}; /* 2026년 봉급표: 순경·소방사 1호봉 2,133,000 → 11호봉 2,762,900, 교원 9호봉 2,495,600 → 19호봉 3,361,200 */
+const steps=j=>{const v=j.a[2],T=Math.max(...v,...ALLA[1])*1.03;return `<div class="grow">${v.map((x,i)=>`<div class="meter"><span>${YRS[i]}</span><strong>${won(x)}</strong><i><b style="width:${(x/T*100).toFixed(1)}%"></b><u style="left:${(ALLA[1][i]/T*100).toFixed(1)}%"></u></i></div>`).join('')}<p class="why">세로줄은 같은 햇수만큼 일한 사람 전체의 평균이야.${v.some((x,i)=>i&&x<v[i-1])?' 여러 사람을 섞은 평균이라, 오래 한다고 꼭 오르지는 않아.':''}</p></div>`};
+const josa=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-44032;return w+(c>=0&&c<11172&&c%28?a:b)};
+const QUIZ=[
+  ['하고 싶은 일이 아직 없는 사람은 우리 반에 나밖에 없다.',false,'하고 싶은 직업이 있다고 답한 사람은 고등학생 열 명 중 일곱, 중학생은 여섯뿐이었어. 아직 없는 사람, 반마다 여러 명이야.','교육부 2025년 진로교육 현황조사'],
+  ['인공지능 때문에 오히려 사람이 더 필요해지는 일도 있다.',true,'인공지능이 퍼질수록 공학이나 정보통신 쪽 전문가는 더 필요해질 거래. 반대로 물건을 파는 일과 기계를 조작하는 일은 줄어들 거라고 해.','고용노동부 2024~2034년 전망'],
+  ['취업이 제일 잘되는 쪽이, 제일 오래 다니기도 한다.',false,'일자리를 제일 잘 찾은 건 의약 쪽, 제일 오래 다닌 건 공학 쪽이었어. 뭐가 1등인지는 무엇으로 재느냐에 따라 달라져.','교육부 2024년 졸업자 조사'],
+  ['일한 지 1년이 안 된 사람과 10년 넘게 한 사람은, 버는 돈이 두 배 넘게 차이 난다.',true,'모든 일을 합쳐 보니 1년이 안 된 사람은 한 해 평균 3,264만 원, 10년을 넘긴 사람은 7,103만 원이었어. 처음 숫자만 보고 겁먹지 않아도 돼.','고용노동부 2025년 고용형태별노동실태조사']
+];
+const FIX=[['on','잘 켜지는 때','그럼 너는 언제 신나?'],['off','방전되는 때','그럼 너는 언제 힘이 쭉 빠져?'],['ch','충전하는 법','그럼 너는 뭘 하면 괜찮아져?'],['sk','숨은 기능','남들은 잘 모르는 네 좋은 점은?'],['hd','어려운 문제 앞에서','그럼 너는 어려운 문제를 만나면 어때?']];
+const CARE=['“그것도 몰라?”','“누구는 잘하던데.”','“빨리 좀 해.”','“왜 이렇게 예민해?”','“넌 원래 그렇잖아.”','“그게 뭐가 힘들어?”'];
+const FRIEND=['괜찮아, 한 번 그런 거야.','나도 그런 적 있어.','일단 맛있는 거 먹으러 가자.','네가 얼마나 했는지 나는 알아.','옆에 있어 줄게. 말 안 해도 돼.'];
+const FUT=['좋아하는 일로 돈 벌기','사람들 앞에서 안 떨기','혼자 여행 떠나기','잘하는 것 하나 확실히 있기','내가 만든 걸 누가 써 주기','누군가를 가르쳐 주기','싫은 건 싫다고 말하기','내 힘으로 내 방 갖기','부모님 맛있는 것 사 드리기','아침에 혼자 일어나기'];
+const ASK=['하루를 어떻게 보내요?','뭐가 제일 힘들어요?','언제 신나요?','어떻게 시작했어요?','수학도 써요?','다시 태어나도 할 거예요?'];
+const TRY=['일주일에 하루는 일찍 자기','하루 10분 걷기','읽고 싶던 책 한 권 끝내기','고마운 사람에게 한마디 하기','나한테 좋은 말 하루 한 번 하기'];
+
+/* ───────── 상태 — 이 화면 안에만 있고 어디에도 저장·전송하지 않는다 ───────── */
+const fresh=()=>({name:'',a:[],fix:{},care:[],careOwn:'',friend:'',fut:[],futOwn:'',hit:[],press:0,quiz:0,ans:null,grade:'',like:null,scene:null,job:null,met:[],old:null,env:[0,0,0],ask:'',yard:'',tell:'',askT:'',tr:'',trOwn:'',hid:{},warned:''});
+let S=fresh(), at=0, reel=0;
+const STEPS=['cover',...Q.map((_,i)=>'q'+i),'type','caught','pair',...FIX.map((_,i)=>'f'+i),'care','friend','letter','fut','quiz','like','scene','job','road','way','yard','tell','try','movie','sheet'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const code=()=>[[0,3,6],[1,4,7],[2,5,8]].map(g=>{const n={};g.forEach(i=>n[S.a[i]]=(n[S.a[i]]||0)+1);return Object.keys(n).sort((x,y)=>n[y]-n[x])[0]}).join('');
+const me=()=>T[code()]||T.SLM;
+const chips=(list,on,g)=>`<div class="chips">${list.map((t,i)=>`<button type="button" class="chip" data-g="${g}" data-i="${i}" aria-pressed="${on(t)}">${esc(t)}</button>`).join('')}</div>`;
+
+/* 혼자 두면 안 되는 말 */
+const HEAVY=/죽고\s*싶|죽을래|죽어\s*버리|자살|자해|살기\s*싫|사라지고\s*싶|없어지고\s*싶/;
+function heavy(t){ if(!HEAVY.test(t)||S.warned===t)return false; S.warned=t; $('stop').hidden=false; $('stopOk').focus(); return true }
+$('stopOk').onclick=()=>{$('stop').hidden=true};
+
+/* 앞으로 갈 때마다 기록을 남겨서, 휴대폰의 뒤로 가기가 앱을 닫지 않고 앞 장으로 가게 한다 */
+const need=s=>s==='scene'?S.like!==null:s==='job'?S.scene!==null:s==='road'||s==='way'?!!S.job:true;
+function land(){draw();scrollTo(0,0);const h=$('main').querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+function go(n){while(!need(STEPS[n]))n++;at=n;history.pushState({at},'');land()}
+const next=()=>go(at+1), jump=s=>go(STEPS.indexOf(s));
+$('back').onclick=()=>history.back();
+addEventListener('popstate',e=>{let n=S.name&&e.state?e.state.at:0;if(n>STEPS.indexOf('road')&&S.job&&!S.ask&&S.old)Object.assign(S,S.old);while(n&&!need(STEPS[n]))n--;at=n;land()});
+history.replaceState({at:0},'');
+let calling=false;
+$('stop').querySelectorAll('a').forEach(a=>a.onclick=()=>{calling=true;setTimeout(()=>calling=false,3000)});
+addEventListener('beforeunload',e=>{if(at&&!calling)e.preventDefault()});
+function pickJob(j){if(S.job!==j){if(S.ask||!S.job)S.old={job:S.job,ask:S.ask,env:S.env,tr:S.tr,like:S.like,scene:S.scene};S.job=j;S.ask='';S.env=[0,0,0];S.tr=''}S.met=[...S.met.filter(x=>x!==j),j];[S.like,S.scene]=j.at;jump('road')}
+const set=(say,html,c)=>{$('bubble').textContent=say;$('main').innerHTML=html;$('cat').innerHTML=c||cat('pen')};
+const mine=(happy)=>{const m=me();return cat(m.p,{happy,stripe:m.c})};
+
+/* 여러 개 고르기 + 직접 쓰기 화면 */
+function choose({say,h,p,list,max,key,own,ph,done}){
+  set(say,`<h1>${h}</h1><p class="lead">${p}</p>${chips(list,t=>S[key].includes(t),key)}
+    <label for="own">직접 써도 돼<input type="text" id="own" maxlength="40" autocomplete="off" placeholder="${ph}" value="${esc(S[own])}"></label>
+    <button class="btn" id="ok" type="button">${done}</button>`,mine());
+  const ok=$('ok'), chk=()=>ok.disabled=!S[key].length&&!S[own].trim();
+  $('main').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+    const t=list[b.dataset.i], k=S[key].indexOf(t);
+    if(k>=0)S[key].splice(k,1); else{S[key].push(t);if(S[key].length>max)S[key].shift()}
+    $('main').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',S[key].includes(list[x.dataset.i])));chk()});
+  $('own').oninput=e=>{S[own]=e.target.value;chk()};
+  ok.onclick=()=>{if(!heavy(S[own]))next()};chk();
+}
+
+function draw(){
+  const s=STEPS[at], i=+s.slice(1);
+  clearTimeout(reel);$('movie').hidden=s!=='movie';
+  $('book').classList.toggle('done',s==='sheet');
+  $('back').style.visibility=at?'visible':'hidden';
+  $('bar').style.width=at/(STEPS.length-1)*100+'%';
+  $('where').textContent=s==='cover'?'':/^q\d/.test(s)?`물음 ${i+1} / ${Q.length}`:['type','caught','pair'].includes(s)?'네 비밀':/^f\d/.test(s)?'초안 고치기':['care','friend','letter'].includes(s)?'나를 아끼는 장':s==='sheet'?'완성':['quiz','like','scene','job'].includes(s)?'세상 구경':['road','way','yard'].includes(s)?'길 찾기':'다음 이야기';
+
+  if(s==='cover'){
+    set('나는 네 비밀 세 개를 맞힐 수 있어. 진짜로.',`<span class="tape">주의: 뼈 맞을 수 있음</span><h1>나 사용 설명서</h1>
+      <p class="lead">휴대폰에도 설명서가 있는데 나한테는 왜 없을까? 아홉 번만 고르면 고양이가 네 비밀을 맞히고 설명서 초안까지 써 줘. 틀린 데는 네가 고치면 돼.</p>
+      <label for="nm">표지에 적을 별명<input type="text" id="nm" maxlength="10" autocomplete="off" placeholder="예: 감자" value="${esc(S.name)}"></label>
+      <fieldset class="gr"><legend>지금 몇 학년이야?</legend>${chips(Object.keys(GR),t=>S.grade===t,'gr')}</fieldset>
+      <button class="btn" id="ok" type="button">만들기 시작</button>
+      <p class="small">20분쯤 걸려. 정답도 점수도 없어. 쓴 글은 어디에도 저장되지 않고, 보여 줄지는 마지막에 네가 정해.</p>`);
+    const nm=$('nm'),ok=$('ok'),chk=()=>ok.disabled=!nm.value.trim()||!S.grade;
+    $('main').querySelectorAll('.chip').forEach((b,k,l)=>b.onclick=()=>{S.grade=b.textContent;l.forEach(x=>x.setAttribute('aria-pressed',x===b));chk()});
+    nm.oninput=()=>{S.name=nm.value.trim();chk()};nm.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&!ok.disabled)next()};ok.onclick=next;chk();
+  }
+  else if(/^q\d/.test(s)){
+    const [t,...o]=Q[i];
+    set(QSAY[i],`<h1>${t}</h1>${o.map(([x,v])=>`<button type="button" class="pick${S.a[i]===v?' on':''}" data-v="${v}">${x}</button>`).join('')}`);
+    let hit=false;
+    $('main').querySelectorAll('.pick').forEach(b=>b.onclick=()=>{if(hit)return;hit=true;if(S.a[i]!==b.dataset.v)Object.assign(S,{fix:{},hit:[]});S.a[i]=b.dataset.v;$('main').querySelectorAll('.pick').forEach(x=>x.classList.toggle('on',x===b));setTimeout(next,260)});
+  }
+  else if(s==='type'){
+    const m=me();
+    set('내 눈은 못 속여.',`<p class="lead">${esc(S.name)}, 너는 아마도</p><h1 style="font-size:44px">${m.n}</h1>
+      <div class="note"><p>${m.one}</p></div>
+      <button class="btn" id="ok" type="button">내 비밀 맞혀 봐</button>
+      <button class="danger" id="dont" type="button">이건 절대 누르지 마</button>`,mine(true));
+    const no=['누르지 말라니까!','또 눌렀네?','이쯤 되면 재능이다.','좋아, 인정. 설명서에 적어 둘게.','그만 눌러. 간지러워.'];
+    $('dont').onclick=()=>{$('bubble').textContent=no[Math.min(S.press++,no.length-1)];$('cat').innerHTML=mine(S.press%2===0)};
+    $('ok').onclick=next;
+  }
+  else if(s==='caught'){
+    const m=me(),n=S.hit.length;
+    if(n<3){
+      set(['첫 번째 비밀, 간다.','두 번째. 이건 좀 셀걸?','마지막. 각오해.'][n],`<p class="lead">비밀 ${n+1} / 3</p><h1 class="big">${m.hit[n]}</h1>
+        <div class="row"><button class="btn" id="y" type="button">헉, 들켰다</button><button class="btn ghost" id="n" type="button">땡! 아닌데</button></div>`,mine());
+      $('y').onclick=()=>{S.hit.push(true);draw()};$('n').onclick=()=>{S.hit.push(false);draw()};
+    }else{
+      const c=S.hit.filter(Boolean).length;
+      set(['하나도 못 맞혔네? 더 궁금해졌어.','하나는 건졌다.','둘이나! 나 좀 하지?','너 혹시 나야?'][c],`<h1 class="big">${['완벽하게 숨겼다!','비밀 하나를 들켰다','비밀 두 개를 들켰다','비밀 세 개를 다 들켰다'][c]}</h1>
+        <p>${c?'들켜도 괜찮아. 다들 하나씩은 있거든. 나는 이런 네가 더 재미있어.':'고양이도 모르는 게 있어. 그럼 진짜 너는 어떤 사람이야? 조금 있다가 네가 직접 적어 줘.'}</p>
+        <button class="btn" id="ok" type="button">내 짝꿍은 누구야?</button>`,mine(true));
+      $('ok').onclick=next;
+    }
+  }
+  else if(s==='pair'){
+    const c=code(),[a,at1]=mate(BEST,c),[b,bt]=mate(SPAR,c),one=(x,t,l)=>`<div class="note">${cat(x.p,{stripe:x.c,book:false})}<div><small>${l}</small><b>${x.n}</b><p>${t}</p></div></div>`;
+    set('친구들한테 물어봐. “너 무슨 냥이야?”',`<h1>너의 짝꿍 고양이</h1><div class="duo">${one(a,at1,'환상의 짝꿍')}${one(b,bt,'티격태격 짝꿍')}</div>
+      <p class="small">재미로 지은 짝이야. 진짜 친구는 고양이가 아니라 네가 정하는 거고.</p>
+      <button class="btn" id="ok" type="button">이제 초안 보여 줘</button>`,mine());
+    $('ok').onclick=next;
+  }
+  else if(/^f\d/.test(s)){
+    const m=me(),[key,lab,ph]=FIX[i],own=S.fix[key]||'',c=code(),o={S:'T',T:'S',G:'L',L:'G',M:'P',P:'M'},alt=[o[c[0]]+o[c[1]]+o[c[2]],o[c[0]]+c[1]+c[2],c[0]+c[1]+o[c[2]]].map(k=>T[k][key]);
+    set(['초안에는 틀린 데가 꼭 있어. 찾아 봐!','나는 너를 잘 몰라. 네가 알려 줘.','고쳐 쓴 문장이 진짜 설명서야.','이건 꼭 하나는 있어. 정말로.','마지막 줄이야.'][i],
+      `<h1>이 문장, 너랑 맞아?</h1><div class="note"><small>${lab}</small><p>${m[key]}</p></div>
+      <div class="row" id="two" ${own?'hidden':''}><button class="btn" id="yes" type="button">맞아</button><button class="btn ghost" id="no" type="button">나는 좀 달라</button></div>
+      <div id="wr" ${own?'':'hidden'} style="display:grid;gap:14px"><p><b>${ph}</b></p>${chips(alt,t=>t===own,'alt')}<label for="own">직접 써도 돼<input type="text" id="own" maxlength="50" autocomplete="off" placeholder="골라서 고쳐 써도 되고" value="${esc(own)}"></label>
+      <div class="row"><button class="btn" id="ok" type="button">이렇게 고칠래</button><button class="btn ghost" id="undo" type="button">초안 그대로</button></div></div>`,mine());
+    const box=$('own'),ok=$('ok'),al=$('main').querySelectorAll('[data-g=alt]'),chk=()=>{ok.disabled=!box.value.trim();al.forEach((b,k)=>b.setAttribute('aria-pressed',alt[k]===box.value))};
+    al.forEach((b,k)=>b.onclick=()=>{box.value=alt[k];chk()});
+    $('yes').onclick=$('undo').onclick=()=>{delete S.fix[key];next()};
+    $('no').onclick=()=>{$('two').hidden=true;$('wr').hidden=false;al[0].focus()};
+    const save=()=>{if(ok.disabled||heavy(box.value))return;S.fix[key]=box.value.trim();next()};
+    box.oninput=chk;ok.onclick=save;box.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)save()};chk();
+  }
+  else if(s==='care')choose({say:'나도 “고양이는 다 똑같아”는 말이 싫더라.',h:'취급 주의!<br>이 말은 하지 말아 줘',p:'들으면 힘이 빠지는 말을 세 개까지 골라 봐.',list:CARE,max:3,key:'care',own:'careOwn',ph:'듣기 싫은 말',done:'설명서에 적기'});
+  else if(s==='friend'){
+    set('진짜 친구한테 말하듯이 써 봐.',`<h1>친한 친구가 시험을 망치고 네 옆에 앉았어. 뭐라고 해 줄래?</h1>
+      <textarea id="own" maxlength="140" aria-label="친구에게 해 줄 말" placeholder="친구에게 해 줄 말">${esc(S.friend)}</textarea>
+      <p class="small">말이 안 떠오르면 눌러 봐.</p>${chips(FRIEND,()=>false,'fr')}
+      <button class="btn" id="ok" type="button">친구에게 보내기</button>`,mine());
+    const box=$('own'),ok=$('ok'),chk=()=>ok.disabled=!box.value.trim();
+    box.oninput=()=>{S.friend=box.value;chk()};
+    $('main').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const t=FRIEND[b.dataset.i];if(!box.value.includes(t))box.value=(box.value.trim()+' '+t).trim().slice(0,140);S.friend=box.value;chk();box.focus()});
+    ok.onclick=()=>{if(!heavy(box.value))next()};chk();
+  }
+  else if(s==='letter'){
+    set('친구한테는 이렇게 다정하면서!',`<h1>그 편지, 사실 너한테 온 거야</h1>
+      <div class="letter"><b>${esc(S.name)}에게</b>\n${esc(S.friend.trim())}\n<b>보낸 사람: ${esc(S.name)}</b></div>
+      <p>친구에게는 이렇게 말해 주면서, 내가 틀린 날에는 나한테 뭐라고 했더라? 다음에 힘든 날이 오면 이 편지를 먼저 읽어 줘.</p>
+      <button class="btn" id="ok" type="button">잘 받았어</button>`,mine(true));
+    $('ok').onclick=next;
+  }
+  else if(s==='fut')choose({say:'아무거나 다 돼. 상상인데 뭐.',h:'스물다섯 살의 나에게 생겼으면 하는 기능은?',p:'설명서에는 다음 판 소식도 들어가. 세 개까지 골라 봐.',list:FUT,max:3,key:'fut',own:'futOwn',ph:'갖고 싶은 기능',done:'다음 판에 넣기'});
+  else if(s==='quiz'){
+    const [t,yes,why,src]=QUIZ[S.quiz],h=S.quiz;
+    if(S.ans===null){
+      set(['어른들도 자주 틀려.','이건 진짜 헷갈릴걸?','하나 더!','마지막 문제!'][h],`<p class="lead">진짜일까, 뻥일까? ${h+1} / ${QUIZ.length}</p><h1 class="big">${t}</h1>
+        <div class="row"><button class="btn" id="y" type="button">진짜</button><button class="btn ghost" id="n" type="button">뻥이야</button></div>`,mine());
+      $('y').onclick=()=>{S.ans=true;draw()};$('n').onclick=()=>{S.ans=false;draw()};
+    }else{
+      const ok=S.ans===yes;
+      set(ok?'오, 안 속네?':'속았지? 나도 처음엔 속았어.',`<h1 class="big">${t}</h1><div class="stamp${yes?' t':''}">${yes?'진짜!':'뻥!'}</div><p>${why}</p><p class="small">${src}</p>
+        <button class="btn" id="ok" type="button">${h<QUIZ.length-1?'다음 문제':'세상 구경 가기'}</button>`,mine(ok));
+      $('ok').onclick=()=>{S.ans=null;if(h<QUIZ.length-1){S.quiz++;draw();scrollTo(0,0)}else{S.quiz=0;next()}};
+    }
+  }
+  else if(s==='like'){
+    set('정하라는 게 아니야. 끌리는 쪽 문만 열어 보자.',`<h1>하루만 다른 사람으로 살아 본다면, 어느 쪽?</h1>
+      <div class="six">${AREA.map((a,k)=>`<button type="button" class="pick s ic${S.like===k?' on':''}" data-k="${k}">${thing(AP[k])}<span>${a.n}<small>${a.d}</small></span></button>`).join('')}</div>
+      <button class="btn ghost" id="none" type="button">아직 하나도 안 끌려</button>`,mine());
+    $('main').querySelectorAll('.pick').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(S.like!==k)Object.assign(S,{like:k,scene:null,job:null,ask:'',env:[0,0,0],tr:''});next()});
+    $('none').onclick=()=>{Object.assign(S,{like:null,scene:null,job:null,ask:'',env:[0,0,0],tr:''});next()};
+  }
+  else if(s==='scene'){
+    const a=AREA[S.like];
+    set('문을 열었더니 방이 네 개나 있네?',`<h1>이 중에 제일 재밌어 보이는 장면은?</h1><p class="lead">${a.n}, 그 안에는 이런 장면들이 있어.</p>
+      <div class="six">${a.s.map((x,k)=>`<button type="button" class="pick s${S.scene===k?' on':''}" data-k="${k}">${x.n}</button>`).join('')}</div>
+      <button class="btn ghost" id="other" type="button">다른 쪽 문 열어 볼래</button>`,cat(AP[S.like],{stripe:me().c}));
+    $('main').querySelectorAll('.pick').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(S.scene!==k)Object.assign(S,{scene:k,job:null,ask:'',env:[0,0,0],tr:''});next()});
+    $('other').onclick=()=>jump('like');
+  }
+  else if(s==='job'){
+    const c=AREA[S.like].s[S.scene];
+    set('이 방에는 이런 사람들이 살아.',`<h1>누구를 하루 따라다녀 볼래?</h1><p class="lead">${c.n}. 이걸 일로 하는 사람들이야.</p>
+      ${c.j.map((j,k)=>`<button type="button" class="pick s${S.job===j?' on':''}" data-k="${k}">${j.n}<small>${j.d}</small></button>`).join('')}
+      <div class="row"><button class="btn ghost" id="other" type="button">다른 장면 볼래</button><button class="btn ghost" id="none" type="button">이 중엔 없어</button></div>`,cat(AP[S.like],{stripe:me().c}));
+    $('main').querySelectorAll('.pick').forEach(b=>b.onclick=()=>pickJob(c.j[b.dataset.k]));
+    $('other').onclick=()=>jump('scene');
+    $('none').onclick=()=>{Object.assign(S,{job:null,ask:'',env:[0,0,0]});next()};
+  }
+  else if(s==='road'){
+    const j=S.job,ks=[0,...(j.a?[1]:[]),...(j.u===undefined?[]:[2])];
+    const lab=['얼마쯤 벌까?','한 달에 얼마나 일할까?','이 일 하는 사람, 앞으로 늘까 줄까?'];
+    const body=k=>{
+      if(k===0){
+        if(j.a)return [`한 해 평균 ${won(j.a[0])}`,`열두 달로 나누면 한 달에 ${won(Math.round(j.a[0]/120)*10)}쯤이야. ${j.a[1]===j.n?'':`딱 ${j.n}만 조사한 값은 아니고, `}${josa(j.a[1],'을','를')} 모두 모은 평균이야.`,steps(j)+`<p class="why">모든 일을 합친 평균은 ${won(ALLA[0])}이야. 평균은 아주 많이 버는 사람이 있으면 쑥 올라가서, 딱 가운데 사람은 이보다 적게 벌 때가 많아. 월급 받는 사람만 조사했고, 자기 가게나 사무실을 연 사람과 공무원은 빠져 있어.</p>`];
+        if(j.pay){const [who,x,y,more]=GRP[j.pay];return [`기본 월급 ${Math.floor(x)}만 원부터`,`나라에서 정한 2026년 봉급표에 나온 돈이야. ${j.pay==='tea'?`공립 학교에서, ${who} 기준이야.`:`처음 시작하는 ${who} 기준이야.`}`,`<div class="grow"><div class="meter"><span>처음 시작할 때</span><strong>${Math.floor(x)}만 원</strong><i><b style="width:${x/4}%"></b></i></div><div class="meter"><span>10년 뒤</span><strong>${Math.floor(y)}만 원</strong><i><b style="width:${y/4}%"></b></i></div><p class="why">해마다 한 계단씩 저절로 올라.${j.pay==='cop'?' 계급이 올라가면 더 많이 뛰고.':''} 이건 기본 월급이고, ${more} 같은 게 여기에 더 붙어. 그래서 실제로 받는 돈은 이보다 많아.</p></div>`]}
+        if(j.say)return ['사람마다 아주 달라!',j.say,''];
+        return ['어, 빈 봉투네?',j.q?'이 일만 딱 집어 새로 조사한 값을 못 찾았어. 예전 숫자는 커리어넷에 있어. 다음 장에서 바로 갈 수 있어.':'나라에서 낸 자료에 아직 없어. 네가 물어보면 첫 번째로 알게 되는 거야.','']}
+      if(k===1)return [`${Math.round(j.a[3])}시간쯤`,`이 가운데 ${Math.round(j.a[4])}시간쯤은 정해진 시간을 넘겨 일한 거야. 모든 일을 합친 평균은 158시간이고.`,`<div class="grow"><div class="meter"><span>넘겨 일한 시간</span><strong>${Math.round(j.a[4])}시간</strong><i><b style="width:${j.a[4]*5}%"></b><u style="left:52.5%"></u></i></div><p class="why">세로줄은 모든 일의 평균, 10시간 반이야. ${josa(j.a[1],'을','를')} 모두 모은 값이고, 회사가 적어 낸 시간이라 실제와는 조금 다를 수 있어.</p></div>`];
+      return [UP[j.u],`커리어넷 직업백과에 적힌 답이야. ${UPW[j.u]}`,'']};
+    const env=k=>{if(!S.env[k])return `<button type="button" class="env" data-k="${k}"><span>${lab[k]}</span><small>열어 보기</small></button>`;const [t,w,g]=body(k);return `<div class="note" data-k="${k}" tabindex="-1"><small>${lab[k]}</small><p>${t}</p><p class="sub">${w}</p>${g}</div>`};
+    /* 같은 조사에 숫자가 있는 사람끼리만 나란히 놓는다 */
+    const o=j.a?S.met.filter(x=>x.a&&x.a[1]!==j.a[1]).pop():null;
+    const vs=()=>`<div class="note vs" tabindex="-1"><small>나란히 보기</small><table><colgroup><col class="a"><col><col></colgroup><thead><tr><td></td>${[o,j].map(x=>`<th scope="col">${x.n}</th>`).join('')}</tr></thead><tbody>${[
+      ['한 해 평균',x=>`<b>${won(x.a[0])}</b>`],['1년이 안 됐을 때',x=>won(x.a[2][0])],['10년 넘은 뒤',x=>won(x.a[2][4])],['한 달에 일하는 시간',x=>Math.round(x.a[3])+'시간'],['그중 넘겨 일한 시간',x=>Math.round(x.a[4])+'시간'],['많이 시작하는 학과',x=>x.g.slice(0,2).join(', ')]
+      ].map(([l,f])=>`<tr><th scope="row">${l}</th><td>${f(o)}</td><td>${f(j)}</td></tr>`).join('')}</tbody></table><p class="why">${josa(o.a[1],'이랑','랑')} ${josa(j.a[1],'을','를')} 저마다 모두 모은 평균이야. 2025년 같은 조사에 나온 숫자끼리 놓았어.</p></div>`;
+    set('숫자는 겁주려고 있는 게 아니야. 길 찾으라고 있는 거야.',`<h1>${j.n}의 비밀 봉투</h1><p class="lead">${j.d}. ${ks.length>1?'궁금한 것부터 열어 봐.':'하나 열어 볼래?'}</p>
+      <div id="envs" style="display:grid;gap:12px">${ks.map(env).join('')}</div>
+      ${o?`<button class="btn ghost" id="duo" type="button">아까 본 ${josa(o.n,'이랑','랑')} 나란히 보기</button>`:''}
+      <p class="small">${j.a?'고용노동부 고용형태별노동실태조사, 2025년 6월':j.pay?'공무원보수규정 봉급표, 2026년':j.say?'한국콘텐츠진흥원, 2024년 조사':j.u===undefined?'':'커리어넷 직업백과'}${j.a&&j.u!==undefined?' / 앞날은 커리어넷 직업백과':''}</p>
+      <fieldset><legend>만나면 제일 먼저 뭘 물어볼래?</legend>${chips(ASK,t=>S.ask===t,'ask')}</fieldset>
+      <div class="row"><button class="btn" id="ok" type="button">어떻게 하면 될 수 있어?</button><button class="btn ghost" id="other" type="button">다른 사람 볼래</button></div>`,cat(AP[S.like],{stripe:me().c}));
+    $('envs').onclick=e=>{const b=e.target.closest('.env');if(!b)return;const k=+b.dataset.k;S.env[k]=1;b.outerHTML=env(k);$('envs').querySelector(`.note[data-k="${k}"]`).focus({preventScroll:true})};
+    if(o)$('duo').onclick=e=>{e.target.outerHTML=vs();$('main').querySelector('.vs').focus({preventScroll:true})};
+    const cs=$('main').querySelectorAll('.chip'),sync=()=>{cs.forEach((x,k)=>x.setAttribute('aria-pressed',ASK[k]===S.ask));$('ok').disabled=!S.ask};
+    cs.forEach((b,k)=>b.onclick=()=>{S.ask=ASK[k];sync()});
+    $('ok').onclick=next;$('other').onclick=()=>jump('job');sync();
+  }
+  else if(s==='way'){
+    const j=S.job,f=F[j.f],bar=(l,k)=>`<div class="meter"><span>${l}</span><strong>${f.v[k].toFixed(1)}%</strong><i><b style="width:${f.v[k]}%"></b><u style="left:${ALL[k]}%"></u></i></div>`;
+    set('길은 하나가 아니야. 사람들이 많이 가는 길부터 보여 줄게.',`<h1>${j.n}, 가는 길</h1>
+      <div class="note"><small>${S.grade==='초등'?'초등학생':S.grade}인 너는 지금</small><p class="txt">${GR[S.grade]}</p></div>
+      <div class="note"><small>이런 학과에서 많이 시작해</small><p>${j.g.join(', ')}</p>${j.x?`<p class="why">${j.x}</p>`:''}</div>
+      <div class="note"><small>고등학교 수학은</small><p class="txt">${MA[j.m][0]}</p><p class="why">대학마다 다르고 해마다 바뀌어. 과목을 고를 때는 선생님이랑 꼭 다시 확인하자.</p></div>
+      <div class="note"><small>대학에서 ${f.n} 쪽을 공부한 선배들</small>${bar('졸업하고 일자리를 찾은 사람',0)}${bar('11개월 뒤에도 일하는 사람',1)}<p class="why">세로줄은 모든 분야를 합친 숫자야(69.5%, 81.8%). 교육부 2024년 졸업자 조사</p></div>
+      <a class="more" href="https://www.career.go.kr/cloud/w/job/view?seq=${j.c}" target="_blank" rel="noopener">커리어넷에서 앞날도 보기</a>
+      <p class="small">들어가서 ‘직업현황 및 지표’를 누르면 앞으로 늘지 줄지가 나와. 만족도까지 나온 직업도 많아.</p>
+      <button class="btn" id="ok" type="button">나한테 맞을까?</button>`,cat(AP[S.like],{stripe:me().c}));
+    $('ok').onclick=next;
+  }
+  else if(s==='yard'){
+    const j=S.job,me2=j&&josa(j.n,'은','는');
+    const cmp=k=>!j?'':k==='fast'||k==='long'?((k==='fast'?'M':'ET').includes(j.f)?`네가 고른 ${j.n}, 바로 거기네!`:`네가 고른 ${me2} ${F[j.f].n} 쪽이지. 둘 다 구경하고 천천히 정해도 돼.`)
+      :k==='grow'?(j.u===undefined?`네가 고른 ${me2} 어떨지, 커리어넷에서 한번 찾아봐.`:`네가 고른 ${me2} ${UP[j.u]}`):!j.a?`네가 고른 ${me2} 이 조사에는 없는 일이야. 직접 물어볼 거리야.`:k==='money'?`네가 고른 ${j.n} 쪽은 평균 ${won(j.a[0])}이었지.`:`네가 고른 ${j.n} 쪽은 ${Math.round(j.a[4])}시간쯤이었지.`;
+    const say=()=>{
+      const y=YARD.find(x=>x[0]===S.yard);if(!y)return '';
+      if(y[0]==='love')return j?`<div class="verdict">그럼 <b>${j.n}</b> 쪽으로 계속 가 보면 돼. 대신 하나만 약속해. 준비는 남보다 먼저!</div>`:`<div class="verdict">아직 뭘 좋아하는지 모르겠으면, 이번 방학에는 <b>안 해 본 것 하나</b>가 답이야. 해 봐야 좋은지 싫은지 알거든.</div>`;
+      const who=y[3].filter(n=>!j||n!==j.n);
+      return `<div class="verdict">${y[2]} ${cmp(y[0])}</div><fieldset><legend>${j?'이 사람도 구경해 볼래?':'목표가 없을 땐 이 사람들부터 구경해 봐'}</legend>${chips(who,()=>false,'who')}</fieldset>`};
+    set(j?'이건 정답이 없어. 네가 정하는 거야.':'목표가 없어도 방향은 고를 수 있어.',`<h1>${j?'일을 고를 때, 너한테는 뭐가 제일 중요해?':'어디로 갈지 모를 땐, 이것부터 골라 봐'}</h1>
+      ${chips(YARD.map(x=>x[1]),()=>false,'yard')}<div id="vd" style="display:grid;gap:14px"></div>
+      <button class="btn" id="ok" type="button">좋아, 정했어</button>`,mine());
+    const sync=()=>{$('main').querySelectorAll('[data-g=yard]').forEach((x,k)=>x.setAttribute('aria-pressed',YARD[k][0]===S.yard));$('vd').innerHTML=say();$('ok').disabled=!S.yard};
+    $('main').onclick=e=>{const b=e.target.closest('.chip');if(!b||STEPS[at]!=='yard')return;if(b.dataset.g==='yard'){S.yard=YARD[b.dataset.i][0];sync()}else if(b.dataset.g==='who')pickJob(find(b.textContent))};
+    $('ok').onclick=next;sync();
+  }
+  else if(s==='tell'){
+    set('혼자 생각한 건 금방 까먹어. 말하면 남아.',`<h1>이 이야기, 누구한테 제일 먼저 해 볼래?</h1>${chips(TELL,t=>S.tell===t,'tell')}
+      <fieldset><legend>선생님한테 물어보고 싶은 건?</legend>${chips(ASKT,t=>S.askT===t,'askT')}</fieldset>
+      <label for="own">직접 써도 돼<input type="text" id="own" maxlength="50" autocomplete="off" placeholder="없으면 비워 둬도 돼" value="${esc(ASKT.includes(S.askT)?'':S.askT)}"></label>
+      <button class="btn" id="ok" type="button">좋아, 다음</button>`,mine());
+    const sync=()=>{$('main').querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.g==='tell'?S.tell:S.askT)===b.textContent));$('ok').disabled=!S.tell};
+    $('main').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const t=b.textContent;if(b.dataset.g==='tell')S.tell=t;else{S.askT=S.askT===t?'':t;$('own').value=''}sync()});
+    $('own').oninput=e=>{S.askT=e.target.value;sync()};
+    $('ok').onclick=()=>{if(!heavy(S.askT))next()};sync();
+  }
+  else if(s==='movie'){
+    const m=me(),bad=S.careOwn.trim()||S.care[0],dream=S.futOwn.trim()||S.fut[0];
+    const reelS=[['올겨울,',S.a[0]==='S'?'틈만 나면 이불이랑 한 몸이던 아이가 있었다':'틈만 나면 친구를 불러내던 아이가 있었다'],['누군가는 이렇게 말했다',bad],['하지만 아무도 몰랐다. 숨은 기능',S.fix.sk||m.sk],
+      ['그러던 어느 날, 아주 작은 일이 시작되는데',S.tr||S.trOwn.trim()],...(S.job?[['그 아이가 따라가 보기로 한 사람',S.job.n]]:[]),['그리고 스물다섯 살. 드디어 생긴 기능',dream],null];
+    let n=0;
+    $('main').innerHTML='';$('bubble').textContent='';
+    const show=()=>{
+      clearTimeout(reel);const x=reelS[n],end=!x;
+      $('movie').innerHTML=(end?`<div class="scene">${cat(m.p,{happy:true,stripe:m.c})}<small>주연 ${esc(S.name)}</small><strong>${m.n}</strong><small>개봉일은 네가 정한다</small></div>`
+        :`<button class="scene" id="sc" type="button"><small>${x[0]}</small><strong>${esc(x[1])}</strong></button>`)
+        +`<div class="row">${end?'<button class="btn" id="ok" type="button">내 설명서 받기</button><button class="skip" id="again" type="button">다시 보기</button>':'<button class="skip" id="ok" type="button">건너뛰기</button>'}</div>`;
+      $('ok').onclick=next;
+      if(end){$('again').onclick=()=>{n=0;show()};$('ok').focus()}
+      else{const go1=()=>{n++;show()};$('sc').onclick=go1;reel=setTimeout(go1,3400)}
+    };
+    show();
+  }
+  else if(s==='try'){
+    const L=[...(S.scene!==null?[AREA[S.like].s[S.scene].t]:[]),...(S.job?[S.job.n+'의 하루를 담은 영상 하나 보기']:[]),...TRY];
+    set('작을수록 좋아. 큰 건 내가 귀찮아.',`<h1>이번 방학, 나를 위해 딱 하나만 해 본다면?</h1>
+      ${S.scene!==null?'<p class="lead">맨 앞은 네가 고른 길을 살짝 맛보는 거야.</p>':''}
+      ${chips(L,t=>S.tr===t,'tr')}
+      <label for="own">직접 써도 돼<input type="text" id="own" maxlength="40" autocomplete="off" placeholder="나를 위한 작은 일" value="${esc(S.trOwn)}"></label>
+      <button class="btn" id="ok" type="button">내 인생 예고편 보기</button>`,mine());
+    const ok=$('ok'),sync=()=>{$('main').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',L[x.dataset.i]===S.tr));ok.disabled=!S.tr&&!S.trOwn.trim()};
+    $('main').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{S.tr=L[b.dataset.i];S.trOwn='';$('own').value='';sync()});
+    $('own').oninput=e=>{S.trOwn=e.target.value;if(S.trOwn.trim())S.tr='';sync()};
+    ok.onclick=()=>{if(!heavy(S.trOwn))next()};sync();
+  }
+  else{
+    const m=me(), j=S.job, yd=YARD.find(x=>x[0]===S.yard), a=S.like===null?null:AREA[S.like], d=new Date(), join=(l,o)=>[...l,...(o.trim()?[o.trim()]:[])].join('\n');
+    const A=[...FIX.map(([key,lab])=>[key,lab,S.fix[key]||m[key],!!S.fix[key]]),
+      ['care','취급 주의. 이 말은 하지 말아 줘',join(S.care,S.careOwn)],
+      ['friend','힘든 날 먼저 읽을 편지',S.friend.trim()],
+      ['hit','고양이한테 들킨 것',S.hit.some(Boolean)?m.hit.filter((_,k)=>S.hit[k]).join('\n'):'하나도 안 들킴']];
+    const B=[['like','끌리는 장면',a?a.n+(S.scene===null?'':'\n'+a.s[S.scene].n):'아직 찾는 중'],
+      ['job','따라다녀 보고 싶은 사람',j?j.n+(S.ask?`\n“${S.ask}”`:'')+(S.met.length>1?'\n같이 본 사람은 '+S.met.filter(x=>x!==j).slice(-2).map(x=>x.n).join(', '):''):'아직 찾는 중'],
+      ['way','가는 길',j?`${j.g.slice(0,2).join(', ')}\n고등학교 수학은 ${MA[j.m][1]}`:'사람을 고르면 같이 찾아보기'],
+      ['dir','일을 고를 때 제일 중요한 것',yd?yd[1]:''],
+      ['fut','스물다섯 살에 생길 기능',join(S.fut,S.futOwn)],
+      ['tr','이번 방학, 나를 위해 하나',S.tr||S.trOwn.trim()],
+      ['tell','이 이야기를 제일 먼저 할 사람',S.tell],
+      ['askT','선생님께 물어보고 싶은 것',S.askT.trim()||'만나서 말할게요']];
+    /* 글이 많으면 종이에서 조금 작게, 적으면 조금 크게: 언제나 한 장 */
+    const ln=t=>t.split('\n').reduce((n,x)=>n+Math.max(1,Math.ceil(x.length/25)),0),rows=[A,B].flatMap(l=>[0,2,4,6].map(k=>Math.max(ln(l[k][2]),ln(l[k+1][2])))).reduce((x,y)=>x+y,0),z=Math.min(1.1,820/(775+(rows-16)*17.5)).toFixed(3);
+    const dl=list=>`<dl class="cells">${list.map(([id,l,t,fx])=>`<div class="cell${S.hid[id]?' hid':''}"><dt>${l}${fx?'<em>내가 고침</em>':''}</dt><dd>${S.hid[id]?'비밀':esc(t)}</dd><button type="button" data-h="${id}" aria-label="${l} ${S.hid[id]?'보이기':'가리기'}">${S.hid[id]?'보이기':'가리기'}</button></div>`).join('')}</dl>`;
+    $('main').innerHTML=`<div class="noprint"><h1>다 됐다! 세상에 한 권뿐인 설명서</h1><p class="lead" style="margin-top:6px">선생님께 보여 주기 전에, 나만 알고 싶은 칸은 가려도 돼.</p></div>
+      <section class="sheet" style="--z:${z}"><div class="head">${mine(true)}<div><h2>${esc(S.name)} <span class=nb>사용 설명서</span></h2><p>${S.grade}, ${d.getFullYear()}년 ${d.getMonth()+1}월</p><p><b>${m.n}</b>. ${m.one}</p><p class="press">${S.press?`누르지 말라는 단추를 ${S.press}번 누른 사람`:'누르지 말라는 단추를 진짜로 안 누른 사람'}</p></div></div>
+      <h3>나는 이런 사람</h3>${dl(A)}<h3>나는 이쪽이 궁금해</h3>${dl(B)}
+      <div class="teacher"><b>선생님이 보태는 한 줄</b><i></i><i class="pp"></i><i class="pp"></i></div></section>
+      <div class="row noprint"><button class="btn" id="pr" type="button">종이로 뽑기</button><button class="btn ghost" id="re" type="button">지우고 처음부터</button></div>
+      <p class="small noprint">재미로 보는 고양이야. 검사 결과가 아니니까 내년에는 다른 고양이가 나올 수도 있어.</p>`;
+    $('main').querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{S.hid[b.dataset.h]=!S.hid[b.dataset.h];const y=scrollY;draw();scrollTo(0,y);$('main').querySelector(`[data-h=${b.dataset.h}]`).focus({preventScroll:true})});
+    $('pr').onclick=()=>print();
+    $('re').onclick=()=>{S=fresh();go(0)};
+  }
+}
+draw();
+}
+</script>
+</body>
+</html>
