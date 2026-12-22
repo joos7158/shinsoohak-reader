@@ -1898,8 +1898,7 @@ window.ME_DATA = {
   "자유답변": []
  },
  "aG8aMT-yg-zPFfl5YqoAVw": {
-  "대기": true,
-  "리더코드": ""
+  "닫힘": true
  },
  "-y2XKWWWXqVLfhP2QgYBxg": {
   "진도": "제곱근과 실수",

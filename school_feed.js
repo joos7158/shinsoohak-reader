@@ -211,15 +211,6 @@ window.SCHOOL_FEED = {
     }
    ]
   },
-  "aG8aMT-yg-zPFfl5YqoAVw": {
-   "s": "고창중",
-   "exams": [
-    {
-     "d": "2026-12-07",
-     "label": "2학기 기말고사"
-    }
-   ]
-  },
   "-y2XKWWWXqVLfhP2QgYBxg": {
    "s": "일산중",
    "exams": [
