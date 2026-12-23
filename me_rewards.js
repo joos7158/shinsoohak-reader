@@ -35,7 +35,7 @@ window.ME_REWARDS = {
   "today": "2026-12-24"
  },
  "IywvFfBf-6KH3O4MS7PqqQ": {
-  "stamps": 13,
+  "stamps": 14,
   "redeemed": 0,
   "per": 10,
   "gift": "편의점 5천원 기프티콘",
@@ -44,7 +44,8 @@ window.ME_REWARDS = {
    "2026-09-13"
   ],
   "gold": [
-   "두 점을 지나는 직선의 방정식"
+   "두 점을 지나는 직선의 방정식",
+   "지수법칙(곱셈 공식 이용)"
   ],
   "scan": [
    "2026-09-29",
@@ -293,7 +294,7 @@ window.ME_REWARDS = {
   "today": "2026-12-24"
  },
  "-y2XKWWWXqVLfhP2QgYBxg": {
-  "stamps": 13,
+  "stamps": 14,
   "redeemed": 1,
   "per": 10,
   "gift": "문화상품권 5천원",
@@ -302,7 +303,8 @@ window.ME_REWARDS = {
    "삼각형의 무게중심과 선분의 길이",
    "삼각형과 사각형의 중점을 연결한 도형",
    "무게중심과 닮음의 종합 활용",
-   "무리수와 실수"
+   "무리수와 실수",
+   "제곱근의 뜻과 표현"
   ],
   "scan": [
    "2026-11-04",
