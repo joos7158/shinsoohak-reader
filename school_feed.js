@@ -247,10 +247,6 @@ window.SCHOOL_FEED = {
     }
    ]
   },
-  "rgWEUQtcI-YzuOb7yGfXBw": {
-   "s": "홈스쿨링",
-   "exams": []
-  },
   "2nlytJrvx-A58OYtY3hfzA": {
    "s": "발산중",
    "exams": []
