@@ -35,7 +35,7 @@ window.ME_REWARDS = {
   "today": "2026-12-23"
  },
  "IywvFfBf-6KH3O4MS7PqqQ": {
-  "stamps": 12,
+  "stamps": 13,
   "redeemed": 0,
   "per": 10,
   "gift": "편의점 5천원 기프티콘",
@@ -55,7 +55,8 @@ window.ME_REWARDS = {
    "2026-12-09",
    "2026-12-11",
    "2026-12-14",
-   "2026-12-21"
+   "2026-12-21",
+   "2026-12-23"
   ],
   "today": "2026-12-23"
  },
@@ -115,14 +116,16 @@ window.ME_REWARDS = {
   "today": "2026-12-23"
  },
  "BrCadZk4dgNpTxQg8u8qcQ": {
-  "stamps": 4,
+  "stamps": 6,
   "redeemed": 0,
   "per": 10,
   "gift": "편의점 5천원 기프티콘",
   "days": [],
   "gold": [
    "정적분을 포함한 등식(구간이 상수)",
-   "방정식의 실근의 개수(그래프로 세기)"
+   "방정식의 실근의 개수(그래프로 세기)",
+   "이웃하지 않는 나열 (사이 끼우기)",
+   "중복순열 — 함수의 개수"
   ],
   "scan": [
    "2026-09-30",
@@ -393,13 +396,15 @@ window.ME_REWARDS = {
   "today": "2026-12-23"
  },
  "WITqLfrdtuDYZk3XvxyClw": {
-  "stamps": 1,
+  "stamps": 3,
   "redeemed": 0,
   "per": 10,
   "gift": "편의점 5천원 기프티콘",
   "days": [],
   "gold": [
-   "순열의 수 계산 (nPr)"
+   "순열의 수 계산 (nPr)",
+   "같은 것이 있는 순열",
+   "최단경로의 수"
   ],
   "scan": [],
   "today": "2026-12-23"
