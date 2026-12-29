@@ -2985,7 +2985,6 @@ window.ME_DATA = {
   "자유답변": []
  },
  "Io8cr-TxOgggxnmwju1MlA": {
-  "대기": true,
-  "리더코드": ""
+  "닫힘": true
  }
 };
