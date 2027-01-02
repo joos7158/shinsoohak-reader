@@ -2784,5 +2784,9 @@ window.ME_DATA = {
  },
  "Io8cr-TxOgggxnmwju1MlA": {
   "닫힘": true
+ },
+ "dcHzmjkrF52rJjaCJSxXnw": {
+  "대기": true,
+  "리더코드": ""
  }
 };
